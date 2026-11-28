@@ -334,41 +334,41 @@ def etl_meta_indicador(df):
 # CELL ********************
 
 def main():
-    # etl_orgao()                        # OK
-    # etl_unidade_orcamentaria()         # OK
-    # etl_programa()                     # OK
-    # etl_vinculo_programa()             # OK
-    # etl_acao()                         # OK
-    # etl_vinculo_acao()                 # OK
-    # etl_produto()                      # OK
-    # etl_indicador()                    # OK
-    # etl_meta_indicador()               # OK
+    etl_orgao()                        # OK
+    etl_unidade_orcamentaria()         # OK
+    etl_programa()                     # OK
+    etl_vinculo_programa()             # OK
+    etl_acao()                         # OK
+    etl_vinculo_acao()                 # OK
+    etl_produto()                      # OK
+    etl_indicador()                    # OK
+    etl_meta_indicador()               # OK
 
-    # etl_politica_publica()             # OK
-    # etl_vinculo_politica_publica()     # OK
-    # etl_objetivo_estrategico()         # OK
-    # etl_vinculo_objetivo_estrategico() # OK
+    etl_politica_publica()             # OK
+    etl_vinculo_politica_publica()     # OK
+    etl_objetivo_estrategico()         # OK
+    etl_vinculo_objetivo_estrategico() # OK
 
-    # etl_beneficiario()                 # OK
-    # etl_vinculo_beneficiario()         # OK
-    # etl_ods()                          # OK
-    # etl_vinculo_ods()                  # OK
-    # etl_meta_ods()                     # OK   
-    # etl_ods_pad_pp()                   # OK
+    etl_beneficiario()                 # OK
+    etl_vinculo_beneficiario()         # OK
+    etl_ods()                          # OK
+    etl_vinculo_ods()                  # OK
+    etl_meta_ods()                     # OK   
+    etl_ods_pad_pp()                   # OK
 
-    # etl_categoria_economica()          # OK
-    # etl_elemento_de_despesa()          # OK
-    # etl_grupo_de_despesa()             # OK
+    etl_categoria_economica()          # OK
+    etl_elemento_de_despesa()          # OK
+    etl_grupo_de_despesa()             # OK
 
-    # etl_apuracao_mensal_indicador()    # OK
-    # etl_apuracao_anual_indicador()     # OK
-    # etl_apuracao_mensal_acao()
-    etl_apuracao_anual_acao()
+    etl_apuracao_mensal_indicador()    # OK
+    etl_apuracao_anual_indicador()     # OK
+    etl_apuracao_mensal_acao()         # OK
+    etl_apuracao_anual_acao()          # OK
 
-    # etl_sigeo()                        # OK
-    # etl_vinculo_acao_ano()             # OK
+    etl_sigeo()                        # OK
+    etl_vinculo_acao_ano()             # OK
 
-    # etl_data_de_atualizacao()          # OK
+    etl_data_de_atualizacao()          # OK
 
 # METADATA ********************
 
