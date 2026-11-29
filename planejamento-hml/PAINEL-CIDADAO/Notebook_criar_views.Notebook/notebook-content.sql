@@ -126,6 +126,10 @@ SELECT
   ,i.codigo_programa            AS [Código Programa]
   ,o.nome_simplificado          AS [Órgão Responsável]
   ,i.codigo_programa || ' - ' || pgm.nome AS [Nome Programa]
+  -- ,i.meta_anual_1               AS [Meta Ano 1]
+  -- ,i.meta_anual_2               AS [Meta Ano 2]
+  -- ,i.meta_anual_3               AS [Meta Ano 3]
+  -- ,i.meta_anual_4               AS [Meta Ano 4]
  -- ,CASE
  --   WHEN i.meta_anual_1 IS NOT NULL
  --     OR i.meta_anual_2 IS NOT NULL
@@ -349,7 +353,7 @@ GO;
 
 CREATE OR ALTER VIEW dbo.v_acao_uo AS
 SELECT DISTINCT
-  codigo_acao AS [Código Ação]
+  codigo_acao || '.' || codigo_orgao || '.' || codigo_programa || '.' || codigo_produto AS [Código Ação]
   ,codigo_uo  AS [Código UO]
 FROM vinculo_acao;
 GO;
@@ -691,7 +695,7 @@ SELECT
   -- [ID Apuração]
 
 FROM apuracao_mensal_acao ama
-JOIN orc_acum_ppa oap ON 
+LEFT JOIN orc_acum_ppa oap ON 
 	 oap.ano = ama.ano
  AND oap.codigo_acao = ama.codigo_acao
  AND oap.codigo_orgao = ama.codigo_orgao
@@ -734,7 +738,6 @@ FROM sigeo s
 JOIN vinculo_acao_ano vaa ON
   	  s.ano = vaa.ano 
   AND s.codigo_orgao = vaa.codigo_orgao
-  AND s.codigo_programa = vaa.codigo_programa
   AND s.codigo_programa = vaa.codigo_programa
   AND s.codigo_acao = vaa.codigo_acao
   AND s.codigo_uo = vaa.codigo_uo
