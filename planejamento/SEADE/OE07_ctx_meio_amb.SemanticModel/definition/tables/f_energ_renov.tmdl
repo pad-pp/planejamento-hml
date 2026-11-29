@@ -1,0 +1,33 @@
+table f_energ_renov
+	lineageTag: 88143b48-9afa-492a-85e9-18bb8380bf53
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 803d127d-180b-4f6b-bf04-f6267e35fdde
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_energ_renov
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5c60f741-1ff9-42ef-b1ce-4b1ebb36f46c
+		summarizeBy: sum
+		sourceColumn: vl_energ_renov
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_energ_renov = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_07_1_energ_renov.csv"),[Delimiter=";", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"vl_energ_renov", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

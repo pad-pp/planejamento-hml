@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OE02_ctx_saude"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "67aaa79d-da88-9b74-4b50-4d1eedb5807a"
+  }
+}

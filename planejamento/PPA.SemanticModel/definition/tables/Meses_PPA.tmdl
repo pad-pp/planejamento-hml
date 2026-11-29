@@ -1,0 +1,24 @@
+table Meses_PPA
+	lineageTag: 04cce5c5-6d39-4682-96d3-922342ff1c67
+	sourceLineageTag: [dbo].[Meses_PPA]
+
+	column Mês
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 47efc500-9bd5-4ac7-9f44-f07c6eb874bd
+		sourceLineageTag: Mês
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Meses_PPA-a64ffd8d-112d-4722-ab88-7808d0778cd7 = entity
+		mode: directLake
+		source
+			entityName: Meses_PPA
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

@@ -1,0 +1,59 @@
+table f_mobilidade
+	lineageTag: 4daee0b4-a6c9-45ad-86b1-2ac872b897c6
+
+	measure vl_mob_tot = DIVIDE(SUM(f_mobilidade[n_viagens]),SUM(f_mobilidade[pop_mil]),BLANK())
+		formatString: 0.00
+		lineageTag: 43b6e0cc-de2d-4ac3-8551-15a8b5dfee08
+
+	measure vl_mob_mot = DIVIDE(SUM(f_mobilidade[n_viag_mot]),SUM(f_mobilidade[pop_mil]),BLANK())
+		formatString: 0.00
+		lineageTag: 368a440c-62b6-4ebc-bb91-8265020cea77
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 071b4973-a7d2-475e-a585-63395a3f79f1
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_viagens
+		dataType: int64
+		formatString: #,0
+		lineageTag: 46ad57a4-81f2-474f-bee4-2476e570de50
+		summarizeBy: sum
+		sourceColumn: n_viagens
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_mil
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3544b77f-f51f-418c-b8e8-23bc205973da
+		summarizeBy: sum
+		sourceColumn: pop_mil
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_viag_mot
+		dataType: int64
+		formatString: #,0
+		lineageTag: 44f46f17-8a16-4e92-9b86-5f11705ff9b1
+		summarizeBy: sum
+		sourceColumn: n_viag_mot
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_mobilidade = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_05_2e3_mobilid.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"n_viagens", Int64.Type}, {"pop_mil", Int64.Type}, {"n_viag_mot", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

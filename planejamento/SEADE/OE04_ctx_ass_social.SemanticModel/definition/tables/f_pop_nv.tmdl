@@ -1,0 +1,143 @@
+table f_pop_nv
+	lineageTag: 26a59a19-e1ab-47f3-8e44-50bb85b88306
+
+	measure tot_idoso_n =
+			
+			VAR idoso1 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="65 a 69")
+			VAR idoso2 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="70 a 74")
+			VAR idoso3 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="75 a 79")
+			VAR idoso4 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="80 a 84")
+			VAR idoso5 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="85 a 89")
+			VAR idoso6 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="90 e +")
+			RETURN
+			(idoso1 + idoso2 + idoso3 + idoso4 + idoso5 + idoso6)
+		formatString: #,0
+		lineageTag: 5ed97454-1960-41ae-b4e7-532b53374400
+
+	measure tot_jovem_n =
+			
+			VAR jovem1 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="00 a 04")
+			VAR jovem2 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="05 a 09")
+			VAR jovem3 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="10 a 14")
+			RETURN
+			        (jovem1 + jovem2 + jovem3)
+		formatString: #,0
+		lineageTag: 233b8be2-1db6-42eb-a6e5-ca7163942216
+
+	measure tot_jov_ido_n = [tot_jovem_n]+[tot_idoso_n]
+		formatString: #,0
+		lineageTag: 525b3a95-0725-47f7-9345-f0bac685d48c
+
+	measure tot_15a64 = CALCULATE(SUM(f_pop_nv[n_pessoas]),ISTEXT(f_pop_nv[fx19_id]))-[tot_jov_ido_n]
+		formatString: #,0
+		lineageTag: d11d4956-872d-416d-90d3-1a9c498879bc
+
+	measure vl_%_raz_n = DIVIDE([tot_jov_ido_n],[tot_15a64],BLANK())*100
+		formatString: 0.0
+		lineageTag: f5d878b7-c9f6-4c65-b266-2dca5bf5c310
+
+	measure vl_%_raz_nSP = CALCULATE(DIVIDE([tot_jov_ido_n],[tot_15a64],BLANK())*100,ISTEXT(d_muni_ppa[no_muni]),ISTEXT(d_agr_regiao[no_agr_reg]))
+		formatString: 0.0
+		lineageTag: 863d2d29-47c0-4187-b505-7a80cfd8c6a2
+
+	measure LmInMap_raz2n = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc2",
+			                                    [vl_%_raz_n]
+			                        ),[perc2]>0),
+			                        [perc2],
+			                        ASC),
+			                [perc2])
+			            )
+			```
+		formatString: 0.0
+		lineageTag: 2b566811-24cd-4452-8cca-54e499af94d6
+
+	measure LmSuMap_raz2n =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[vl_%_raz_n],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc2",
+			                                    [vl_%_raz_n]
+			                                    ),[perc2]>0),
+			                        [perc2],
+			                    DESC),
+			                [perc2])
+			            )
+		formatString: 0.0
+		lineageTag: a5e98ff0-57ec-4971-9751-dd498e09b098
+
+	measure tot_pop_n = SUM(f_pop_nv[n_pessoas])
+		formatString: #,0
+		lineageTag: 54743952-4eee-4fb4-bcc6-67ad161441a4
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: e71c308a-70f9-47c2-a145-7bb1795f4e24
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 8469ce37-0c23-4944-9a36-7d31f272542f
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_sexo
+		dataType: string
+		lineageTag: 6cd2d9d1-b021-49f1-98f6-d9306a9605fd
+		summarizeBy: none
+		sourceColumn: no_sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx19_id
+		dataType: string
+		lineageTag: a501c1a1-66ef-4570-a537-3b1c9d45ba52
+		summarizeBy: none
+		sourceColumn: fx19_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f832da7-4c20-4f99-9b18-fa682cb6eed3
+		summarizeBy: sum
+		sourceColumn: n_pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_pop_nv = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_pop_sx_id_seade.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano", Int64.Type}, {"cod_ibge", Int64.Type}, {"municipio", type text}, {"sexo", type text}, {"idade", type text}, {"populacao", Int64.Type}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"municipio"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Removidas", each ([idade] <> "Total")),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas",{{"ano", "ano_ref"}, {"cod_ibge", "co_ibge7"}, {"sexo", "no_sexo"}, {"idade", "fx19_id"}, {"populacao", "n_pessoas"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+

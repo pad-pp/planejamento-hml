@@ -1,0 +1,32 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["d_periodo","d_muni_ppa","d_agr_regiao","d_titulo","d_reg_ibge","f_pop_nv","f_furto_veic","d_RA","f_veic_recup","f_lesao_cd","f_lesao_ccm","f_prisional_n","d_sexo"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+
+ref table DateTableTemplate_7b77179f-d877-4765-98d5-b6d20fff281e
+ref table d_periodo
+ref table LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f
+ref table d_muni_ppa
+ref table d_agr_regiao
+ref table d_titulo
+ref table d_reg_ibge
+ref table f_pop_nv
+ref table f_furto_veic
+ref table d_RA
+ref table f_veic_recup
+ref table f_lesao_cd
+ref table f_lesao_ccm
+ref table f_prisional_n
+ref table d_sexo
+
+ref cultureInfo pt-BR
+

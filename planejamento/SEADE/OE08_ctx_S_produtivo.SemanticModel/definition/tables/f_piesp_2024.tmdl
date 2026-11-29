@@ -1,0 +1,189 @@
+table f_piesp_2024
+	lineageTag: 90c6f986-2634-4524-bc8f-eb6a22aa4e53
+
+	measure tot_investim =
+			
+			VAR agro = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Agropecuária")
+			VAR indu = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Indústria")
+			VAR come = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Comércio")
+			VAR serv = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Serviços")
+			VAR infr = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Infraestrutura")
+			VAR selec = HASONEFILTER(d_setor_inv[no_setor_inv])
+			RETURN
+			IF(selec,
+			        IF(SUM(f_piesp_2024[vl_investim_reais])>0,
+			            SUM(f_piesp_2024[vl_investim_reais]),
+			            0),
+			        IF((agro + indu + come + serv + infr)>0,
+			            (agro + indu + come + serv + infr),
+			            0)
+			    )
+		formatString: #,0
+		lineageTag: 3e62d98f-8b64-479e-b404-6d56fe18422b
+
+	measure inv_inter_reg =
+			
+			VAR agro = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Agropecuária",f_piesp_2024[no_RA]="Inter-regionais")
+			VAR indu = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Indústria",f_piesp_2024[no_RA]="Inter-regionais")
+			VAR come = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Comércio",f_piesp_2024[no_RA]="Inter-regionais")
+			VAR serv = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Serviços",f_piesp_2024[no_RA]="Inter-regionais")
+			VAR infr = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Infraestrutura",f_piesp_2024[no_RA]="Inter-regionais")
+			VAR selec = HASONEFILTER(d_setor_inv[no_setor_inv])
+			RETURN
+			IF(selec,
+			        IF(CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_RA]="Inter-regionais")>0,
+			            CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_RA]="Inter-regionais"),
+			            0),
+			        IF((agro + indu + come + serv + infr)>0,
+			            (agro + indu + come + serv + infr),
+			            0)
+			    )
+		formatString: #,0
+		lineageTag: b8f61e61-e5a8-4ef1-a005-ca1739d502a9
+
+	measure mapa3_min = ```
+			
+			 VAR selec_ra = ISFILTERED(d_agr_RA_piesp[no_agr_reg])
+			 VAR minimo = MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_agr_RA_piesp[no_agr_reg]),
+			                                    "valor3",
+			                                    [tot_investim]),
+			                        d_agr_RA_piesp[no_agr_reg]<>"Inter-regionais"),
+			                        [valor3],
+			                        ASC),
+			                [valor3])
+			 RETURN
+			            IF(selec_ra," ",
+			                minimo)
+			```
+		formatString: #,0
+		lineageTag: 6d595aa9-bd4b-4402-979c-2229c39dbbbf
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure mapa3_max =
+			
+			VAR selec_ra = ISFILTERED(d_agr_RA_piesp[no_agr_reg])
+			 RETURN
+			            IF(selec_ra,[tot_investim],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_agr_RA_piesp[no_agr_reg]),
+			                                    "valor3",
+			                                    [tot_investim])
+			                                    ,d_agr_RA_piesp[no_agr_reg]<>"Inter-regionais"),
+			                        [valor3],
+			                    DESC),
+			                [valor3])
+			            )
+		formatString: #,0
+		lineageTag: d10e2498-5a02-4697-9d32-775c2162cfa1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure tot_investim_eletrico = ```
+			
+			VAR eletrico = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Elétrico")
+			RETURN
+			IF(eletrico > 0,eletrico,0)
+			
+			```
+		formatString: #,0
+		lineageTag: 7722a445-de1f-4456-bbf8-0bbef5352572
+
+	measure inv_inter_reg_eletr =
+			
+			VAR eletrico = CALCULATE(SUM(f_piesp_2024[vl_investim_reais]),f_piesp_2024[no_setor_segm]="Elétrico",f_piesp_2024[no_RA]="Inter-regionais")
+			RETURN
+			IF(eletrico > 0,eletrico,0)
+		formatString: #,0
+		lineageTag: 4f0d1554-aa49-46e5-b715-c11d165c618b
+
+	measure mapa4_min = ```
+			
+			 VAR selec_ra = ISFILTERED(d_agr_RA_piesp[no_agr_reg])
+			 VAR minimo = MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_agr_RA_piesp[no_agr_reg]),
+			                                    "valor4",
+			                                    [tot_investim_eletrico]),
+			                        d_agr_RA_piesp[no_agr_reg]<>"Inter-regionais"),
+			                        [valor4],
+			                        ASC),
+			                [valor4])
+			 RETURN
+			            IF(selec_ra," ",
+			                minimo)
+			```
+		lineageTag: 59a8d0f6-dc39-4842-b44a-cc9a89272046
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure mapa4_max =
+			
+			VAR selec_ra = ISFILTERED(d_agr_RA_piesp[no_agr_reg])
+			 RETURN
+			            IF(selec_ra,[tot_investim_eletrico],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_agr_RA_piesp[no_agr_reg]),
+			                                    "valor4",
+			                                    [tot_investim_eletrico])
+			                                    ,d_agr_RA_piesp[no_agr_reg]<>"Inter-regionais"),
+			                        [valor4],
+			                    DESC),
+			                [valor4])
+			            )
+		formatString: #,0
+		lineageTag: 7a801c46-73c3-47cb-bc75-e8966c5694ed
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 9731769f-a9b1-4963-830c-2b61af7707e8
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_RA
+		dataType: string
+		lineageTag: 2b53f533-46d5-49ec-93c2-b0953c1adbc5
+		summarizeBy: none
+		sourceColumn: no_RA
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_setor_segm
+		dataType: string
+		lineageTag: f3ab07c0-5daa-4d6f-b52f-28b724b0b06c
+		summarizeBy: none
+		sourceColumn: no_setor_segm
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_investim_reais
+		dataType: int64
+		formatString: 0
+		lineageTag: 8472d87f-d459-42c9-b893-21889c1ba274
+		summarizeBy: sum
+		sourceColumn: vl_investim_reais
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_piesp_2024 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_08_3e4_piesp.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"no_RA", type text}, {"no_setor_segm", type text}, {"vl_investim_reais", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([vl_investim_reais] <> null))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

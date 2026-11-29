@@ -1,0 +1,80 @@
+table d_titulo
+	lineageTag: 3db93730-bd0b-47cd-a3b0-6ca4e580b1f2
+
+	measure no_area_selec = ```
+			
+			                IF(HASONEFILTER(d_muni_ppa[no_muni]),VALUES(d_muni_ppa[no_muni]),
+			                    IF(HASONEFILTER(d_agr_regiao[no_agr_reg]),VALUES(d_agr_regiao[no_agr_reg]),
+			                    "Estado de São Paulo"))
+			```
+		lineageTag: 9a48df72-5972-43b7-a618-9ebf4b80ea3d
+
+	measure no_area2_selec = ```
+			
+			                IF(HASONEFILTER(d_reg2_ESP[no_agr_reg]),VALUES(d_reg2_ESP[no_agr_reg]),
+			                    "Estado de São Paulo")
+			```
+		lineageTag: 960534fd-021b-4ce4-ae3a-ac3396d38d85
+
+	column co_adm_ind
+		dataType: int64
+		formatString: 0
+		lineageTag: fa7e967d-3421-4480-a571-d14229e1a8b8
+		summarizeBy: sum
+		sourceColumn: co_adm_ind
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_tema
+		dataType: string
+		lineageTag: 8f3087cc-4643-40b7-8ebd-2dbefbf8caff
+		summarizeBy: none
+		sourceColumn: no_tema
+
+		annotation SummarizationSetBy = Automatic
+
+	column ti_grafico
+		dataType: string
+		lineageTag: 9a976220-e670-4af9-8b07-ac6f6c2857f0
+		summarizeBy: none
+		sourceColumn: ti_grafico
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_rotulo
+		dataType: string
+		lineageTag: d1fac41c-a93c-4393-93e2-dc64d7e016f0
+		summarizeBy: none
+		sourceColumn: no_rotulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_aba
+		dataType: string
+		lineageTag: 37ca765c-f871-4450-885f-a2b52079d89e
+		summarizeBy: none
+		sourceColumn: no_aba
+
+		annotation SummarizationSetBy = Automatic
+
+	column nt_rodape
+		dataType: string
+		lineageTag: 0d0e1fd9-0b43-4e47-8f37-de2220f09d2f
+		summarizeBy: none
+		sourceColumn: nt_rodape
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_titulo-5f2ff1f7-5804-4d92-a1f2-105873e666ae = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_rotulo.xlsx"), null, true),
+				    d_titulo_Sheet = Fonte{[Item="d_titulo",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_titulo_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_adm_ind", Int64.Type}, {"no_tema", type text}, {"ti_grafico", type text}, {"no_rotulo", type text}, {"no_aba", type text}, {"nt_rodape", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

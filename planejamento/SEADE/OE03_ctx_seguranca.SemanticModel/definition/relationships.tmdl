@@ -1,0 +1,62 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship AutoDetected_786e2d82-9d85-4557-9efb-623d2d06a22e
+	fromColumn: f_pop_nv.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_bee14b78-95f9-4085-9e66-f253434b5652
+	fromColumn: f_pop_nv.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship AutoDetected_e460316c-2149-4cfc-a2e7-0e8d662e5219
+	fromColumn: f_furto_veic.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 0a756ade-54f9-4358-a508-f87f37b52a33
+	fromColumn: f_furto_veic.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship e0359f35-8670-4800-b02c-bbc13c8aacf2
+	fromColumn: d_muni_ppa.gid_ra
+	toColumn: d_RA.co_agr_reg
+
+relationship AutoDetected_765e8643-e5f0-4d47-80b3-cc22041080a9
+	fromColumn: f_veic_recup.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_5d61e572-d530-4912-ae8b-e99865963eda
+	fromColumn: f_lesao_cd.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_bbee0fe2-a860-485e-a995-15ddcd735d23
+	fromColumn: f_lesao_ccm.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 87428c00-2ba7-4801-96fd-09b3b05c57ba
+	fromColumn: f_lesao_ccm.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 915fb227-d365-4458-889d-d2d968a97c31
+	fromColumn: f_lesao_cd.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 48d6b79f-445d-4dfa-8d4c-bbf38fe3b1e5
+	fromColumn: f_veic_recup.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship AutoDetected_fd585e1e-5629-463e-92ec-b2a906df0e72
+	fromColumn: f_prisional_n.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_d057f3e9-e689-4543-aabd-9e699f9aee48
+	fromColumn: f_prisional_n.co_sexo
+	toColumn: d_sexo.co_sexo
+

@@ -1,0 +1,46 @@
+table 'Despesa Elemento'
+	excludeFromModelRefresh
+	lineageTag: 3c8d5fea-49f4-4e15-8b07-ec3cf7c999e5
+
+	column 'Código Elemento'
+		dataType: int64
+		formatString: 0
+		lineageTag: e546955c-378a-47de-8383-40e4509e5528
+		summarizeBy: none
+		sourceColumn: Código Elemento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição Elemento'
+		dataType: string
+		lineageTag: 54dc7991-58b7-4c2b-9a42-0ffb7b3affac
+		summarizeBy: none
+		sourceColumn: Descrição Elemento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Elemento Descritivo'
+		dataType: string
+		lineageTag: 8754518f-b4db-43ad-9104-ef495f1e0d69
+		summarizeBy: none
+		sourceColumn: Elemento Descritivo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Despesa Elemento' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("6wulhtcapyqe5g3tfjv5bptbuq-nsqjr4bfylle3iuxivsibrhwgq.datawarehouse.fabric.microsoft.com", "pad_pp_modelo_semantico"),
+				    df = Fonte{[Schema="dbo",Item="v_elemento_de_despesa"]}[Data]
+				in
+				    df
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

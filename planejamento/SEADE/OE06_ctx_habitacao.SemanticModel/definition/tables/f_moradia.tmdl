@@ -1,0 +1,433 @@
+table f_moradia
+	lineageTag: 7ee3d681-1b4a-4d8b-b41c-fad3b6c7b49a
+
+	measure zero = 0
+		formatString: 0
+		lineageTag: 5666542a-40df-4398-97b7-541dff438962
+
+	measure domic1_sim = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=10,f_moradia[co_mora]=10020)
+		formatString: #,0
+		lineageTag: b99d4b0e-9949-40fd-bbbc-cb979ad45243
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure mapa1_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic1",[vl_%dom1_mora]),
+			                        [domic1])
+			                )
+		formatString: #,0.0
+		lineageTag: 2c4be816-ae15-4224-a70f-b758f4c4c982
+
+	measure mapa1_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%dom1_mora],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic1",[vl_%dom1_mora]),
+			                        [domic1],
+			                        0),
+			                [domic1])
+			    )
+		formatString: #,0.0
+		lineageTag: 55d4aa54-3ac7-49a5-bf4d-c73c09094444
+
+	measure domic1_tot = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=10)
+		formatString: #,0
+		lineageTag: 2e5f2790-20e7-4d01-b784-4dbc94c88905
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure vl_%dom1_mora = DIVIDE([domic1_sim],[domic1_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: 53d342e6-c699-4ae4-8397-07c7f7ad875f
+
+	measure domic2_cat = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=20)
+		formatString: #,0
+		lineageTag: 7daee3fa-ebd4-43a8-bbe0-f46f043b53b5
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure domic2_tot = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=20,ISTEXT(d_moradia[no3_mora]))
+		formatString: #,0
+		lineageTag: 75c94e42-3b65-40e8-a68b-2ba19ea4cd65
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure vl_%dom2_mora = DIVIDE([domic2_cat],[domic2_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: 585b6032-db30-452e-aeb2-174a4ac1a897
+
+	measure mapa2d_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%dom2_mora],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic2",[vl_%dom2_mora]),
+			                        [domic2],
+			                        0),
+			                [domic2])
+			    )
+		formatString: 0.0
+		lineageTag: 7345c496-cb79-4ba1-ab11-3cee31c30acd
+
+	measure mapa2d_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic2",[vl_%dom2_mora]),
+			                        [domic2])
+			                )
+		formatString: 0.0
+		lineageTag: 7e6f1a02-d685-43a8-8b42-e640061488ee
+
+	measure morad2_cat = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=25)
+		formatString: #,0
+		lineageTag: a341dbc1-607f-4417-b8c0-54cd48af747d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure morad2_tot = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=25,ISTEXT(d_moradia[no3_mora]))
+		formatString: #,0
+		lineageTag: 8a1f7bb5-bd06-42fe-bbc7-8cbb42367326
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure vl_%mora2_mora = DIVIDE([morad2_cat],[morad2_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: 172248a0-9925-4b51-855c-0eb58247aa61
+
+	measure mapa2m_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "morad2",[vl_%mora2_mora]),
+			                        [morad2])
+			                )
+		formatString: 0.0
+		lineageTag: 253d6748-8128-4873-9725-7690373d34ed
+
+	measure mapa2m_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%mora2_mora],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "morad2",[vl_%mora2_mora]),
+			                        [morad2],
+			                        0),
+			                [morad2])
+			    )
+		formatString: 0.0
+		lineageTag: 21652d24-a554-42f4-b38e-4d71acb9bc0d
+
+	measure domic3_tot = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=30,ISTEXT(d_moradia[no3_mora]))
+		formatString: #,0
+		lineageTag: fd9e3164-26cf-4bb3-82a1-6b559a464da9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure domic4_tot = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=40,ISTEXT(d_moradia[no3_mora]))
+		formatString: #,0
+		lineageTag: e5a78b15-e87b-4a7a-9cf7-81aed6406f85
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure domic5_tot = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=50,ISTEXT(d_moradia[no3_mora]))
+		formatString: #,0
+		lineageTag: 469d163b-a7f6-455a-a70f-57f7c1cd6147
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure domic3_cat = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=30)
+		formatString: #,0
+		lineageTag: 9a2cc1c0-cf8f-4121-8bd2-1c10ff86085e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure domic4_cat = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=40)
+		formatString: #,0
+		lineageTag: 7f64cb25-9c37-4ed7-8a0a-230ca199c269
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure domic5_cat = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=50)
+		formatString: #,0
+		lineageTag: 23d0f081-5a55-4b81-809c-a98ba32a3f67
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure vl_%dom3_mora = DIVIDE([domic3_cat],[domic3_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: 52f9e972-c8f9-4c3d-8580-281f50414aab
+
+	measure vl_%dom4_mora = DIVIDE([domic4_cat],[domic4_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: 1b67ba86-5948-4203-a94a-3f740991268e
+
+	measure vl_%dom5_mora = DIVIDE([domic5_cat],[domic5_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: b1f1d87d-2201-4c69-9442-1e71304c6ee1
+
+	measure mapa3d_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic3",[vl_%dom3_mora]),
+			                        [domic3])
+			                )
+		formatString: 0.0
+		lineageTag: bf4bd597-094f-4cf6-894b-84d4a84d05d1
+
+	measure mapa3d_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%dom3_mora],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic3",[vl_%dom3_mora]),
+			                        [domic3],
+			                        0),
+			                [domic3])
+			    )
+		formatString: 0.0
+		lineageTag: 249c9a21-0a7d-4fae-a44e-d4d1e20fb6c9
+
+	measure mapa4d_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic4",[vl_%dom4_mora]),
+			                        [domic4])
+			                )
+		formatString: 0.0
+		lineageTag: e1aad856-b03e-4900-a63e-801c90a480ac
+
+	measure mapa4d_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%dom4_mora],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic4",[vl_%dom4_mora]),
+			                        [domic4],
+			                        0),
+			                [domic4])
+			    )
+		formatString: 0.0
+		lineageTag: aca5026d-0bcd-4cd8-8489-d848a0394376
+
+	measure mapa5d_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic5",[vl_%dom5_mora]),
+			                        [domic5])
+			                )
+		formatString: 0.0
+		lineageTag: 2177458a-f0ff-4fec-b753-0aee297df104
+
+	measure mapa5d_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%dom5_mora],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "domic5",[vl_%dom5_mora]),
+			                        [domic5],
+			                        0),
+			                [domic5])
+			    )
+		formatString: 0.0
+		lineageTag: 3ab7f6e4-fd09-4fc9-8a26-fa94f9e7dc3d
+
+	measure vl_%mora3_mora = DIVIDE([morad3_cat],[morad3_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: 244563b1-ac78-4ec4-a278-0e029607fca9
+
+	measure morad3_cat = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=35)
+		formatString: #,0
+		lineageTag: b671f2a3-0e30-44c9-a629-0305e275b24a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure morad3_tot = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=35,ISTEXT(d_moradia[no3_mora]))
+		formatString: #,0
+		lineageTag: 52ad3e88-500d-4b64-a0b2-a5dc4d1a9c90
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure morad4_cat = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=45)
+		formatString: #,0
+		lineageTag: f75561d9-d66d-4b19-a386-29cd9e1645b3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure morad4_tot = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=45,ISTEXT(d_moradia[no3_mora]))
+		formatString: #,0
+		lineageTag: df58d5f5-fcf6-4b5e-b9b8-dd4d23383a98
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure vl_%mora4_mora = DIVIDE([morad4_cat],[morad4_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: 261e7f6e-5d94-42a7-b91e-6913dabb7a0e
+
+	measure morad5_cat = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=55)
+		formatString: #,0
+		lineageTag: 13e467c9-c77a-4b0f-b67c-f95c66479f2a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure morad5_tot = CALCULATE(SUM(f_moradia[vl_domic]),f_moradia[co_quest]=55,ISTEXT(d_moradia[no3_mora]))
+		formatString: #,0
+		lineageTag: 223e778d-c848-45db-b13c-b355cc6cda62
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure vl_%mora5_mora = DIVIDE([morad5_cat],[morad5_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: 41e18c42-8fc7-4154-8edf-a90977ccac9d
+
+	measure mapa3m_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "morad3",[vl_%mora3_mora]),
+			                        [morad3])
+			                )
+		formatString: 0.0
+		lineageTag: d8a7861e-e686-4382-90f3-9bf7a1526dc4
+
+	measure mapa3m_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%mora3_mora],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "morad3",[vl_%mora3_mora]),
+			                        [morad3],
+			                        0),
+			                [morad3])
+			    )
+		formatString: 0.0
+		lineageTag: 00472d67-3808-4a63-9417-3626f2812810
+
+	measure mapa4m_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "morad4",[vl_%mora4_mora]),
+			                        [morad4])
+			                )
+		formatString: 0.0
+		lineageTag: 930b46b6-fd47-4846-8438-2560e2db3967
+
+	measure mapa4m_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%mora4_mora],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "morad4",[vl_%mora4_mora]),
+			                        [morad4],
+			                        0),
+			                [morad4])
+			    )
+		formatString: 0.0
+		lineageTag: 8a9db3e6-a4d5-43a3-a892-4ba44e21e6b0
+
+	measure mapa5m_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "morad5",[vl_%mora5_mora]),
+			                        [morad5])
+			                )
+		formatString: 0.0
+		lineageTag: f5fc7a1a-4acd-4d0b-8cd8-49701e1785a2
+
+	measure mapa5m_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%mora5_mora],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "morad5",[vl_%mora5_mora]),
+			                        [morad5],
+			                        0),
+			                [morad5])
+			    )
+		formatString: 0.0
+		lineageTag: 7c7bc6b8-718a-4cd3-b845-f908530c3415
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cb5790e-8bff-42a6-b608-205a4e026316
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d67f446-0dca-4897-befd-daf25b24c915
+		summarizeBy: none
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_quest
+		dataType: int64
+		formatString: 0
+		lineageTag: 6707ed57-5a2b-4e18-92b4-cd1a39c24e8e
+		summarizeBy: sum
+		sourceColumn: co_quest
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_mora
+		dataType: int64
+		formatString: 0
+		lineageTag: 6aac688e-2fca-4437-a235-065c75ef5dfd
+		summarizeBy: none
+		sourceColumn: co_mora
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_domic
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ae23d3dc-6be5-415c-b647-7c9b411e4d0e
+		summarizeBy: sum
+		sourceColumn: vl_domic
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_moradia = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_06_moradia.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_reg", Int64.Type}, {"co_quest", Int64.Type}, {"co_mora", Int64.Type}, {"vl_domic", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

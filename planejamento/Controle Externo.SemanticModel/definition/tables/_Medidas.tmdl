@@ -1,0 +1,201 @@
+table _Medidas
+	lineageTag: 06382402-aa11-44b4-8b3c-7780415b4c71
+
+	measure 'Índice de Coerência Máximo' = 1
+		formatString: 0
+		displayFolder: IEG\Coerência
+		lineageTag: aab36824-5cab-45a4-a753-d5d39c87e8f0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Índice de Coerência Máximo Aceitável' = 0.4
+		formatString: 0.00
+		displayFolder: IEG\Coerência
+		lineageTag: 47a8d995-ed29-44f1-8b49-6fce44dfa5b8
+
+	measure 'Índice de Coerência Máximo Desejável' = 0.2
+		formatString: 0.00
+		displayFolder: IEG\Coerência
+		lineageTag: 00a5fe6a-4ccc-4b7c-9f07-5549f6912757
+
+	measure 'Índice de Coerência Mínimo' = 0
+		formatString: 0
+		displayFolder: IEG\Coerência
+		lineageTag: a68d468e-c398-4fbf-bd41-80c1972a7dbf
+
+	measure 'Posição Indicador' = ROWNUMBER(ALLSELECTED('Indicador Apuração'))
+		formatString: 0
+		lineageTag: ab5c7155-e3bc-4c0a-b47d-a111e40c5b12
+
+	measure 'Total Indicadores' = COUNT('Produto'[Código Produto])+0.2
+		formatString: 0
+		lineageTag: 88c2efb7-05e3-4e86-b87d-f15e7759c226
+
+	measure 'Cor de Tela Opaca quando Programa Selecionado' = IF(ISBLANK(SELECTEDVALUE(Programa[Nome Programa])), "White", "#FFFFFF00")
+		displayFolder: Cores de Visuais
+		lineageTag: 801f0a81-bacb-49cd-a6f0-a1413587c2a8
+
+	measure 'Cor de Visual Indicador de Resultado' = IF(SELECTEDVALUE(Indicador[Categoria Indicador], "Resultado") <> "Resultado", "#FFF1E000", "Black")
+		displayFolder: Cores de Visuais
+		lineageTag: ddcff6f0-61f8-4762-b7f8-3bbc5164d4d7
+
+	measure 'Cor de Visual Indicador de Produto' = IF(SELECTEDVALUE(Indicador[Categoria Indicador], "Produto") <> "Produto", "#FFF1E000", "Black")
+		displayFolder: Cores de Visuais
+		lineageTag: d175e2ee-7fbb-4cb7-b9d9-eeaebb757975
+
+	measure 'Cor de Visual Produto com Meta Prioritária' = IF(SELECTEDVALUE(Produto[Produto Prioritário]), "#FFF1E000", "White")
+		displayFolder: Cores de Visuais
+		lineageTag: 101a006f-62e4-4dc2-942e-75a5d3d69ba9
+
+	measure 'Cor de Visual quando Produto Selecionado' = IF(ISBLANK(SELECTEDVALUE(Produto[Nome Produto])), "#FFFFFF00", "Black")
+		displayFolder: Cores de Visuais
+		lineageTag: f649eea0-7640-4d49-b93f-540dbb8a7041
+
+	measure 'Cor de Visual quando OE Selecionado' = IF(ISBLANK(SELECTEDVALUE('Objetivos Estratégicos'[Nome])), "#FFFFFF00", "Black")
+		displayFolder: Cores de Visuais
+		lineageTag: c032b627-e1ac-471f-93fc-a7cd9f069af6
+
+	measure 'Produto Filtrado' = IF(SELECTEDVALUE(Produto[Nome Produto], "") == "INDICADORES DE RESULTADO", "", "Produto")
+		lineageTag: 5db9b424-e21a-4997-8fdb-ea4997339107
+
+	measure 'Cor de Visual quando Programa Selecionado' = IF(AND(NOT(ISBLANK(SELECTEDVALUE(Programa[Nome Programa]))), ISBLANK(SELECTEDVALUE(Produto[Nome Produto]))), "Black", "#FFFFFF00")
+		displayFolder: Cores de Visuais
+		lineageTag: bbfb71a1-d4e8-4bea-bcdd-20eb9c228230
+
+	measure 'Pontuação de Coerência entre Indicadores' =
+			
+			VAR media_coerencia = CALCULATE(AVERAGE('IEG-E i-PLAN Programa'[Índice de Coerência no Ano]), 'IEG-E i-PLAN Programa'[Índice de Coerência Válido?])
+			RETURN IF(media_coerencia <= [Índice de Coerência Máximo Desejável], [Pontuação Máxima IEG], IF(media_coerencia >= [Índice de Coerência Máximo Aceitável], [Pontuação Mínima IEG], (([Índice de Coerência Máximo Aceitável] - media_coerencia)/[Índice de Coerência Máximo Desejável])*[Pontuação Máxima IEG]))
+		displayFolder: IEG\Coerência
+		lineageTag: d020a4a9-342b-4fb2-8e7e-911ff5d26b0d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pontuação Máxima IEG' = 250
+		formatString: 0
+		displayFolder: IEG
+		lineageTag: 42328daf-c272-4b9c-bffa-5e7c8943fdb0
+
+	measure 'Pontuação Mínima IEG' = 0
+		formatString: 0
+		displayFolder: IEG
+		lineageTag: 87b70ad0-8aa4-44b4-acfe-3d6334b4184b
+
+	measure 'Equilibrio Orçamentário Máximo Desejável' = 0.2
+		displayFolder: IEG\Equilíbrio Orçamentário
+		lineageTag: f28d6c09-a4c4-47f7-beaa-3e0d259de9ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Equilíbrio Orçamentário Máximo Aceitável' = 0.4
+		formatString: 0
+		displayFolder: IEG\Equilíbrio Orçamentário
+		lineageTag: 44d75dc0-d4ef-44a0-986d-727c49a986fc
+
+	measure 'Equilíbrio Orçamentário Mínimo' = 0
+		formatString: 0
+		displayFolder: IEG\Equilíbrio Orçamentário
+		lineageTag: edc8d172-a433-467d-b782-c8f494beaa56
+
+	measure 'Equilíbrio Orçamentário Máximo' = 1
+		formatString: 0
+		displayFolder: IEG\Equilíbrio Orçamentário
+		lineageTag: 09231113-5bf0-411e-9231-37beeffef5e7
+
+	measure 'Pontuação de Equilíbrio Orçamentário' =
+			
+			VAR media_equilibrio = CALCULATE(AVERAGE('IEG-E i-PLAN Programa'[Equilíbrio Orçamentário no Ano]))
+			RETURN IF(media_equilibrio <= [Equilibrio Orçamentário Máximo Desejável], [Pontuação Máxima IEG], IF(media_equilibrio >= [Equilíbrio Orçamentário Máximo Aceitável], [Pontuação Mínima IEG], (([Equilíbrio Orçamentário Máximo Aceitável] - media_equilibrio)/[Equilibrio Orçamentário Máximo Desejável])*[Pontuação Máxima IEG]))
+		displayFolder: IEG\Equilíbrio Orçamentário
+		lineageTag: c3d8f02c-9522-4f3f-97b4-678bef6faa41
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa de Alteração do Planejamento Ideal Mínima' = 0.9
+		formatString: 0
+		displayFolder: IEG\Alteração Planejamento Orçamentário
+		lineageTag: 5a5c1743-0892-4f2d-a1fb-6d967eeb0830
+
+	measure 'Taxa de Alteração do Planejamento Ideal Máxima' = 1.1
+		displayFolder: IEG\Alteração Planejamento Orçamentário
+		lineageTag: 15d251be-cf4a-4d49-bd6b-52e8b57c07a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa de Alteração do Planejamento Mínima Aceitável' = 0.5
+		displayFolder: IEG\Alteração Planejamento Orçamentário
+		lineageTag: c2460731-d13b-4d27-b06b-03d9c8ee3a4b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa de Alteração do Planejamento Máxima Aceitável' = 1.3
+		displayFolder: IEG\Alteração Planejamento Orçamentário
+		lineageTag: 2fa8092c-0df0-452f-b263-01a633923ef3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa de Alteração do Planejamento Máxima' = 2
+		formatString: 0
+		displayFolder: IEG\Alteração Planejamento Orçamentário
+		lineageTag: 84c972de-6874-4cf9-8a49-84793cd0b7e9
+
+	measure 'Percentual Mínimo de Execução de Meta Física' = 0.9
+		lineageTag: 528cdcb9-c1c5-4c77-9b22-e4ff9e53367e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Percentual Máximo de Execução de Meta Física' = 1.3
+		lineageTag: 339dd94f-2fbf-4637-bfb2-c0bdfd1f3ef3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Programas Coerentes' = COUNTROWS(FILTER('IEG-E i-PLAN Programa', 'IEG-E i-PLAN Programa'[Programa é Coerente?] = TRUE()))
+		formatString: 0
+		displayFolder: IEG\Coerência
+		lineageTag: 8a5c6831-1280-4ea1-ae07-d288a285ae5d
+
+	measure 'Abaixo de 90%' =
+			
+			CALCULATE(
+			    COUNTROWS('Indicador Apuração'),
+			     'Indicador Apuração'[Percentual de Cumprimento da Meta do Ano] < 0.9
+			)
+		formatString: 0
+		lineageTag: 10af3a99-ece5-4dda-8d0d-1d55bd46ee96
+
+	measure 'Acima de 130%' =
+			
+			CALCULATE(
+			    COUNTROWS('Indicador Apuração'),
+			     'Indicador Apuração'[Percentual de Cumprimento da Meta do Ano] > 1.3
+			)
+		formatString: 0
+		lineageTag: a87b3e5a-f419-4e62-b7d2-c83b690f9910
+
+	measure 'Entre 90% e 130%' =
+			
+			CALCULATE(
+			    COUNTROWS('Indicador Apuração'),
+			     'Indicador Apuração'[Percentual de Cumprimento da Meta do Ano] >= 0.9,
+			     'Indicador Apuração'[Percentual de Cumprimento da Meta do Ano] <= 1.3
+			)
+		formatString: 0
+		lineageTag: 5c0ea04d-6548-4b29-b14b-dedccdd55524
+
+	column _Medidas
+		isHidden
+		formatString: 0
+		lineageTag: 5b6744be-813d-4b59-a23a-a962778029ec
+		summarizeBy: sum
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas-c8267982-f00d-4b9e-acb9-14bf4138c978 = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 40120ee0ed734f22824095957c8c8848
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

@@ -1,0 +1,24 @@
+table Ultima_Atualizacao_dos_Dados
+	lineageTag: 4f955292-21ea-4053-b080-43767e1a4893
+	sourceLineageTag: [dbo].[Ultima_Atualizacao_dos_Dados]
+
+	column Última_Atualização
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: a5ca979e-18d0-4eee-afea-a0ab3e15ab30
+		sourceLineageTag: Última_Atualização
+		summarizeBy: none
+		sourceColumn: Última_Atualização
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ultima_Atualizacao_dos_Dados-4231ba40-0f4b-42a2-b3c2-ca535687b04a = entity
+		mode: directLake
+		source
+			entityName: Ultima_Atualizacao_dos_Dados
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

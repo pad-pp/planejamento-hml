@@ -1,0 +1,22 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship a1833b25-7f8e-4d0c-99de-ccd644366bf6
+	fromColumn: f_iqp.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 4bd510f2-d743-4d6e-910e-969466dc320b
+	fromColumn: f_ipt.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship b931a205-fdfd-4b2c-be29-477b1a0976f9
+	fromColumn: f_ivrp.ano_ref
+	toColumn: d_periodo.ano_ref
+

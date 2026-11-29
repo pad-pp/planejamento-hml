@@ -1,0 +1,44 @@
+table Produto_Politica_Publica
+	lineageTag: 8429a76f-cf4e-4738-ace9-307e764a21e8
+	sourceLineageTag: [dbo].[Produto_Politica_Publica]
+
+	column Código_Produto
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c1615b05-749a-4140-9d38-aca7636cf82c
+		sourceLineageTag: Código_Produto
+		summarizeBy: none
+		sourceColumn: Código_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Política_Pública
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 988b523c-e46d-4e9e-add9-5c867345aac0
+		sourceLineageTag: Política_Pública
+		summarizeBy: none
+		sourceColumn: Política_Pública
+
+		annotation SummarizationSetBy = Automatic
+
+	column Política_Pública_Descrição
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 6e1ec72e-0563-4810-8d62-2d025460e054
+		sourceLineageTag: Política_Pública_Descrição
+		summarizeBy: none
+		sourceColumn: Política_Pública_Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Produto_Politica_Publica-11b30cb2-0efd-47be-9a3e-22733d97ab7e = entity
+		mode: directLake
+		source
+			entityName: Produto_Politica_Publica
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

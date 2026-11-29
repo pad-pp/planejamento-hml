@@ -1,0 +1,78 @@
+table Indicador_Historico_Metas
+	lineageTag: 82859fd2-ea79-480d-aa8f-0982339ee725
+	sourceLineageTag: [dbo].[Indicador_Historico_Metas]
+
+	column Código_Indicador
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 77051ac8-0cac-4866-92d1-f3c78c02b235
+		sourceLineageTag: Código_Indicador
+		summarizeBy: none
+		sourceColumn: Código_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 05778860-da27-4de0-a958-c1d0afe909d8
+		sourceLineageTag: Ano
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Fase
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: f8e1a712-861a-463a-8e25-325fa334540b
+		sourceLineageTag: Código_Fase
+		summarizeBy: sum
+		sourceColumn: Código_Fase
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sigla_Fase
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: bcc2438f-2261-49b0-9de8-d8ef285eeab5
+		sourceLineageTag: Sigla_Fase
+		summarizeBy: none
+		sourceColumn: Sigla_Fase
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meta
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 16d40290-c758-433f-a85b-d2df505b30f4
+		sourceLineageTag: Meta
+		summarizeBy: sum
+		sourceColumn: Meta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Tipo_Meta
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: e5327274-410b-40b9-9d22-d87c7f69ef4b
+		sourceLineageTag: Tipo_Meta
+		summarizeBy: none
+		sourceColumn: Tipo_Meta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicador_Historico_Metas-9e9dc022-4f1f-49bd-b063-dd73dfd8ce68 = entity
+		mode: directLake
+		source
+			entityName: Indicador_Historico_Metas
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

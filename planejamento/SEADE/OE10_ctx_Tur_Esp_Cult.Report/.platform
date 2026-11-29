@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE10_ctx_Tur_Esp_Cult"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e26dde62-2cb2-9b1b-4468-52a73af41580"
+  }
+}

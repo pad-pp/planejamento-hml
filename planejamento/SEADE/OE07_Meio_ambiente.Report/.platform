@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE07_Meio_ambiente"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b75ef141-f4b6-9c90-4321-cea799c47ccc"
+  }
+}

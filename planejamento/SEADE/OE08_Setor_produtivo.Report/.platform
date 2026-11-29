@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE08_Setor_produtivo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f18c0296-b328-bda9-49ce-a0c5013d3161"
+  }
+}

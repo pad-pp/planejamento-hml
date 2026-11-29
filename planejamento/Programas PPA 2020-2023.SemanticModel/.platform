@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Programas PPA 2020-2023"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4d13d88f-f9bd-b125-45c2-0d38851731c6"
+  }
+}

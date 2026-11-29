@@ -1,0 +1,83 @@
+table 'Produto ODS'
+	lineageTag: aec01ca9-2ee6-4c39-84d4-c0813b5f7c7d
+
+	column 'Código Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: a0d18489-0a10-438a-ae23-98b6daffe176
+		summarizeBy: none
+		sourceColumn: Código Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código ODS'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8aae22b8-6553-480f-9a14-906bcf8352d2
+		summarizeBy: none
+		sourceColumn: Código ODS
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = User
+
+	column 'Nome ODS'
+		dataType: string
+		lineageTag: d2cda713-3525-4ee0-8797-e4ef12117c1e
+		summarizeBy: none
+		sourceColumn: Nome ODS
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Meta'
+		dataType: int64
+		formatString: 0
+		lineageTag: 232d7a19-06e3-4b12-91ca-d2e89e74bbc3
+		summarizeBy: none
+		sourceColumn: Código Meta
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Nome Meta'
+		dataType: string
+		lineageTag: 23b938cd-215a-439d-8cc1-3541534593cd
+		summarizeBy: none
+		sourceColumn: Nome Meta
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Completo Meta'
+		dataType: string
+		lineageTag: edcdda46-7b74-49aa-919c-ea1f3c85006a
+		summarizeBy: none
+		sourceColumn: Código Completo Meta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Produto ODS-1382f296-534d-4a7a-8470-46cea92fe0c1' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("6wulhtcapyqe5g3tfjv5bptbuq-nsqjr4bfylle3iuxivsibrhwgq.datawarehouse.fabric.microsoft.com", "pad_pp_modelo_semantico"),
+				    df = Fonte{[Schema="dbo",Item="v_produto_ods"]}[Data]
+				in
+				    df
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

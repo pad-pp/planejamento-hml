@@ -1,0 +1,121 @@
+table 'Análise Justificativas IA'
+	lineageTag: a63480e9-4535-4697-8c9d-36afa73e4e4a
+
+	column 'Código Indicador'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f8f2afb-3d72-49c5-b739-1cab56beee6e
+		summarizeBy: none
+		sourceColumn: Código Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: c3878091-293d-4efd-b567-34382d29d0b3
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Pergunta'
+		dataType: int64
+		formatString: 0
+		lineageTag: 81837d5f-bb2b-4050-8096-ebb60435229a
+		summarizeBy: none
+		sourceColumn: Id Pergunta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resposta
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 008252bf-1184-4131-8de8-58b94b9eee95
+		summarizeBy: count
+		sourceColumn: Resposta
+
+		annotation SummarizationSetBy = User
+
+	column 'Data Analise'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: a3bbef6c-7303-4c24-8711-67e3d02b89d5
+		summarizeBy: none
+		sourceColumn: Data Analise
+
+		variation Variation
+			isDefault
+			relationship: 82815e95-b164-479b-b897-bc8771bf41f3
+			defaultHierarchy: LocalDateTable_158e2adc-7e5b-4fb1-a214-e631698a3a55.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Justificativa
+		dataType: string
+		lineageTag: 11111111-2222-3333-4444-555555555555
+		summarizeBy: none
+		sourceColumn: Justificativa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Versão Prompt'
+		dataType: string
+		lineageTag: 910ffbdf-1b33-4e26-8f26-93e19a48ab1e
+		summarizeBy: none
+		sourceColumn: Versão Prompt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modelo LLM'
+		dataType: string
+		lineageTag: 8e6738ef-3544-4077-9627-044a9a629fd8
+		summarizeBy: none
+		sourceColumn: Modelo LLM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: e20d2319-3043-41d8-93ef-c4454edcae9b
+		summarizeBy: sum
+		sourceColumn: Código Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Atende? = IF([Resposta], 1, 0)
+		formatString: 0
+		lineageTag: 8bbdbf5d-55ac-4705-99cb-27fb6ddf832d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Análise Justificativas IA' = m
+		mode: import
+		source =
+				let
+				    // Lakehouse MonitoramentoRiscos — fonte direta (sem Warehouse). Gerado via Power BI Desktop: Get Data -> Lakehouse
+				    // Se publicar no workspace do Lakehouse, substitua workspaceId/lakehouseId pelos valores do portal (Lakehouse -> Properties -> Copy IDs)
+				    // Alternativa SQL: Fonte = Sql.Database("SEU_LAKEHOUSE_SQL_ENDPOINT", "MonitoramentoRiscos"),
+				    Fonte = Sql.Database("6wulhtcapyqe5g3tfjv5bptbuq-opuyt6vmlbne7dponfisybylqa.datawarehouse.fabric.microsoft.com", "MonitoramentoRiscos"),
+				    dbo_analises_ia = Fonte{[Schema="dbo",Item="analises_ia"]}[Data],
+				    #"Colunas Renomeadas" = Table.RenameColumns(dbo_analises_ia,{{"id_indicador", "Código Indicador"}, {"ano", "Ano"}, {"id_produto", "Código Produto"}, {"id_pergunta", "Id Pergunta"}, {"resposta", "Resposta"}, {"justificativa", "Justificativa"}, {"dt_analise_utc", "Data Analise"}, {"modelo_ia", "Modelo LLM"}, {"versao_prompt", "Versão Prompt"}}),
+				    #"Apenas Analisados" = Table.SelectRows(#"Colunas Renomeadas", each [status_analise] = "ANALISADO"),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Apenas Analisados",{"status_analise"}),
+				    Colunas = List.RemoveItems(Table.ColumnNames(#"Colunas Removidas"), {"Código Indicador", "Ano", "Id Pergunta"}),
+				    #"Agrupadas" = Table.Group(#"Colunas Removidas", {"Código Indicador", "Ano", "Id Pergunta"}, {{"Data Máxima", each List.Max([Data Analise]), type nullable datetime}, {"Resto", each _, type table []}}),
+				    #"Resto Expandido" = Table.ExpandTableColumn(#"Agrupadas", "Resto", Colunas),
+				    #"Apenas Última Análise" = Table.SelectRows(#"Resto Expandido", each [Data Analise] = [Data Máxima]),
+				    #"Data Máxima Removida" = Table.RemoveColumns(#"Apenas Última Análise",{"Data Máxima"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Data Máxima Removida",{{"Data Analise", type datetime}, {"Código Produto", Int64.Type}, {"Resposta", type logical}}),
+				    #"Data com Time Zone -3" = Table.TransformColumns(#"Tipo Alterado",{{"Data Analise", each _ - #duration(0,3,0,0), type datetime}})
+				in
+				    #"Data com Time Zone -3"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

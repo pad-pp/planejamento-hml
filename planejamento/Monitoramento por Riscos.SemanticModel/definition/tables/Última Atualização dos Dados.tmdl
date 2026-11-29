@@ -1,0 +1,42 @@
+table 'Última Atualização dos Dados'
+	lineageTag: 8f517d63-b89a-46a8-9909-ebc57a015501
+
+	column 'Data Últimos Dados'
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn:ss
+		lineageTag: 11e92617-5dc1-43af-b0e9-fa822380a985
+		summarizeBy: none
+		sourceColumn: Data Últimos Dados
+
+		variation Variation
+			isDefault
+			relationship: fd0932e3-1fb8-4732-965b-6d4572830b64
+			defaultHierarchy: LocalDateTable_a6df3193-7635-483e-94f4-9f1d4e681fdd.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Última Atualização dos Dados' = m
+		mode: import
+		source =
+				let
+				    Fonte1 = Table.SelectColumns(#"Indicador Apuração", {"Data Comentário da Execução"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(Fonte1,{{"Data Comentário da Execução", "Data"}}),
+				    Fonte2 = Table.SelectColumns(#"Análise Justificativas IA", {"Data Analise"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(Fonte2,{{"Data Analise", "Data"}}),
+				    Uniao = Table.Combine({#"Colunas Renomeadas1", #"Colunas Renomeadas2"}, {"Data"}),
+				    #"Linhas Classificadas" = Table.Sort(Uniao,{{"Data", Order.Descending}}),
+				    Data = #"Linhas Classificadas"{0}[Data],
+				    #"Convertido para Tabela" = #table(1, {{Data}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Convertido para Tabela",{{"Column1", "Data Últimos Dados"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"Data Últimos Dados", type datetime}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

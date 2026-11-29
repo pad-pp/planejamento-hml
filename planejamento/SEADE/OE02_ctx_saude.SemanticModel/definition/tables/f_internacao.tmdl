@@ -1,0 +1,109 @@
+table f_internacao
+	lineageTag: d8483702-53a4-41fe-9bb2-bdd45ca6c2ae
+
+	measure n_todas_inte = ```
+			CALCULATE(SUM(f_internacao[n_internacao]),f_internacao[cat_interna]="todas_inte") 
+			```
+		formatString: #,0
+		lineageTag: e7310396-2f56-4c40-87c3-264afd19f873
+
+	measure n_icsab = ```
+			CALCULATE(SUM(f_internacao[n_internacao]),f_internacao[cat_interna]="ICSAB") 
+			```
+		formatString: #,0
+		lineageTag: 1193893f-44ff-4e46-9269-e53d5db09871
+
+	measure vl_%_icsab = DIVIDE([n_icsab],[n_todas_inte],BLANK())*100
+		formatString: 0.0
+		lineageTag: 3c8ceb5f-3a04-45aa-9cb8-3ee68577595a
+
+	measure vl_%_icsab_sp = CALCULATE(DIVIDE([n_icsab],[n_todas_inte],BLANK())*100,ISTEXT(d_agr_regiao[no_agr_reg]), ISTEXT(d_muni_ppa[no_muni]))
+		formatString: 0.0
+		lineageTag: 15c2f4db-37aa-43a3-a6f7-e80cb998c0a4
+
+	measure LmInMap_5 = ```
+			
+			 VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 VAR minimo = MINX(TOPN(
+			                        1,
+			                        ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc5",
+			                                    [vl_%_icsab]
+			                        ),
+			                        [perc5],
+			                        ASC),
+			                [perc5])
+			 RETURN
+			            IF(selec_muni," ",
+			                IF(minimo>0,minimo,0)
+			            )
+			```
+		formatString: 0.0
+		lineageTag: d24a332e-88c1-4ded-8f2e-b1ed1f8584a0
+
+	measure LmSuMap_5 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[vl_%_icsab],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc5",
+			                                    [vl_%_icsab]
+			                                    ),[perc5]>0),
+			                        [perc5],
+			                    DESC),
+			                [perc5])
+			            )
+		formatString: 0.0
+		lineageTag: ac5fac22-9912-413a-bebf-f743b8229c0e
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: 05e1dce6-af70-4571-8f76-6f84727c4789
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_interna
+		dataType: string
+		lineageTag: cb48eb35-7c09-4f09-8368-437cdae75b3f
+		summarizeBy: none
+		sourceColumn: cat_interna
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 37a3b2c1-c9f2-4aa0-9133-c2ce5685d7dd
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_internacao
+		dataType: int64
+		formatString: 0
+		lineageTag: ba16d692-8d94-4672-8fa4-314b9e6af3cd
+		summarizeBy: sum
+		sourceColumn: n_internacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_internacao = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_02_5_internacao.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge6", Int64.Type}, {"cat_interna", type text}, {"ano_ref", Int64.Type}, {"n_internacao", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

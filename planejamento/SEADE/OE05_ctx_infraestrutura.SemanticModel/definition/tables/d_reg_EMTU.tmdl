@@ -1,0 +1,70 @@
+table d_reg_EMTU
+	lineageTag: a4e55df9-98a4-4e52-ae27-e2f98b33c90c
+
+	column co_reg_emtu
+		dataType: int64
+		formatString: 0
+		lineageTag: 273eec30-d437-409b-8d3b-a6d3f88538db
+		summarizeBy: none
+		sourceColumn: co_reg_emtu
+
+		annotation SummarizationSetBy = Automatic
+
+	column no1_agr_reg_emtu
+		dataType: string
+		lineageTag: 5506e0d3-5193-4499-a1df-5da520f8e993
+		summarizeBy: none
+		sourceColumn: no1_agr_reg_emtu
+
+		annotation SummarizationSetBy = Automatic
+
+	column no2_agr_reg_emtu
+		dataType: string
+		lineageTag: 9887c68d-d176-4e17-9550-96735e242706
+		summarizeBy: none
+		sourceColumn: no2_agr_reg_emtu
+
+		annotation SummarizationSetBy = Automatic
+
+	column no3_agr_reg_emtu
+		dataType: string
+		lineageTag: 0ca50d32-2123-447e-b8b9-b4555abfb833
+		summarizeBy: none
+		sourceColumn: no3_agr_reg_emtu
+		sortByColumn: or_agr1
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_agr1
+		dataType: int64
+		formatString: 0
+		lineageTag: ea21e837-4ee2-403c-9f0b-098d824dcfb2
+		summarizeBy: none
+		sourceColumn: or_agr1
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_agr2
+		dataType: int64
+		formatString: 0
+		lineageTag: dae4f762-7c14-4579-83c2-65df23738605
+		summarizeBy: none
+		sourceColumn: or_agr2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_reg_EMTU = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_reg_EMTU_Sheet = Fonte{[Item="d_reg_EMTU",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_reg_EMTU_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg_emtu", Int64.Type}, {"no1_agr_reg_emtu", type text}, {"no2_agr_reg_emtu", type text}, {"no3_agr_reg_emtu", type text}, {"or_agr1", Int64.Type}, {"or_agr2", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

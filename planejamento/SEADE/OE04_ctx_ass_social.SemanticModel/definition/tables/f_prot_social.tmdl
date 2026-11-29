@@ -1,0 +1,122 @@
+table f_prot_social
+	lineageTag: b7f16c44-0cf7-4d51-a65c-348621a6d58a
+
+	measure ind_pr_so_mapa =
+			
+			VAR n_muni = SUM(f_prot_social[ind_tem])
+			RETURN
+			IF(n_muni>=1,1,0)
+		formatString: 0
+		lineageTag: 2f5ceb8f-ab89-4da5-a9d6-4e9a5e9dc1a1
+
+	measure qtdd_muni_graf = ```
+			
+			VAR aux=COUNTROWS(FILTER(ADDCOLUMNS(d_muni_ppa,"ind1",[soma_tem]),[ind1]>0))
+			RETURN
+			IF(aux>0,aux,0)
+			 
+			```
+		formatString: 0
+		lineageTag: 2a987c12-5c4f-4b9d-88ba-8c33a98a11eb
+
+	measure soma_tem = SUM(f_prot_social[ind_tem])
+		formatString: 0
+		lineageTag: 8f48d9da-504a-4207-b929-e2053c435491
+
+	measure conta_muni = COUNTA(f_prot_social[co_ibge7])
+		formatString: 0
+		lineageTag: 8b6c2af8-d1f4-4156-a180-8b922b74276d
+
+	measure ind_mapa = IF([ind_pr_so_mapa]=1,"Possui alguma unidade de refência", "Não possui nenhuma unidade de referência")
+		lineageTag: e854123c-1540-4689-b0b6-fb114dc4780a
+
+	measure rot_min_mapa1 = ```
+			
+			    IF([qtdd_muni_graf]=0," ","Não possui nenhuma unidade de referência")
+			```
+		lineageTag: d87bee3d-e0d5-4d69-8bdd-2b742cbbc1bb
+
+	measure rot_max_mapa1 = ```
+			
+			    IF(([qtdd_muni_graf]=0),"Não possui nenhuma unidade de referência","Possui alguma unidade de referência")
+			```
+		lineageTag: c676675b-966a-4cf9-8401-b30e2f7345f0
+
+	measure ind_pr_so_mapa_final = ```
+			
+			VAR n_muni = SUM(f_prot_social[ind_tem])
+			VAR selec_rg = HASONEFILTER(d_agr_regiao[no_agr_reg])
+			VAR regiao_sel = SELECTEDVALUE(d_agr_regiao[no_agr_reg])
+			RETURN
+			IF(selec_rg,IF(regiao_sel<>BLANK(),
+			                                    IF(n_muni=0,1,
+			                                                    IF(AND(n_muni>=1,n_muni<4),2,
+			                                                                                BLANK()
+			                                                    )       
+			                                    ),
+			                                    IF(n_muni=0,BLANK(),
+			                                                    IF(AND(n_muni>=1,n_muni<4),2,
+			                                                                                BLANK()
+			                                                    )     
+			                                    )),
+			            IF(n_muni=0,1,
+			                        IF(AND(n_muni>=1,n_muni<4),2,
+			                                                    BLANK()
+			                        )     
+			            )                
+			)
+			
+			
+			```
+		formatString: 0
+		lineageTag: 189d0a57-e706-412e-9d5c-fc46ee31a224
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 54c83c2c-ddbd-4329-afdc-fdb77e2fb3e9
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d6f3236-ce2a-4148-a448-c443e2f393a2
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column no1_prot_so
+		dataType: string
+		lineageTag: 7aa6c6b3-8647-4561-a1f8-33aff35f69ba
+		summarizeBy: none
+		sourceColumn: no1_prot_so
+
+		annotation SummarizationSetBy = Automatic
+
+	column ind_tem
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b49410a-f33c-429f-9f5a-c2ca8b052824
+		summarizeBy: sum
+		sourceColumn: ind_tem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_prot_social = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_04_1_prot_soc.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_ibge7", Int64.Type}, {"CRAS", Int64.Type}, {"CREAS", Int64.Type}, {"CPOP", Int64.Type}}),
+				    #"Colunas Não Dinâmicas" = Table.UnpivotOtherColumns(#"Tipo Alterado", {"ano_ref", "co_ibge7"}, "Atributo", "Valor"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Não Dinâmicas",{{"Atributo", "no1_prot_so"}, {"Valor", "ind_tem"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+

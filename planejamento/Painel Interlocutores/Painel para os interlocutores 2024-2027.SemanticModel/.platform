@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Painel para os interlocutores 2024-2027"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "90d632ea-3640-9e34-46c7-9729931e8e58"
+  }
+}

@@ -1,0 +1,33 @@
+table f_doc_adeq_sp
+	lineageTag: 64bef5eb-c8c0-4436-bb6a-5629547f387f
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c77657f-53cd-4a12-b17f-47611eca0fbf
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_afd_sp
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7d558964-274f-42b0-8e1f-2ab25ffaf7e7
+		summarizeBy: sum
+		sourceColumn: vl_afd_sp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_doc_adeq_sp-1bb4d0e0-240e-4859-9f7a-382b32cc00f3 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_01_2_DocenAdeq_sp.csv"),[Delimiter=";", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"vl_afd_sp", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

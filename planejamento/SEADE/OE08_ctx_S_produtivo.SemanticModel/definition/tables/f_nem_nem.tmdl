@@ -1,0 +1,116 @@
+table f_nem_nem
+	lineageTag: a8b23f9b-5acd-4ce3-ae43-478b58e45553
+
+	measure n_nem_nem = CALCULATE(SUM(f_nem_nem[n_pes]),f_nem_nem[cat_jov_15_29]="Nem_nem")
+		formatString: #,0
+		lineageTag: beb35bf8-d7c1-4d18-b246-785c655b751f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure n_jov_demais = CALCULATE(SUM(f_nem_nem[n_pes]),f_nem_nem[cat_jov_15_29]="Demais")
+		formatString: #,0
+		lineageTag: 3c29a679-5b95-4a84-9331-6c359d67fe5d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure n_jov15a29 = [n_nem_nem]+[n_jov_demais]
+		formatString: #,0
+		lineageTag: ddebe91e-f0f4-4f80-aad9-b79002c68305
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure vl_%_nem_nem = DIVIDE([n_nem_nem],[n_jov15a29],BLANK())*100
+		formatString: 0.0
+		lineageTag: 9478a5c4-4dc8-43e7-8832-84aeb73f4de4
+
+	measure vl_%_nem_nem_SP =
+			
+			VAR nem_nem_SP = CALCULATE(SUM(f_nem_nem[n_pes]),f_nem_nem[cat_jov_15_29]="Nem_nem",ISTEXT(d_reg_ibge[no_agr_reg]))
+			VAR demais_SP = CALCULATE(SUM(f_nem_nem[n_pes]),f_nem_nem[cat_jov_15_29]="Demais",ISTEXT(d_reg_ibge[no_agr_reg]))
+			RETURN
+			DIVIDE(nem_nem_SP,nem_nem_SP+demais_SP,BLANK())*100
+		formatString: 0.0
+		lineageTag: 683b3623-ff51-44e0-82e3-fb8048cf7f05
+
+	measure mapa5_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "perc5",[vl_%_nem_nem]),
+			                        [perc5])
+			                )
+		formatString: 0.0
+		lineageTag: b43852e2-b21a-42ac-b91b-d323a896375a
+
+	measure mapa5_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%_nem_nem],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "perc5",[vl_%_nem_nem]),
+			                        [perc5],
+			                        0),
+			                [perc5])
+			    )
+		formatString: 0.0
+		lineageTag: 57cd7f48-fada-46ec-a6f0-3b5e826f05fa
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 85e88807-1756-4fd1-8040-54f1319e8c19
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_agr_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 90407c9a-4ebc-4833-8306-d91fa078fc12
+		summarizeBy: none
+		sourceColumn: co_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_sexo
+		dataType: int64
+		formatString: 0
+		lineageTag: 22e2f500-0845-470e-94fa-bddbc450099a
+		summarizeBy: none
+		sourceColumn: co_sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_jov_15_29
+		dataType: string
+		lineageTag: 798c5a60-0026-4554-861d-ab39c027e0e1
+		summarizeBy: none
+		sourceColumn: cat_jov_15_29
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pes
+		dataType: double
+		lineageTag: 7b6234b9-b6a6-4426-b090-9a85046600db
+		summarizeBy: sum
+		sourceColumn: n_pes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_nem_nem = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_08_5_nem_nem.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_agr_reg", Int64.Type}, {"co_sexo", Int64.Type}, {"cat_jov_15_29", type text}, {"n_pes", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

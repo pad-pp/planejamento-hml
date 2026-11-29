@@ -1,0 +1,81 @@
+table d_agr_regiao
+	lineageTag: 0f50ee89-15ff-46f5-b5ef-a711ba6f7258
+
+	measure nome_area_gen = ```
+			
+			                IF(HASONEFILTER(d_muni_ppa[no_muni]),VALUES(d_muni_ppa[no_muni]),
+			                                                    IF(HASONEFILTER(d_agr_regiao[no_agr_reg]),VALUES(d_agr_regiao[no_agr_reg]),
+			                    "Estado de São Paulo"))
+			```
+		lineageTag: c9d417d5-6381-4cd1-a9af-3512111555aa
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: ce963e06-cf33-407d-803c-19f70c2de370
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agrup
+		dataType: string
+		lineageTag: 938df6d7-9ded-4709-a5ee-5bbccc61da8f
+		summarizeBy: none
+		sourceColumn: no_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_agr_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: f95774c1-b67a-4e65-9065-b7ffe2f3d674
+		summarizeBy: sum
+		sourceColumn: co_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agr_reg
+		dataType: string
+		lineageTag: f14ac9a0-42b8-49f7-9737-c8e81332674e
+		summarizeBy: none
+		sourceColumn: no_agr_reg
+		sortByColumn: or_agr1
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_agr1
+		dataType: int64
+		formatString: 0
+		lineageTag: 95334b89-9772-4e3b-af61-ccf337c41c58
+		summarizeBy: sum
+		sourceColumn: or_agr1
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_agrup
+		dataType: int64
+		formatString: 0
+		lineageTag: 175dd53c-bbfe-4ef3-bb72-b71f541f3dd8
+		summarizeBy: sum
+		sourceColumn: id_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_agr_regiao-e38a9399-eb1b-4e5d-8753-99cedfc86163 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_agr_regiao_Sheet = Fonte{[Item="d_agr_regiao",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_agr_regiao_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"no_agrup", type text}, {"co_agr_reg", Int64.Type}, {"no_agr_reg", type text}, {"or_agr1", Int64.Type}, {"id_agrup", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

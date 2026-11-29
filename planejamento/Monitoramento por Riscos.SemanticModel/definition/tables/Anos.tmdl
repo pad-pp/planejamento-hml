@@ -1,0 +1,19 @@
+table Anos
+	lineageTag: 2d6c09d2-fb13-4fe9-a85b-a634d24bc1f9
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 7802055b-740f-4a04-acc1-50e79b635091
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Meses PPA[Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Anos = calculated
+		mode: import
+		source = DISTINCT('Meses PPA'[Ano])
+
+	annotation PBI_Id = 8ece3aa4dadc4f189ba385466379984f
+

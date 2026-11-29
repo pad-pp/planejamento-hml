@@ -1,0 +1,390 @@
+table 'Apuração Físico-Financeira'
+	lineageTag: 8a9b0c1d-5e4f-3a2b-1c0d-9e8f7a6b5c4d
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d5e6f7a-8b9c-4d1e-2a3b-4c5d6e7f8a9b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código Programa]
+
+		annotation SummarizationSetBy = User
+
+	column 'Dotação Inicial do Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 3b4c5d6e-7a8b-4c9d-0e1f-2a3b4c5d6e7f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dotação Inicial do Ano]
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Dotação no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 4c5d6e7f-8a9b-4c0d-1e2f-3a4b5c6d7e8f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dotação no Mês]
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidação Esperada no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5d6e7f8a-9b0c-4a1d-2e3f-4a5b6c7d8e9f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Liquidação Esperada no Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidação Acumulada no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 6e7f8a9b-0c1a-4b2e-3f4a-5b6c7d8e9f0a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Liquidação Acumulada no Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Código Produto'
+		formatString: 0
+		lineageTag: a44b85d3-715a-486c-942f-7d35751aea3c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código Produto]
+
+		annotation SummarizationSetBy = User
+
+	column 'Código Indicador'
+		formatString: 0
+		lineageTag: 7f788887-7bfc-4b58-8953-3e28f0745944
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código Indicador]
+
+		annotation SummarizationSetBy = User
+
+	column 'Mês Apuração'
+		formatString: mmmm" de "yyyy
+		lineageTag: dfce95c8-8a22-4e27-9d58-4e965c78f89c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês Apuração]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Ano Apuração'
+		formatString: 0
+		lineageTag: 7276dbdc-05d0-4de7-8910-d33753ab1f30
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano Apuração]
+
+		annotation SummarizationSetBy = User
+
+	column 'Meta do Ano'
+		lineageTag: d5a1b6cc-a722-4a1e-85d5-a19f5fc795d4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Meta do Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Percentual de Cumprimento da Meta do Ano'
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a86cfd29-bfff-4f88-a2e5-5578e246a9e4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Percentual de Cumprimento da Meta do Ano]
+
+		annotation SummarizationSetBy = User
+
+	column 'Percentual de Cumprimento Esperado da Meta do Ano'
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 259dd7ba-70b5-4910-ac74-4e7ccb7d6b48
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Percentual de Cumprimento Esperado da Meta do Ano]
+
+		annotation SummarizationSetBy = User
+
+	column 'Comentário da Execução'
+		lineageTag: e09e081f-acec-4766-9497-ac9266e2c61e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Comentário da Execução]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Análise de Monitoramento'
+		lineageTag: c9d1d9fe-411f-4863-9697-59ca97098097
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Análise de Monitoramento]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Apurado Acumulado no Ano'
+		formatString: 0.00
+		lineageTag: abcdfe5d-40dd-4457-95c2-6ffbceae125e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Valor Apurado Acumulado no Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Indicador'
+		lineageTag: 77e3e91d-21c9-438d-a51e-f8190912acc9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo Indicador]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Indicador'
+		lineageTag: 49bc266f-61f0-47f7-8cd0-ed9bbbd106b5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código e Nome Indicador]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valor Equivalente à Entrega Realizada'
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: ec4e1ff0-e03e-499a-a401-716b37c33c10
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Valor Equivalente à Entrega Realizada]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Variância entre Executado e Liquidado'
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a91f4be3-922e-4137-98e0-5c756c169d2f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Variância entre Executado e Liquidado]
+
+		annotation SummarizationSetBy = User
+
+	column 'Meta Esperada'
+		lineageTag: d0e94efc-4d8b-419c-962c-cacb03364dc4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Meta Esperada]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Eficiência da Meta Física'
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e8fdae21-b354-4a77-a8ad-eb3a1c58ad79
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Eficiência da Meta Física]
+
+		annotation SummarizationSetBy = User
+
+	column Polaridade
+		lineageTag: 02617426-e805-4857-8404-8d715def6937
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Polaridade]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eficiência da Liquidação Orçamentária'
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e3f2aa92-9436-4bdf-851f-51d113638ee0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Eficiência da Liquidação Orçamentária]
+
+		annotation SummarizationSetBy = User
+
+	column 'Data Comentário da Execução'
+		formatString: General Date
+		lineageTag: acf223b8-2769-4ca3-8b84-30e8123ea415
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Data Comentário da Execução]
+
+		variation Variation
+			isDefault
+			relationship: 8aeb20a2-554c-4a7e-a39a-b4f908be74eb
+			defaultHierarchy: LocalDateTable_38d2d95f-8330-4658-9cdb-5e47ac0a51ea.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É Última Apuração Física do Ano?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 16252824-7898-40bc-8354-b553751f6616
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [É Última Apuração Física do Ano?]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Houve Apuração?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fc6154b8-f3d9-47e0-af47-b6a4e36596d1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Houve Apuração?]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Esqueceu de apurar?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 75352592-5db1-45d6-9a2c-3984eaf2d46f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Esqueceu de apurar?]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Apuração Físico-Financeira' = calculated
+		mode: import
+		source = ```
+				
+				VAR SomenteMesesApuracaoDevidas = 
+				    FILTER(
+				        'Indicador Apuração',
+				        VAR CodInd = [Código Indicador]
+				        VAR Categoria = LOOKUPVALUE(Indicador[Categoria Indicador], Indicador[Código Indicador], CodInd)
+				        RETURN NOT [Indicador Descontinuado?] 
+				            && [Mês Apuração] = [Última Apuração Esperada]
+				            && Categoria = "Produto"
+				    )
+				VAR Base =
+				    FILTER(
+				        SELECTCOLUMNS(SomenteMesesApuracaoDevidas, 
+				            "Código Programa", RELATED('Indicador'[Código Programa]),
+				            "Código Produto", [Código Produto], 
+				            "Código Indicador", [Código Indicador], 
+				            "Código e Nome Indicador", CONCATENATE([Código Indicador], CONCATENATE(" - ", RELATED('Indicador'[Nome Indicador]))),
+				            "Tipo Indicador", RELATED(Indicador[Tipo de Indicador]), "Polaridade", RELATED(Indicador[Polaridade]),
+				            "Mês Apuração", [Mês Apuração], "Ano Apuração", [Ano Apuração], "É Última Apuração Física do Ano?", [É Última Apuração do Ano?],
+				            "Valor Apurado Acumulado no Ano", [Valor Apurado Acumulado no Ano], 
+				            "Meta do Ano", [Meta do Ano], "Meta Esperada", [Meta Esperada no Ano], 
+				            "Percentual de Cumprimento da Meta do Ano", [Percentual de Cumprimento da Meta do Ano], 
+				            "Percentual de Cumprimento Esperado da Meta do Ano", [Percentual de Cumprimento Esperado da Meta do Ano],
+				            "Comentário da Execução", [Comentário da Execução], "Data Comentário da Execução", [Data Comentário da Execução],
+				            "Análise de Monitoramento", [Análise de Monitoramento], "Houve Apuração?", [Houve Apuração no Mês?], "Esqueceu de apurar?", [Apuração Não Realizada Indevidamente]
+				        ),
+				        VAR CodInd = [Código Indicador]
+				        VAR MesApur = [Mês Apuração]
+				        VAR Substituido = LOOKUPVALUE('Indicador'[Substituído], 'Indicador'[Código Indicador], CodInd)
+				        VAR AnoSubst = LOOKUPVALUE('Indicador'[Ano em que foi substituído], 'Indicador'[Código Indicador], CodInd)
+				        RETURN (COALESCE(Substituido, FALSE) = FALSE || (NOT ISBLANK(AnoSubst) && AnoSubst > YEAR(MesApur)))
+				    )
+				VAR ComDadosFinanceiros =
+				    ADDCOLUMNS(
+				        Base,
+				        "Dotação Inicial do Ano",
+				            VAR CodProd = [Código Produto]
+				            VAR MesApur = [Mês Apuração]
+				            VAR AnoApur = YEAR(MesApur)
+				            RETURN
+				                COALESCE(CALCULATE(
+				                    SUM('Ação Apuração'[Dotação Inicial do Ano]),
+				                    FILTER(
+				                        ALL('Ação Apuração'),
+				                        VAR codAcao = 'Ação Apuração'[Código Ação]
+				                        RETURN CALCULATE(
+				                            COUNTROWS('Ação Produtos'),
+				                            'Ação Produtos'[Ano] = AnoApur,
+				                            'Ação Produtos'[Código Produto] = CodProd,
+				                            'Ação Produtos'[Código Ação] = codAcao
+				                        ) > 0 && 'Ação Apuração'[Mês Apuração] = MesApur
+				                    )
+				                ), 0),
+				        "Dotação no Mês",
+				            VAR CodProd = [Código Produto]
+				            VAR MesApur = [Mês Apuração]
+				            VAR AnoApur = YEAR(MesApur)
+				            RETURN
+				                COALESCE(CALCULATE(
+				                    SUM('Ação Apuração'[Dotação no Mês]),
+				                    FILTER(
+				                        ALL('Ação Apuração'),
+				                        VAR codAcao = 'Ação Apuração'[Código Ação]
+				                        RETURN CALCULATE(
+				                            COUNTROWS('Ação Produtos'),
+				                            'Ação Produtos'[Ano] = AnoApur,
+				                            'Ação Produtos'[Código Produto] = CodProd,
+				                            'Ação Produtos'[Código Ação] = codAcao
+				                        ) > 0 && 'Ação Apuração'[Mês Apuração] = MesApur
+				                    )
+				                ), 0),
+				        "Liquidação Esperada no Ano",
+				            VAR CodProd = [Código Produto]
+				            VAR MesApur = [Mês Apuração]
+				            VAR AnoApur = YEAR(MesApur)
+				            RETURN
+				                COALESCE(CALCULATE(
+				                    SUM('Ação Apuração'[Liquidação Esperada no Ano]),
+				                    FILTER(
+				                        ALL('Ação Apuração'),
+				                        VAR codAcao = 'Ação Apuração'[Código Ação]
+				                        RETURN CALCULATE(
+				                            COUNTROWS('Ação Produtos'),
+				                            'Ação Produtos'[Ano] = AnoApur,
+				                            'Ação Produtos'[Código Produto] = CodProd,
+				                            'Ação Produtos'[Código Ação] = codAcao
+				                        ) > 0 && 'Ação Apuração'[Mês Apuração] = MesApur
+				                    )
+				                ), 0),
+				        "Liquidação Acumulada no Ano",
+				            VAR CodProd = [Código Produto]
+				            VAR MesApur = [Mês Apuração]
+				            VAR AnoApur = YEAR(MesApur)
+				            RETURN
+				                COALESCE(CALCULATE(
+				                    SUM('Ação Apuração'[Liquidação Acumulada no Ano]),
+				                    FILTER(
+				                        ALL('Ação Apuração'),
+				                        VAR codAcao = 'Ação Apuração'[Código Ação]
+				                        RETURN CALCULATE(
+				                            COUNTROWS('Ação Produtos'),
+				                            'Ação Produtos'[Ano] = AnoApur,
+				                            'Ação Produtos'[Código Produto] = CodProd,
+				                            'Ação Produtos'[Código Ação] = codAcao
+				                        ) > 0 && 'Ação Apuração'[Mês Apuração] = MesApur
+				                    )
+				                ), 0)
+				    )
+				VAR ValorEquivalente = ADDCOLUMNS(
+				    ComDadosFinanceiros,
+				    "Valor Equivalente à Entrega Realizada", [Liquidação Esperada no Ano] * [Percentual de Cumprimento da Meta do Ano]
+				)
+				RETURN ADDCOLUMNS(
+				    ValorEquivalente,
+				    "Eficiência da Meta Física", 
+				        VAR eficiencia = DIVIDE([Valor Apurado Acumulado no Ano], [Meta Esperada], 0)
+				        RETURN IF([Polaridade] = "Quanto menor, melhor", 1 - eficiencia, eficiencia),
+				    "Eficiência da Liquidação Orçamentária", DIVIDE([Liquidação Acumulada no Ano], [Liquidação Esperada no Ano], 1),
+				    "Variância entre Executado e Liquidado", DIVIDE([Valor Equivalente à Entrega Realizada], [Liquidação Acumulada no Ano], 0) - 1
+				)
+				```
+

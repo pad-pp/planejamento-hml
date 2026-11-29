@@ -1,0 +1,27 @@
+table d_agroneg
+	lineageTag: 688c69bf-f253-486b-aabf-959a07e36bbb
+
+	column co_cultura
+		dataType: string
+		lineageTag: ee278b7e-8216-4897-b5d3-a4b78387fcad
+		summarizeBy: none
+		sourceColumn: co_cultura
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_agroneg = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_09_agroneg.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"co_cultura", type text}, {"vl_area", Int64.Type}}),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Linhas em Branco Removidas", each ([vl_area] <> null)),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"cod_ibge7", "ano_ref", "vl_area"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas")
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_ResultType = Table
+

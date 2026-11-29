@@ -1,0 +1,470 @@
+table 'Risco Produto'
+	lineageTag: 6bcd2acd733044a295ef476c1acab99e
+
+	column PAt_I_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1218e19a121a47548aeae4e810609052
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_I_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_II_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: f9ce0d3355434fc8b29342d585bd55f9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_II_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_III_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8ba63e2ec3e2468180f25f95eb370a96
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_III_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_IV_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 79a98ad79ec840aab005b75e8cb463f9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_IV_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_V_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: db1dfebda4ee49b6a8d7a7fe7690225b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_V_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_VI_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5140aeae64f54700a1e0e73e9ab46e64
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_VI_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_VII_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 42bb5855ba66472f8aa4f0156acea771
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_VII_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEF_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: acce6b7cdb5a406a8f3e843c25f38059
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MEF_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalScore
+		dataType: double
+		formatString: 0.0
+		lineageTag: 81009a3dcb5741bea2e1eaccdd0a14c7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [TotalScore]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Programa'
+		lineageTag: cde53b1e-ecd3-4565-a7c5-faebaed84492
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Pontos de Atenção Produto[Código Programa]
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ano
+		formatString: 0
+		lineageTag: ed352e08-0584-4b92-b266-2dddc17241ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Pontos de Atenção Produto[Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Produto'
+		formatString: 0
+		lineageTag: fca9b8dc-d513-4c93-8254-2b012ebeb6cc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Pontos de Atenção Produto[Código Produto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Risco'
+		formatString: 0
+		lineageTag: 7e71261c-43d8-408f-bc6f-d5fe813111cd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código Risco]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DotacaoNoMes
+		lineageTag: c535204e-5472-4521-b573-6a344a8674ac
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DotacaoNoMes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Pergunta 1 Score'
+		lineageTag: f4a6eca2-097a-4b8c-b067-30b7375dabaf
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pergunta 1 Score]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Pergunta 2 Score'
+		lineageTag: c912fd5c-13a9-45e4-a4fd-292f7432800b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pergunta 2 Score]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Pergunta 3 Score'
+		lineageTag: d4f31a9f-89c9-4746-add7-161f975bb44a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pergunta 3 Score]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Pergunta 4 Score'
+		lineageTag: 2332a66e-8c8b-4e99-b171-4951f0f7cf24
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pergunta 4 Score]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Pergunta 5 Score'
+		formatString: 0
+		lineageTag: 98146373-199b-4a3f-90ad-5fbb6ec464e1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pergunta 5 Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Perguntas Score'
+		lineageTag: a11ec9f2-cfbc-4e50-a928-d48fd1306aa9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Perguntas Score]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Risco Produto' = calculated
+		mode: import
+		source = ```
+				VAR Base =
+				    SUMMARIZE(
+				        'Pontos de Atenção Produto',
+				        'Pontos de Atenção Produto'[Código Programa],
+				        'Pontos de Atenção Produto'[Ano],
+				        'Pontos de Atenção Produto'[Código Produto]
+				    )
+				VAR ComDados = ADDCOLUMNS(
+				    Base,
+				    "DotacaoNoMes",
+				        VAR vProg = [Código Programa]
+				        VAR vProd = [Código Produto]
+				        VAR vAno = [Ano]
+				        RETURN
+				            SUMX(
+				                FILTER(
+				                    'Pontos de Atenção Produto',
+				                    [Código Programa] = vProg
+				                        && [Ano] = vAno
+				                        && [Código Produto] = vProd
+				                ), [DotacaoNoMes]
+				            ),
+				    "PAt_I_Score",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Pontos de Atenção Produto',
+				                        [Código Programa] = vProg
+				                            && [Ano] = vAno
+				                            && [Código Produto] = vProd
+				                            && [Liquidação muito menor que esperado?] = TRUE()
+				                    )
+				                ) > 0,
+				                1.0,
+				                0.0
+				            ),
+				    "PAt_II_Score",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Pontos de Atenção Produto',
+				                        [Código Programa] = vProg
+				                            && [Ano] = vAno
+				                            && [Código Produto] = vProd
+				                            && [Entrega física nula com liquidação > 0?] = TRUE()
+				                    )
+				                ) > 0,
+				                1.0,
+				                0.0
+				            ),
+				    "PAt_III_Score",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        VAR pct =
+				            CALCULATE(
+				                MAX('Pontos de Atenção Produto'[MEF]),
+				                'Pontos de Atenção Produto'[Código Programa] = vProg,
+				                'Pontos de Atenção Produto'[Ano] = vAno,
+				                'Pontos de Atenção Produto'[Código Produto] = vProd
+				            )
+				        RETURN IF(pct < 0.3, 1.0, 0.0),
+				    "PAt_IV_Score",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        VAR pct =
+				            CALCULATE(
+				                MAX('Pontos de Atenção Produto'[MEF]),
+				                'Pontos de Atenção Produto'[Código Programa] = vProg,
+				                'Pontos de Atenção Produto'[Ano] = vAno,
+				                'Pontos de Atenção Produto'[Código Produto] = vProd
+				            )
+				        RETURN IF(pct > 1.5, 0.5, 0.0),
+				    "PAt_V_Score",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Pontos de Atenção Produto',
+				                        [Código Programa] = vProg
+				                            && [Ano] = vAno
+				                            && [Código Produto] = vProd
+				                            && [Entrega física e Liquidação nulas com dotação > 0?] = TRUE()
+				                    )
+				                ) > 0,
+				                0.5,
+				                0.0
+				            ),
+				    "PAt_VI_Score",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Pontos de Atenção Produto',
+				                        [Código Programa] = vProg
+				                            && [Ano] = vAno
+				                            && [Código Produto] = vProd
+				                            && [Percentual de Entrega Física muito menor que Percentual de Liquidação?] = TRUE()
+				                    )
+				                ) > 0,
+				                1.5,
+				                0.0
+				            ),
+				    "PAt_VII_Score",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Pontos de Atenção Produto',
+				                        [Código Programa] = vProg
+				                            && [Ano] = vAno
+				                            && [Código Produto] = vProd
+				                            && [Percentual de Entrega Física muito maior que Percentual de Liquidação?] = TRUE()
+				                    )
+				                ) > 0,
+				                0.5,
+				                0.0
+				            ),
+				    "MEF_Score",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Pontos de Atenção Produto',
+				                        [Código Programa] = vProg
+				                            && [Ano] = vAno
+				                            && [Código Produto] = vProd
+				                            && [MEF fora do esperado?] = TRUE()
+				                    )
+				                ) > 0,
+				                2.0,
+				                0.0
+				            ),
+				    "Pergunta 1 Score",
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Análise Justificativas IA',
+				                        'Análise Justificativas IA'[Ano] = vAno
+				                            && 'Análise Justificativas IA'[Código Produto] = vProd
+				                            && 'Análise Justificativas IA'[Id Pergunta] = 1
+				                            && 'Análise Justificativas IA'[Resposta] = FALSE()
+				                    )
+				                ) > 0,
+				                0.5,
+				                0.0
+				            ),
+				    "Pergunta 2 Score",
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Análise Justificativas IA',
+				                        'Análise Justificativas IA'[Ano] = vAno
+				                            && 'Análise Justificativas IA'[Código Produto] = vProd
+				                            && 'Análise Justificativas IA'[Id Pergunta] = 2
+				                            && 'Análise Justificativas IA'[Resposta] = FALSE()
+				                    )
+				                ) > 0,
+				                0.5,
+				                0.0
+				            ),
+				    "Pergunta 3 Score",
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Análise Justificativas IA',
+				                        'Análise Justificativas IA'[Ano] = vAno
+				                            && 'Análise Justificativas IA'[Código Produto] = vProd
+				                            && 'Análise Justificativas IA'[Id Pergunta] = 3
+				                            && 'Análise Justificativas IA'[Resposta] = FALSE()
+				                    )
+				                ) > 0,
+				                0.5,
+				                0.0
+				            ),
+				    "Pergunta 4 Score",
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Análise Justificativas IA',
+				                        'Análise Justificativas IA'[Ano] = vAno
+				                            && 'Análise Justificativas IA'[Código Produto] = vProd
+				                            && 'Análise Justificativas IA'[Id Pergunta] = 4
+				                            && 'Análise Justificativas IA'[Resposta] = FALSE()
+				                    )
+				                ) > 0,
+				                0.5,
+				                0.0
+				            ),
+				    "Pergunta 5 Score",
+				        VAR vAno = [Ano]
+				        VAR vProd = [Código Produto]
+				        RETURN
+				            IF(
+				                COUNTROWS(
+				                    FILTER(
+				                        'Análise Justificativas IA',
+				                        'Análise Justificativas IA'[Ano] = vAno
+				                            && 'Análise Justificativas IA'[Código Produto] = vProd
+				                            && 'Análise Justificativas IA'[Id Pergunta] = 5
+				                            && 'Análise Justificativas IA'[Resposta] = FALSE()
+				                    )
+				                ) > 0,
+				                1.0,
+				                0.0
+				            )
+				)
+				VAR PerguntasScore = ADDCOLUMNS(
+				    ComDados,
+				    "Perguntas Score",
+				        [Pergunta 1 Score] + [Pergunta 2 Score] + [Pergunta 3 Score] + [Pergunta 4 Score] + [Pergunta 5 Score]
+				)
+				VAR ComScore = ADDCOLUMNS(
+				    PerguntasScore,
+				    "TotalScore",
+				        [PAt_I_Score] + [PAt_II_Score] + [PAt_III_Score] + [PAt_IV_Score]
+				        + [PAt_V_Score] + [PAt_VI_Score] + [PAt_VII_Score] + [MEF_Score] + [Perguntas Score] 
+				)
+				RETURN
+				    ADDCOLUMNS(
+				        ComScore,
+				        "Código Risco",
+				            VAR total = [TotalScore]
+				            RETURN
+				                SWITCH(TRUE(),
+				                    total >= 8, 4,
+				                    total >= 6.5, 3,
+				                    total >= 2.5, 2,
+				                    total >= 0, 1
+				                )
+				    )
+				```
+
+	annotation PBI_Id = 6bcd2acd733044a295ef476c1acab99e
+

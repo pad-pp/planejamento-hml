@@ -1,0 +1,40 @@
+table d_fonte_rend
+	lineageTag: 1bd0e83e-eb09-4e00-bbb3-b07ee677e603
+
+	column cod_fonte
+		dataType: int64
+		formatString: 0
+		lineageTag: 3faf2eab-fc7b-466f-b142-dd0f97d7badb
+		summarizeBy: none
+		sourceColumn: cod_fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column desc_fonte
+		dataType: string
+		lineageTag: d858f4bd-ada8-41e3-b6d9-30a77b2ec116
+		summarizeBy: none
+		sourceColumn: desc_fonte
+		sortByColumn: cod_fonte
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_fonte_rend = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_04_3_fontes_rd.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"cod_regiao", Int64.Type}, {"cod_fonte", Int64.Type}, {"desc_fonte", type text}, {"n_pes", type number}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"n_pes", "ano_ref", "cod_regiao"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas", {"cod_fonte"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Duplicatas Removidas","Renda Trabalho","Renda do trabalho",Replacer.ReplaceText,{"desc_fonte"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","outras fontes","Outras fontes",Replacer.ReplaceText,{"desc_fonte"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","Benefícios","Benefícios de programas de transferência de renda",Replacer.ReplaceText,{"desc_fonte"})
+				in
+				    #"Valor Substituído2"
+
+	annotation PBI_ResultType = Table
+

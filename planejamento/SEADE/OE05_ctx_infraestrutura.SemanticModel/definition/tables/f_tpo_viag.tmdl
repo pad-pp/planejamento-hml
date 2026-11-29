@@ -1,0 +1,49 @@
+table f_tpo_viag
+	lineageTag: ce265689-a753-4339-b7d9-75a0c45d6f0f
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 372a78f9-c1af-47bc-8bf5-ed32ebd92195
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_modo
+		dataType: string
+		lineageTag: 5f0a836f-f644-41b6-9d84-a289e68bc083
+		summarizeBy: none
+		sourceColumn: no_modo
+
+		annotation SummarizationSetBy = Automatic
+
+	column no1_fx_rd
+		dataType: string
+		lineageTag: a69b322c-59da-46b0-baa8-8437caca05f0
+		summarizeBy: none
+		sourceColumn: no1_fx_rd
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_tpo_md
+		dataType: int64
+		formatString: 0
+		lineageTag: b1dd8670-6f2c-4a0f-9354-100784ce93a0
+		summarizeBy: sum
+		sourceColumn: vl_tpo_md
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_tpo_viag = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_05_4_OD.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"no_modo", type text}, {"no1_fx_rd", type text}, {"vl_tpo_md", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

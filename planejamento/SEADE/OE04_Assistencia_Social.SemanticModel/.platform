@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OE04_Assistencia_Social"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "825d11f0-898f-bea5-49c9-bfbac1c3d451"
+  }
+}

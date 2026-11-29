@@ -1,0 +1,25 @@
+expression 'Arquivo Indicadores' =
+		let
+		    Fonte = Csv.Document(Web.Contents("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos%20Compartilhados/DPPP/PowerBI/Indicadores%20Programas%20PPA%202020-2023/Dados/apuracoes.csv"),[Delimiter=",", Columns=51, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+		    #"Colunas Removidas" = Table.RemoveColumns(#"Cabeçalhos Promovidos",{"Possui Justificativa para TCE", "Ações"}),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Removidas",{{"Código Órgão Responsável Programa", Int64.Type}, {"Código Programa", Int64.Type}, {"Código Produto", Int64.Type}, {"Código Indicador", Int64.Type}, {"Código Órgão Responsável Indicador", Int64.Type}, {"Meta do Ano", type number}, {"Meta ao Final do PPA", type number}, {"Valor Apurado no Mês", type number}, {"Mês Apuração", type date}, {"Valor Apurado Acumulado no Ano", type number}, {"Valor Apurado Acumulado no PPA", type number}, {"Meta Esperada no Ano", type number}, {"Meta Esperada no PPA", type number}, {"Taxa de Atingimento do Indicador no Ano - IEG-Plan", type number}, {"Média das Taxas de Atingimento de Resultados no Ano - IEG-Plan", type number}, {"Média das Taxas de Atingimento de Produto no Ano - IEG-Plan", type number}, {"Índice de Coerência do Programa no Ano - IEG-Plan", type number}, {"Dotação Inicial do Ano", Currency.Type}, {"Dotação no Mês", Currency.Type}, {"Liquidação Acumulada no Ano", Currency.Type}, {"Custo Anual Unitário Inicial Esperado no Ano", Currency.Type}, {"Custo Anual Unitário Esperado no Ano", Currency.Type}, {"Custo Anual Unitário Apurado no Ano", Currency.Type}, {"Liquidado no Ano / Dotação Atualizada (em %)", Currency.Type}, {"Liquidação Acumulada no PPA", Currency.Type}, {"Liquidação Esperada no Ano", Currency.Type}, {"Percentual de Cumprimento Esperado da Meta do Ano", type number}, {"Percentual de Cumprimento Esperado da Meta do PPA", type number}, {"Percentual de Cumprimento da Meta do Ano", type number}, {"Percentual de Cumprimento da Meta do PPA", type number}, {"Liquidação no Mês", Currency.Type}, {"Liquidação Esperada no Mês", Currency.Type}, {"Liquidação Esperada no PPA", Currency.Type}}),
+		    #"Percentuais nulos viram 0%" = Table.ReplaceValue(#"Tipo Alterado",null,0,Replacer.ReplaceValue,{"Percentual de Cumprimento Esperado da Meta do Ano", "Percentual de Cumprimento Esperado da Meta do PPA", "Percentual de Cumprimento da Meta do Ano", "Percentual de Cumprimento da Meta do PPA"}),
+		    #"inf vira 0 em % Cumprimento Meta" = Table.ReplaceErrorValues(#"Percentuais nulos viram 0%", {{"Percentual de Cumprimento da Meta do Ano", 0}, {"Percentual de Cumprimento da Meta do PPA", 0}}),
+		    #"Cumprim esperado Ano em %" = Table.TransformColumns(#"inf vira 0 em % Cumprimento Meta", {{"Percentual de Cumprimento Esperado da Meta do Ano", each _ / 100, Percentage.Type}}),
+		    #"Cumprim esperado PPA em %" = Table.TransformColumns(#"Cumprim esperado Ano em %", {{"Percentual de Cumprimento Esperado da Meta do PPA", each _ / 100, Percentage.Type}}),
+		    #"Cumprim Meta Ano em %" = Table.TransformColumns(#"Cumprim esperado PPA em %", {{"Percentual de Cumprimento da Meta do Ano", each _ / 100, Percentage.Type}}),
+		    #"Cumprim Meta PPA em %" = Table.TransformColumns(#"Cumprim Meta Ano em %", {{"Percentual de Cumprimento da Meta do PPA", each _ / 100, Percentage.Type}}),
+		    #"Sem valor apurado vira 0" = Table.ReplaceValue(#"Cumprim Meta PPA em %",null,0,Replacer.ReplaceValue,{"Valor Apurado no Mês", "Valor Apurado Acumulado no Ano", "Valor Apurado Acumulado no PPA"}),
+		    #"Custo Unitário com erro vira 0" = Table.ReplaceErrorValues(#"Sem valor apurado vira 0", {{"Custo Anual Unitário Inicial Esperado no Ano", 0}, {"Custo Anual Unitário Esperado no Ano", 0}, {"Custo Anual Unitário Apurado no Ano", 0}}),
+		    #"Zera liquidação nula" = Table.ReplaceValue(#"Custo Unitário com erro vira 0",null,0,Replacer.ReplaceValue,{"Liquidado no Ano / Dotação Atualizada (em %)"}),
+		    #"% Liquidação / 100" = Table.TransformColumns(#"Zera liquidação nula", {{"Liquidado no Ano / Dotação Atualizada (em %)", each _ / 100, type number}}),
+		    #"% Liquidação em %" = Table.TransformColumnTypes(#"% Liquidação / 100",{{"Liquidado no Ano / Dotação Atualizada (em %)", Percentage.Type}})
+		in
+		    #"% Liquidação em %"
+	lineageTag: 2043c501-0666-4064-b4a2-6657ecc35ec4
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,2621 @@
+{
+  "properties": {
+    "jobMode": "Batch",
+    "source": {
+      "type": "SqlServerTable",
+      "connectionSettings": {
+        "type": "SqlServer",
+        "typeProperties": {
+          "database": "DB_PAD_PP"
+        },
+        "externalReferences": {
+          "connection": "f75be1b9-1204-4d84-8b77-699ae8cf0523"
+        }
+      }
+    },
+    "destination": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "b8cdc6be-c579-9c7e-4a00-4acf7eaed4b6",
+          "rootFolder": "Tables"
+        },
+        "externalReferences": {
+          "connection": "46215ee2-9dc5-4c52-b689-900a3b025901"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "111feabd-96cd-4584-8c3a-50d2531df784",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "ACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "ACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "c5149dbd-096a-4422-ad34-d7f8177c2574",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "BENEFICIARIO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "BENEFICIARIO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "157d430f-e700-4433-a1e6-5c9cd051a706",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "CATEGORIA_ECONOMICA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "CATEGORIA_ECONOMICA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "0c5c313a-c6a2-4ba2-86af-ab99ba20d99c",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "DATA_DE_ATUALIZACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "DATA_DE_ATUALIZACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "3cb69088-f1d0-4255-9619-8615e8d5b06d",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "ELEMENTO_DE_DESPESA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "ELEMENTO_DE_DESPESA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "edbcecc5-e845-4c92-9cc6-3fae9f0c24cd",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "e082dae8-4523-4db2-8c01-c1a0c13f62fe",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "META_ACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "META_ACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d4ba9af3-1f21-416a-9b02-617beed95bda",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "META_INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "META_INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b3949088-1ca6-472d-80d2-0e1261844a3e",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "META_ODS"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "META_ODS"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d0f38107-a7c8-4e08-ba1c-58c63e0ff7f6",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "META_UO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "META_UO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "3abf76dd-3923-4070-89f4-c8028e485dfc",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "MONITORAMENTO_ACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "MONITORAMENTO_ACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d86bc3f3-796c-4c06-bc5e-800600a4bcde",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "MONITORAMENTO_INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "MONITORAMENTO_INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "e9c7cac1-9a38-4a8c-a411-6ae2fdca1cde",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "MONITORAMENTO_UO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "MONITORAMENTO_UO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "e014ce7c-8ddb-4767-aba1-208c788137e1",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "MONITORAMENTO_VARIAVEL_INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "MONITORAMENTO_VARIAVEL_INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "a74bb672-cd2c-4fce-b071-d4c9c8b4532a",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "NATUREZA_DE_DESPESA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "NATUREZA_DE_DESPESA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "83772ead-38e7-46ee-8200-1d85328924bb",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "OBJETIVO_ESTRATEGICO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "OBJETIVO_ESTRATEGICO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "f0561097-48f7-4ec7-8e37-10ae92dc4dfe",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "ODS"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "ODS"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "edbdc33d-fe02-42d8-a798-a4c6314c0e33",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "ORGAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "ORGAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "f78e9ece-0083-46b5-bb76-8d1a43802524",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "PERFIL"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "PERFIL"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "330bc349-95e3-4af2-b66c-8903b274bf36",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "POLITICA_PUBLICA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "POLITICA_PUBLICA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "42428095-85b0-4699-89cd-fc4f22b05d01",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "PRODUTO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "PRODUTO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "07dcbd6f-636b-40d3-93bb-97d69394d387",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "PROGRAMA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "PROGRAMA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "5a2b116f-cf17-4fdf-99c9-c5c2468d1fdf",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "SIGEO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "SIGEO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "988fd8cd-ea54-4981-bc24-716114ddc811",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "SOE"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "SOE"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "8760bf7b-12a4-4398-8a5b-983aca1f1a82",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "UNIDADE_ORCAMENTARIA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "UNIDADE_ORCAMENTARIA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "9d5d0982-bfc5-4d49-9876-6323c72d1d96",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "USUARIO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "USUARIO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "4fef1729-b394-4d01-aab6-f54b5ed918ad",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VARIAVEL_INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VARIAVEL_INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "f8fcf396-126d-402b-96c1-82b6d97ea642",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_ACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_ACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "e4038471-4eff-4149-914d-39e75356915d",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_BENEFICIARIO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_BENEFICIARIO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d67da737-bff7-47e0-b39c-4163fe6ae5ee",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_OBJETIVO_ESTRATEGICO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_OBJETIVO_ESTRATEGICO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "5994d500-0a63-438d-834a-de17bf5b5e8c",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_ODS"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_ODS"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "1eb96166-54cf-4611-8104-16ef6af94a0d",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_POLITICA_PUBLICA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_POLITICA_PUBLICA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "cc49a280-d803-4493-b9df-3c7c221376db",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_PRODUTO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_PRODUTO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "69678ddc-f488-42a0-915d-3375876798ea",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_PROGRAMA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_PROGRAMA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "8b401673-2fd0-4478-aa34-8dd836c70665",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_USUARIO_PERFIL"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_ANO",
+            "table": "VINCULO_USUARIO_PERFIL"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d2afa99b-8127-4095-8bdd-d56523dce191",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "ACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "ACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "ce465745-e47e-4429-9dca-fa6ff8eaf05a",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_ACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_ACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "be176408-2518-415b-9f17-ed7b471fe9b3",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_ESP"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_ESP"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b3d86e46-875f-4b3c-ab29-16fdc6958b89",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "7696ec75-7457-4ec1-bfc9-9f9603183be8",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_ORGAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_ORGAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "ed638721-ffbb-498e-ab45-f5af5bcb3360",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_PRODUTO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_PRODUTO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "a844d4d1-443c-49ba-96ba-469a2b3328b2",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_PROGRAMA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_PROGRAMA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "83967ede-f418-4c39-b04f-c572972ddae6",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_UO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_ANUAL_UO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "41e3d08e-992d-452b-90c0-3334eb649858",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_ACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_ACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "42a32b57-ced4-407b-83c5-be3a1e72b260",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_ESP"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_ESP"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d917d36f-9906-465d-a88f-3ffc08786f2c",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "8f4c7528-2cee-45c6-b17b-6e7bbd5dea1f",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_ORGAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_ORGAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "47b3c260-91bb-4353-881b-dbf5b04d8b0b",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_PRODUTO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_PRODUTO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "085d119c-1294-4f7a-9b25-95bb77369124",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_PROGRAMA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_PROGRAMA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "44f1c763-7778-4fa0-b0a2-dc333f89fc5f",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_UO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_UO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "ec51adf5-74d1-472f-9f58-5ba656fe5062",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_VARIAVEL_INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "APURACAO_MENSAL_VARIAVEL_INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "3c2d7bb6-b5a6-4db0-9050-d8d00c323436",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "BENEFICIARIO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "BENEFICIARIO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "978f6bd5-a796-43de-a122-bb25854c7f79",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "DATA_DE_ATUALIZACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "DATA_DE_ATUALIZACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "599c7f9c-d780-4ee7-a918-8b63223a7e9a",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "8d442e80-a9aa-468b-a196-ba1a187de6ad",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "META_ACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "META_ACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "3f1db23f-f4a1-4541-a17d-0cb9bc2d7565",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "META_INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "META_INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "1f8276db-9e3a-40de-8f4a-8d4f24d4a47e",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "META_ODS"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "META_ODS"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b5324d52-c8d1-41ad-aa42-5b6988b63055",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "META_UO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "META_UO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "7c34ae6f-063a-4def-aa82-9f0478e3faad",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "OBJETIVO_ESTRATEGICO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "OBJETIVO_ESTRATEGICO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "6a64b105-ee05-4ad3-b7f8-d551dbb99ef6",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "ODS"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "ODS"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b1488465-b3a6-4ea5-b43a-bf6830007fcd",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "ORGAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "ORGAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "c6601a13-e207-4ca5-aed2-8fd9fffa2250",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "PERFIL"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "PERFIL"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "e0586ba7-cf6c-4b99-9afe-b7c994a3a039",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "POLITICA_PUBLICA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "POLITICA_PUBLICA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "9c23502b-d61d-427c-a2cf-fa48a205cc5a",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "PRODUTO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "PRODUTO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "9325b4d9-479f-4c97-8160-54a6d63bd989",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "PROGRAMA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "PROGRAMA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "0b1982c6-da2b-4c8f-9014-c97762acaeb0",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "UNIDADE_ORCAMENTARIA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "UNIDADE_ORCAMENTARIA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "8da1240f-06dc-44da-ad0c-db85d9094bd1",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "USUARIO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "USUARIO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "86ffd65f-cf58-42d3-879f-a081d96f4f29",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VARIAVEL_INDICADOR"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VARIAVEL_INDICADOR"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "edbea6af-b3ba-4c11-9a9a-9dd45e7fe705",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_ACAO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_ACAO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "88c43197-fcf1-49bd-9368-408a6132f255",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_BENEFICIARIO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_BENEFICIARIO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "4769af77-a928-415a-b1ea-92909df7e311",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_OBJETIVO_ESTRATEGICO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_OBJETIVO_ESTRATEGICO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "74111677-fea9-41a0-8dc7-c20d583f4585",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_ODS"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_ODS"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "559aab51-703b-4602-8d05-207d1a53e388",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_POLITICA_PUBLICA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_POLITICA_PUBLICA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "4b39ff6a-82ca-4352-a8b9-4e179e4cd4f4",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_PRODUTO"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_PRODUTO"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "ab661f98-aaa1-4511-9de2-d7221618569b",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_PROGRAMA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_PROGRAMA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "e4f68883-58ea-4d73-89cb-bd3cec9d7954",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_USUARIO_PERFIL"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "EPA_POR_PPA",
+            "table": "VINCULO_USUARIO_PERFIL"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    }
+  ]
+}

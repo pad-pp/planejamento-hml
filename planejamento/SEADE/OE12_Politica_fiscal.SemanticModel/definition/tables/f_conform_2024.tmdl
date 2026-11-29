@@ -1,0 +1,66 @@
+table f_conform_2024
+	lineageTag: dd4cea7d-2a2e-4560-a53c-8d2466a3124a
+
+	measure vl%_ind_conf = DIVIDE(SUM(f_conform_2024[vl_cl_A_B]),SUM(f_conform_2024[vl_tot_RPA]),BLANK())*100
+		formatString: #,0.0
+		lineageTag: db03c40a-4dae-43f8-a4a3-9a724d69d64f
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 4571e11f-3fb1-458d-b546-f919dfa68472
+		summarizeBy: sum
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 51c7ca3e-8e4e-48b7-88cf-5abdf714b4d2
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_cl_A_B
+		dataType: int64
+		formatString: #,0
+		lineageTag: c94dd1dc-7a54-4e28-80c0-0043015d2c32
+		summarizeBy: sum
+		sourceColumn: vl_cl_A_B
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_tot_RPA
+		dataType: int64
+		formatString: #,0
+		lineageTag: cda00b44-320d-42f3-b729-13797cb7fca3
+		summarizeBy: sum
+		sourceColumn: vl_tot_RPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_ind_conf
+		dataType: double
+		formatString: 0.00
+		lineageTag: cec90f90-719a-4d9f-9fce-1583419b107a
+		summarizeBy: sum
+		sourceColumn: vl_ind_conf
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_conform_2024 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_12_3_conform.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_cl_A_B", Int64.Type}, {"vl_tot_RPA", Int64.Type}, {"vl_ind_conf", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,42 @@
+table f_ictem
+	lineageTag: da5b9006-6429-45d2-a220-9c104bb1b8db
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ce4088a-1150-4b55-8fe1-3ecdd5657a51
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: b1894c89-5b4e-4ea2-abb1-33b18d52a376
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_ictem
+		dataType: double
+		formatString: 0.0
+		lineageTag: a0f9cedd-d4fc-4e78-8e1b-36a79edc55a9
+		summarizeBy: sum
+		sourceColumn: vl_ictem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_ictem = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_07_5_ICTEM.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_ictem", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

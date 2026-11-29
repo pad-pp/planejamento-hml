@@ -1,0 +1,135 @@
+table Ação
+	lineageTag: e0b228c7-f9a4-4b6a-822e-acc442512a97
+
+	column 'Código Ação'
+		dataType: string
+		lineageTag: 12b6deb1-e0d8-45be-b96f-e7db05e49b88
+		summarizeBy: none
+		sourceColumn: Código Ação
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão'
+		dataType: int64
+		formatString: 0
+		lineageTag: 91cb9eda-4be0-404d-a747-3827dceb6eaf
+		summarizeBy: none
+		sourceColumn: Código Órgão
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7de2f43b-aeae-4f89-ade3-df56ad60ce03
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Código Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: ecf5d972-b6bf-45a2-b74e-49acebc18891
+		summarizeBy: none
+		sourceColumn: Código Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Denominação
+		dataType: string
+		lineageTag: d79f4932-4733-46a4-a6ea-7e095d0f2b63
+		summarizeBy: none
+		sourceColumn: Denominação
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Denominação Sucinta'
+		dataType: string
+		lineageTag: d233f1f0-13d2-4189-ae54-3e946eca39da
+		summarizeBy: none
+		sourceColumn: Denominação Sucinta
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		lineageTag: f6006b24-c998-40ad-9508-7753a1bce744
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finalidade
+		dataType: string
+		lineageTag: 99671efa-a0de-481d-b76a-10be19cb9a7b
+		summarizeBy: none
+		sourceColumn: Finalidade
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Formas de Implementação'
+		dataType: string
+		lineageTag: e7353d5e-7c30-4ff2-832e-2bb656f8bff5
+		summarizeBy: none
+		sourceColumn: Formas de Implementação
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Ação'
+		dataType: string
+		lineageTag: e1884d39-6a81-45b3-8395-c333ce35af87
+		summarizeBy: none
+		sourceColumn: Tipo de Ação
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Ação'
+		dataType: string
+		lineageTag: 6f7d2c4d-8039-4b83-abb2-105b3e56cd0e
+		summarizeBy: none
+		sourceColumn: Código e Nome Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Programa e Produto para Busca Textual'
+		dataType: string
+		lineageTag: 48cf9466-38aa-4804-a518-5664d70a5324
+		summarizeBy: none
+		sourceColumn: Programa e Produto para Busca Textual
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ação = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("6wulhtcapyqe5g3tfjv5bptbuq-nsqjr4bfylle3iuxivsibrhwgq.datawarehouse.fabric.microsoft.com", "pad_pp_modelo_semantico"),
+				    df = Fonte{[Schema="dbo",Item="v_acao"]}[Data]
+				in
+				    df
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

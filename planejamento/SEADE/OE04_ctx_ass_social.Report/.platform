@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE04_ctx_ass_social"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2d9aaba9-c89f-88fa-42f7-21170002338f"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Painel Interlocutores 2024-2027"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9f4b902c-1f82-9b78-4702-ca2b75a5aae6"
+  }
+}

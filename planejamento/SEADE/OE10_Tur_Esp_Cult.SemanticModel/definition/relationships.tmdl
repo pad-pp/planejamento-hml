@@ -1,0 +1,46 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 92651a71-3948-426c-a1ba-e2afe063c56a
+	fromColumn: f_emp_tur.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 4097f302-0c5a-47ed-bbad-9fadf08c3a04
+	fromColumn: f_emp_tur.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+
+relationship 7a2ff3bb-60e9-4308-9436-eb9a271a5042
+	fromColumn: f_rec_tur.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 9f98f9a1-5b5d-4f0c-a8d9-8c8de49d3a4f
+	fromColumn: f_esporte.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship e6793bf8-035e-4c8f-914d-4c3943698908
+	fromColumn: f_cultura.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_e44b016b-339b-4781-ac93-528cc401da99
+	fromColumn: 'f_emp_tur_a partir_2022'.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_8cdcba48-8d64-44b4-b3bb-ad2cca653b52
+	fromColumn: 'f_emp_tur_até 2021'.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 8c14f001-c64a-4472-bdc3-962c02492c19
+	fromColumn: 'f_emp_tur_a partir_2022'.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+
+relationship eb60170b-9696-2245-b7cd-51b40dd0aca7
+	fromColumn: 'f_emp_tur_até 2021'.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+

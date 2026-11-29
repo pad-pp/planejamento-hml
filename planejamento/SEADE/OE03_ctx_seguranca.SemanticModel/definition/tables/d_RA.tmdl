@@ -1,0 +1,61 @@
+table d_RA
+	lineageTag: fb7c9d3b-fe8b-46ca-83fe-b93755e808a5
+
+	measure nome_RA = ```
+			
+			                IF(HASONEFILTER(d_muni_ppa[no_muni]),VALUES(d_muni_ppa[no_muni]),
+			                                                    IF(HASONEFILTER(d_RA[no_agr_reg]),VALUES(d_RA[no_agr_reg]),
+			                    "Estado de São Paulo"))
+			```
+		lineageTag: 4e459722-3442-4898-98b3-881b778c5a4f
+
+	column no_agrup
+		dataType: string
+		lineageTag: d0fe1843-4935-483f-9e91-8c391a971d56
+		summarizeBy: none
+		sourceColumn: no_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_agr_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c72c344-47d0-4f47-b037-e56a7b6832d8
+		summarizeBy: none
+		sourceColumn: co_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agr_reg
+		dataType: string
+		lineageTag: c9e6422c-01dd-436b-a67c-6abfae6c91b8
+		summarizeBy: none
+		sourceColumn: no_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_agr1
+		dataType: int64
+		formatString: 0
+		lineageTag: 398b7130-1fb0-472a-8346-3bd2bc0616fc
+		summarizeBy: none
+		sourceColumn: or_agr1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_RA = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_agr_regiao_Sheet = Fonte{[Item="d_agr_regiao",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_agr_regiao_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"no_agrup", type text}, {"co_agr_reg", Int64.Type}, {"no_agr_reg", type text}, {"or_agr1", Int64.Type}, {"id_agrup", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([no_agrup] = " Região Administrativa")),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Filtradas", {"no_agr_reg"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Duplicatas Removidas",{"id_agrup", "co_ibge7"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

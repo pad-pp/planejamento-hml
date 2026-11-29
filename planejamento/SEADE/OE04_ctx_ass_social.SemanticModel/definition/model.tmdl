@@ -1,0 +1,35 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["d_periodo","d_muni_ppa","d_agr_regiao","d_titulo","d_reg_ibge","d_agr_RA","d_sexo","d_prot_social","f_prot_social","f_fonte_rend","d_fonte_rend","f_fonte_total","f_desocup","d_cor","f_cadun_pobr","f_pop_nv"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+
+ref table DateTableTemplate_7b77179f-d877-4765-98d5-b6d20fff281e
+ref table d_periodo
+ref table LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f
+ref table d_muni_ppa
+ref table d_agr_regiao
+ref table d_titulo
+ref table d_reg_ibge
+ref table d_agr_RA
+ref table d_sexo
+ref table d_prot_social
+ref table f_prot_social
+ref table f_fonte_rend
+ref table d_fonte_rend
+ref table f_fonte_total
+ref table f_desocup
+ref table d_cor
+ref table f_cadun_pobr
+ref table f_pop_nv
+
+ref cultureInfo pt-BR
+

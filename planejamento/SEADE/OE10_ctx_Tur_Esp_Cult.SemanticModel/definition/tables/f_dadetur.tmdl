@@ -1,0 +1,102 @@
+table f_dadetur
+	lineageTag: 0c8fd9b1-5b1f-462e-ba81-c9c2d0f6f28a
+
+	measure tot_rec_dadetur = SUM(f_dadetur[vl_dadetur])
+		formatString: #,0.00
+		lineageTag: ac9a9ac9-978c-4b56-a926-3348b04e7807
+
+	measure LmSuMap_vl3 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[tot_rec_dadetur],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "vl3",
+			                                    [tot_rec_dadetur]
+			                                    ),[vl3]>0),
+			                        [vl3],
+			                    DESC),
+			                [vl3])
+			            )
+		formatString: #,0.00
+		lineageTag: 45929e96-eb0f-47a9-b9dc-4de48e9b0750
+
+	measure LmInMap_vl3 = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "vl3",
+			                                    [tot_rec_dadetur]
+			                        ),[vl3]>0),
+			                        [vl3],
+			                        ASC),
+			                [vl3])
+			            )
+			```
+		formatString: #,0.00
+		lineageTag: 3ac36583-de4b-485f-8d04-193748109617
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: dfc9a4bd-d1a7-443a-ab15-a06f84ef2428
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt_pag
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4fe4a891-0d7d-4d9e-8164-d7bb7bacec02
+		summarizeBy: none
+		sourceColumn: dt_pag
+
+		variation Variation
+			isDefault
+			relationship: 4a69e6bf-e1f9-4779-8d96-e6e6f58c3567
+			defaultHierarchy: LocalDateTable_fc24f0f3-3405-4f46-9100-5ce226a42e37.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f814f76-0878-4668-83ef-c73d64ec34e9
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_dadetur
+		dataType: double
+		lineageTag: 56853630-867a-40ab-8485-7e0233bae911
+		summarizeBy: sum
+		sourceColumn: vl_dadetur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_dadetur = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_10_2_dadetur.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"dt_pag", type date}, {"co_ibge7", Int64.Type}, {"vl_dadetur", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

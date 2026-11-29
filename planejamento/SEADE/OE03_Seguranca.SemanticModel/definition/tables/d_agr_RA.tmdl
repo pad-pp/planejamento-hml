@@ -1,0 +1,77 @@
+table d_agr_RA
+	lineageTag: 2a15bb92-99c1-4e36-8e8b-ca5248296273
+
+	measure nome_area_RA = ```
+			
+			                IF(HASONEFILTER(d_muni_ppa[no_muni]),VALUES(d_muni_ppa[no_muni]),
+			                                                    IF(HASONEFILTER(d_agr_RA[no_agr_reg]),VALUES(d_agr_RA[no_agr_reg]),
+			                    "Estado de São Paulo"))
+			```
+		lineageTag: cc6c6932-ab5f-4685-9313-20ac4ca9ff68
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 5de48adb-6ba8-4024-879b-6767d3b5313a
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agrup
+		dataType: string
+		lineageTag: e25df021-a123-4a37-a281-24df46b38e96
+		summarizeBy: none
+		sourceColumn: no_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_agr_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 26422396-c718-46b8-97c7-2bb0c493d863
+		summarizeBy: sum
+		sourceColumn: co_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agr_reg
+		dataType: string
+		lineageTag: 67ae0f2e-b4b0-47bb-ac1d-2e9401660cbb
+		summarizeBy: none
+		sourceColumn: no_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_agr1
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f36c418-cd8d-4d09-8656-0cf105e3e8f5
+		summarizeBy: sum
+		sourceColumn: or_agr1
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_agrup
+		dataType: int64
+		formatString: 0
+		lineageTag: 15c9678e-d7de-428e-b66c-dc0c4b3de933
+		summarizeBy: sum
+		sourceColumn: id_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_agr_RA-27c4b0ff-98c8-436d-9ae6-6964e31b5084 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_agr_regiao_Sheet = Fonte{[Item="d_agr_regiao",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_agr_regiao_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"no_agrup", type text}, {"co_agr_reg", Int64.Type}, {"no_agr_reg", type text}, {"or_agr1", Int64.Type}, {"id_agrup", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([no_agrup] = " Região Administrativa") and ([co_ibge7] <> 3500000))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

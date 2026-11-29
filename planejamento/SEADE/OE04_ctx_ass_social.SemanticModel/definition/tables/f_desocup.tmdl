@@ -1,0 +1,111 @@
+table f_desocup
+	lineageTag: 5d889370-eaae-424b-b05a-c61b73793032
+
+	measure tot_desoc = SUM(f_desocup[n_desocup])
+		formatString: #,0
+		lineageTag: ede19b5f-a591-47c8-b356-7c89764d2b85
+
+	measure tot_forc_tr = SUM(f_desocup[n_forc_trab])
+		formatString: #,0
+		lineageTag: a04ec58c-6781-4b05-bd23-12b1a1cc11b8
+
+	measure Tx_desocup = DIVIDE([tot_desoc],[tot_forc_tr],BLANK())*100
+		formatString: 0.0
+		lineageTag: f1d73bc8-dc6d-4338-aeba-48aea2a49422
+
+	measure Tx_desocup_SP = CALCULATE(DIVIDE([tot_desoc],[tot_forc_tr],BLANK())*100,ISTEXT(d_reg_ibge[no_agr_reg]))
+		formatString: 0.0
+		lineageTag: 47744b19-eae5-4d5c-b1c4-45abc8583b5c
+
+	measure mapa4_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "perc4",[Tx_desocup]),
+			                        [perc4])
+			                )
+		formatString: 0.0
+		lineageTag: ef3d83b6-1c4a-49c8-9393-abab138d1390
+
+	measure mapa4_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[Tx_desocup],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "perc4",[Tx_desocup]),
+			                        [perc4],
+			                        0),
+			                [perc4])
+			    )
+		formatString: 0.0
+		lineageTag: e533b153-ea05-4dfa-acf0-7058572e49d3
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: d75ada02-697f-41a0-9c30-3dab7f1148df
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_cor
+		dataType: int64
+		formatString: 0
+		lineageTag: f304eb0c-c002-43eb-ab73-c51bfe017dd2
+		summarizeBy: none
+		sourceColumn: cod_cor
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_sexo
+		dataType: int64
+		formatString: 0
+		lineageTag: b88d62db-4250-4672-84df-cb33dd62d8af
+		summarizeBy: none
+		sourceColumn: cod_sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_regiao
+		dataType: int64
+		formatString: 0
+		lineageTag: 2198686b-31ee-4c59-8505-ff8b0cb0e945
+		summarizeBy: none
+		sourceColumn: cod_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_forc_trab
+		dataType: int64
+		formatString: 0
+		lineageTag: 77d7903a-3c09-485f-8b2e-b05ab3dfa304
+		summarizeBy: sum
+		sourceColumn: n_forc_trab
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_desocup
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ab1e98d-88e9-4da9-adc4-17993d76f32d
+		summarizeBy: sum
+		sourceColumn: n_desocup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_desocup = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_04_4_desocup.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"cod_cor", Int64.Type}, {"cod_sexo", Int64.Type}, {"cod_regiao", Int64.Type}, {"n_forc_trab", Int64.Type}, {"n_desocup", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([cod_cor] <> 7000) and ([cod_sexo] <> 5000) and ([cod_regiao] <> 100))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

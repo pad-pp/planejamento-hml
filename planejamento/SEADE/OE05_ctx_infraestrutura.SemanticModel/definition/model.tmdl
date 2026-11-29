@@ -1,0 +1,34 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["d_periodo","d_muni_ppa","d_agr_regiao","d_titulo","d_reg_ibge","d_agr_RA","d_sexo","d_pos_ocup","d_reg_EMTU","f_emtu","f_mobilidade","d_modo_od","d_fx_rd_od","f_tpo_viag","f_viagem_od"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+
+ref table DateTableTemplate_7b77179f-d877-4765-98d5-b6d20fff281e
+ref table d_periodo
+ref table LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f
+ref table d_muni_ppa
+ref table d_agr_regiao
+ref table d_titulo
+ref table d_reg_ibge
+ref table d_agr_RA
+ref table d_sexo
+ref table d_pos_ocup
+ref table d_reg_EMTU
+ref table f_emtu
+ref table f_mobilidade
+ref table d_modo_od
+ref table d_fx_rd_od
+ref table f_tpo_viag
+ref table f_viagem_od
+
+ref cultureInfo pt-BR
+

@@ -1,0 +1,62 @@
+table d_cor
+	lineageTag: ad335ea5-9fba-41f0-9df2-855b279e2723
+
+	column co_cor
+		dataType: int64
+		formatString: 0
+		lineageTag: a7fa58a1-92c7-401e-9f68-eafb8928869b
+		summarizeBy: sum
+		sourceColumn: co_cor
+
+		annotation SummarizationSetBy = Automatic
+
+	column no1_cor
+		dataType: string
+		lineageTag: e7ee4a26-6f69-4671-81d0-b054018f9fe7
+		summarizeBy: none
+		sourceColumn: no1_cor
+		sortByColumn: or1_cor
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column no2_cor
+		dataType: string
+		lineageTag: bc3fbfbb-4bc2-4c7f-b39f-0a79a880412b
+		summarizeBy: none
+		sourceColumn: no2_cor
+
+		annotation SummarizationSetBy = Automatic
+
+	column or1_cor
+		dataType: int64
+		formatString: 0
+		lineageTag: dc968a67-89e5-4f50-8546-6d03817606e8
+		summarizeBy: sum
+		sourceColumn: or1_cor
+
+		annotation SummarizationSetBy = Automatic
+
+	column or2_cor
+		dataType: int64
+		formatString: 0
+		lineageTag: cc06efb6-bdee-417b-9872-9faf53cfa64c
+		summarizeBy: sum
+		sourceColumn: or2_cor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_cor = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_rotulo.xlsx"), null, true),
+				    d_cor_Sheet = Fonte{[Item="d_cor",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_cor_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_cor", Int64.Type}, {"no1_cor", type text}, {"no2_cor", type text}, {"or1_cor", Int64.Type}, {"or2_cor", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

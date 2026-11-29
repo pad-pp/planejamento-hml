@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE02_Saude"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3b381397-acc9-a725-4912-3d8e8d0b5430"
+  }
+}

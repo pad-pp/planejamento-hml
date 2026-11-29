@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OE04_ctx_ass_social"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a034c053-aaca-accc-4977-0f13335841e8"
+  }
+}

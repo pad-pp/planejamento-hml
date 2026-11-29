@@ -1,0 +1,48 @@
+table f_recursos
+	lineageTag: 282a8c4e-c3ed-4c25-af4f-c92442e3a44f
+
+	measure vl%_recurso_2a_instancia = DIVIDE(SUM(f_recursos[n_rec_2a_ins]),SUM(f_recursos[n_tot_rec]),BLANK())*100
+		formatString: 0.0
+		lineageTag: 270ba557-0b92-422c-a672-8445d8d84fb0
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e57e249-3477-4564-a916-8a5f1695d21c
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_rec_2a_ins
+		dataType: int64
+		formatString: 0
+		lineageTag: e7cde736-8f93-4357-831d-128714871d5d
+		summarizeBy: sum
+		sourceColumn: n_rec_2a_ins
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_tot_rec
+		dataType: int64
+		formatString: #,0
+		lineageTag: d11a2d25-72b8-4400-bae1-48d1c9c3223f
+		summarizeBy: sum
+		sourceColumn: n_tot_rec
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_recursos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase2\fat_ctx_11_2_2a_instan.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"n_rec_2a_ins", Int64.Type}, {"n_tot_rec", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

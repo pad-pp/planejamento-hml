@@ -1,0 +1,123 @@
+table f_obito_dcnt
+	lineageTag: c7943dd6-f2ed-452c-9f26-31a31bfce8ad
+
+	measure obitos_dcnt = SUM(f_obito_dcnt[qt_ob30_69])
+		formatString: #,0
+		lineageTag: a94ae538-fa4f-481d-a9e4-2ada50893cd4
+
+	measure tx_dcnt = DIVIDE([obitos_dcnt],[pop_30a69_nv],BLANK())*100000
+		formatString: 0.0
+		lineageTag: baa0dfa0-0ddf-4aca-8b50-46eb118ab598
+
+	measure tx_dcntsp =
+			DIVIDE(CALCULATE(SUM(f_obito_dcnt[qt_ob30_69]),
+			                            ISTEXT('d_muni_ppa'[no_muni]),
+			                            ISTEXT('d_agr_regiao'[no_agr_reg])),
+			                    [pop_30a69sp],
+			                        BLANK())*100000
+		formatString: 0.0
+		lineageTag: 8504cd09-4de4-4a24-9239-69c629ee22aa
+
+	measure fx_tx_dcnt = ```
+			
+			        IF([tx_dcnt]= BLANK(),BLANK(),
+			            IF(AND([tx_dcnt]>=0,[tx_dcnt]<250),1,
+			            IF(AND([tx_dcnt]>=250,[tx_dcnt]<300),2,
+			                IF(AND([tx_dcnt]>=300,[tx_dcnt]<350),3,
+			                    IF(AND([tx_dcnt]>=350,[tx_dcnt]<400),4,
+			                        IF(AND([tx_dcnt]>=400,[tx_dcnt]<450),5,
+			                            IF([tx_dcnt]>=450,6,BLANK())))))))
+			```
+		formatString: 0
+		lineageTag: 54817212-6fd4-4dae-987b-7637329dec82
+
+	measure leg_fx_dcnt =
+			SWITCH([fx_tx_dcnt],1,"Até 250",
+			                            2,"De 250 a 300",
+			                            3,"De 300 a 350",
+			                            4,"De 350 a 400",
+			                            5,"De 400 a 450",
+			                            6,"450 ou mais")
+		lineageTag: adf9168a-fced-42f6-afe5-fe9c4b3ccfba
+
+	measure LimInf_mapa2 = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Taxa2",
+			                                    [tx_dcnt],
+			                                    "Fx2",
+			                                    [leg_fx_dcnt]
+			                                    ),[Taxa2]>0),
+			                        [Taxa2],
+			                        1),
+			                [fx2])
+			            )
+			
+			```
+		lineageTag: 993c87a5-ee1e-407f-9d3f-114be00b2789
+
+	measure LimSup_mapa2 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[leg_fx_dcnt],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Taxa2",
+			                                    [tx_dcnt],
+			                                    "Fx2",
+			                                    [leg_fx_dcnt]
+			                                    ),[Taxa2]>0),
+			                        [Taxa2],
+			                        0),
+			                [fx2])
+			            )
+		lineageTag: 5d6cb28a-6c06-43ee-aa7d-8a6ec8cc9ff1
+
+	column co_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: f8346767-bc90-4c60-9872-a5bf602b23eb
+		summarizeBy: none
+		sourceColumn: co_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_ob30_69
+		dataType: int64
+		formatString: 0
+		lineageTag: e6fe424f-dfd4-4d0a-a3a6-60c35491a5ac
+		summarizeBy: sum
+		sourceColumn: qt_ob30_69
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 962e5070-f24d-4b1b-9b28-8b4fa1b5c949
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_obito_dcnt = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_02_2_ObitoDCNT.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge6", Int64.Type}, {"qt_ob30_69", Int64.Type}, {"ano_ref", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

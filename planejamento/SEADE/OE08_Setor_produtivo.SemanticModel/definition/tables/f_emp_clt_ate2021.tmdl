@@ -1,0 +1,49 @@
+table f_emp_clt_ate2021
+	lineageTag: c9c9c9e9-ce18-441c-b219-44ab9f004272
+
+	measure emprg_clt_ate2021 = SUM(f_emp_clt_ate2021[n_emp_clt])
+		formatString: 0
+		lineageTag: ec459f40-a136-4239-8f97-a5850a11f93d
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: cffa67e8-867e-4996-8d6f-034bf6c03c5f
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b0e93e0-f786-4da7-8a55-be63aafd39b8
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_emp_clt
+		dataType: int64
+		formatString: 0
+		lineageTag: 637f42da-4b9e-4ac3-84c5-29c61bc01630
+		summarizeBy: sum
+		sourceColumn: n_emp_clt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_emp_clt_ate2021 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_08_3_emp_clt.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge6", Int64.Type}, {"ano_ref", Int64.Type}, {"n_emp_clt", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([ano_ref] <> 2022 and [ano_ref] <> 2023))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

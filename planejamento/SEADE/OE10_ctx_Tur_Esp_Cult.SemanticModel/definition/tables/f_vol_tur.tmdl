@@ -1,0 +1,35 @@
+table f_vol_tur
+	lineageTag: 941025db-e236-421b-ab58-b3fb6fbefeaa
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: a41f2c9c-8285-406c-85de-d9c3369c19d5
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl%_vol_tur
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7308f7ab-ea48-489d-a23a-1808d49f74e5
+		summarizeBy: sum
+		sourceColumn: vl%_vol_tur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_vol_tur = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_10_1_vol_tur.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"vl%_vol_tur", type number}, {"", type text}, {"_1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"", "_1"}),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Colunas Removidas", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Linhas em Branco Removidas"
+
+	annotation PBI_ResultType = Table
+

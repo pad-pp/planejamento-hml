@@ -1,0 +1,46 @@
+table Indicador_Descontinuado
+	lineageTag: 2bfea780-4314-4b9c-8318-b0db113952bb
+	sourceLineageTag: [dbo].[Indicador_Descontinuado]
+
+	column Código_Indicador
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 820e0ad4-e916-4642-94bd-d73522b01506
+		sourceLineageTag: Código_Indicador
+		summarizeBy: none
+		sourceColumn: Código_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Início
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 34eb19e0-3846-46e9-84c6-f4271f5c6067
+		sourceLineageTag: Início
+		summarizeBy: none
+		sourceColumn: Início
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fim
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: f5cbfb07-3335-4768-9b15-a5033d998eca
+		sourceLineageTag: Fim
+		summarizeBy: none
+		sourceColumn: Fim
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicador_Descontinuado-a74b63f0-8eb1-40ba-9dae-620ce68d688b = entity
+		mode: directLake
+		source
+			entityName: Indicador_Descontinuado
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

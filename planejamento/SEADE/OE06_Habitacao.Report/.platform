@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE06_Habitacao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "89c81daf-47a0-9288-4566-e0c620aa1593"
+  }
+}

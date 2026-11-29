@@ -1,0 +1,243 @@
+table Indicador
+	lineageTag: 5c137c89-7828-4f58-a622-64fe532dbd7a
+	sourceLineageTag: [dbo].[Indicador]
+
+	column Código_Indicador
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 9e96bfe1-122e-417e-a325-0a06fc872e75
+		sourceLineageTag: Código_Indicador
+		summarizeBy: none
+		sourceColumn: Código_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Indicador
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 0e676339-108a-434c-863d-a30a9b1cb84d
+		sourceLineageTag: Nome_Indicador
+		summarizeBy: none
+		sourceColumn: Nome_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Programa
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 26bb6894-1d53-4125-9bd6-af1f4c09af9d
+		sourceLineageTag: Código_Programa
+		summarizeBy: sum
+		sourceColumn: Código_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Produto
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: ebde3930-7017-4933-a993-376909837a00
+		sourceLineageTag: Código_Produto
+		summarizeBy: sum
+		sourceColumn: Código_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 066d8142-1168-4007-ac4e-11594690f3d8
+		sourceLineageTag: Descrição
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: c66049c8-0b23-4090-8b14-658ed3eb4fe3
+		sourceLineageTag: Fonte
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Órgão_Responsável_Indicador
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: afb2b13a-2241-417b-9120-2543b20473c0
+		sourceLineageTag: Código_Órgão_Responsável_Indicador
+		summarizeBy: none
+		sourceColumn: Código_Órgão_Responsável_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade_de_Medida
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 45eec892-3a08-4757-839f-fd7ebaf5cf28
+		sourceLineageTag: Unidade_de_Medida
+		summarizeBy: none
+		sourceColumn: Unidade_de_Medida
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_de_Indicador
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 272b9d4d-5c2f-4bb7-85e9-ca34e351810b
+		sourceLineageTag: Tipo_de_Indicador
+		summarizeBy: none
+		sourceColumn: Tipo_de_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Polaridade
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 75f3fca4-c439-4770-afbd-dce8a0b66291
+		sourceLineageTag: Polaridade
+		summarizeBy: none
+		sourceColumn: Polaridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base_Geográfica
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 1dc5f2d2-ffa1-4546-a257-4003985118bd
+		sourceLineageTag: Base_Geográfica
+		summarizeBy: none
+		sourceColumn: Base_Geográfica
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forma_de_Totalização_Anual
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 839e1628-d510-425f-b607-50caa0b02ca9
+		sourceLineageTag: Forma_de_Totalização_Anual
+		summarizeBy: none
+		sourceColumn: Forma_de_Totalização_Anual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forma_de_Totalização_PPA
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: f0fe9474-f2aa-4beb-b3e1-e50d74aa5090
+		sourceLineageTag: Forma_de_Totalização_PPA
+		summarizeBy: none
+		sourceColumn: Forma_de_Totalização_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Totalização_do_Indicador_é_Somatório_das_Metas_das_Ações
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 55006757-2043-45ff-89d6-ede0c3491339
+		sourceLineageTag: Totalização_do_Indicador_é_Somatório_das_Metas_das_Ações
+		summarizeBy: none
+		sourceColumn: Totalização_do_Indicador_é_Somatório_das_Metas_das_Ações
+
+		annotation SummarizationSetBy = Automatic
+
+	column Totalização_da_Ação_é_Somatório_das_Metas_das_UOs
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 8aa26eec-a558-4f1b-a17c-acdb35d37be5
+		sourceLineageTag: Totalização_da_Ação_é_Somatório_das_Metas_das_UOs
+		summarizeBy: none
+		sourceColumn: Totalização_da_Ação_é_Somatório_das_Metas_das_UOs
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodicidade
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 845ddeec-8234-4472-89e8-915c5951e7ea
+		sourceLineageTag: Periodicidade
+		summarizeBy: none
+		sourceColumn: Periodicidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor_Linha_de_Base
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 1b87bf79-6669-44b3-8ccb-cf37f2e5b7c2
+		sourceLineageTag: Valor_Linha_de_Base
+		summarizeBy: sum
+		sourceColumn: Valor_Linha_de_Base
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Período_Linha_de_Base
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 8bd84226-fe8f-426f-9cf5-ee2bdc0126b7
+		sourceLineageTag: Período_Linha_de_Base
+		summarizeBy: none
+		sourceColumn: Período_Linha_de_Base
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meta_ao_Final_do_PPA
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 5b5d3b93-e155-43c1-9c69-0f8bc768fe26
+		sourceLineageTag: Meta_ao_Final_do_PPA
+		summarizeBy: sum
+		sourceColumn: Meta_ao_Final_do_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Explicação_Meta_ao_Final_do_PPA
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 797e693e-abef-4053-a339-5d34d9ff6c90
+		sourceLineageTag: Explicação_Meta_ao_Final_do_PPA
+		summarizeBy: none
+		sourceColumn: Explicação_Meta_ao_Final_do_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria_Indicador
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 30bb0c22-dd2a-4d06-8240-6aefa70a1be0
+		sourceLineageTag: Categoria_Indicador
+		summarizeBy: none
+		sourceColumn: Categoria_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_e_Nome_Indicador
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 3cf309de-08fe-4faf-804c-c316129eb113
+		sourceLineageTag: Código_e_Nome_Indicador
+		summarizeBy: none
+		sourceColumn: Código_e_Nome_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicador-1403292d-3480-430c-97e8-c2b9b04df585 = entity
+		mode: directLake
+		source
+			entityName: Indicador
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

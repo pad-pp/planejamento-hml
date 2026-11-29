@@ -1,0 +1,43 @@
+table f_rec_tur
+	lineageTag: 561b6b9b-c07a-44d2-af61-280f9cc094bb
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 25631d15-eaed-48ef-9960-84ac8b94e959
+		summarizeBy: sum
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 21e5fa28-8e22-4935-9daa-558075a4a2ee
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column var%_rec
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6407b4ef-578b-460b-bcdc-51772e513031
+		summarizeBy: sum
+		sourceColumn: var%_rec
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_rec_tur-ddb99ba4-c845-4b44-ab82-4e5ad097983f = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_10_2_receita_tur.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"var%_rec", type number}}),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Linhas em Branco Removidas"
+
+	annotation PBI_ResultType = Table
+

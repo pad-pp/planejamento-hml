@@ -1,0 +1,65 @@
+table f_dispensaGIA
+	lineageTag: 3d90c6a0-527b-4735-bb1e-13d2a0e4f6c1
+
+	measure vl%_disp_gia = DIVIDE(SUM(f_dispensaGIA[vl_d_GIA]),SUM(f_dispensaGIA[vl_atv_RPA]),BLANK())*100
+		formatString: 0.0
+		lineageTag: 515d1c58-b202-44be-b1dd-74f4ae0860c0
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e60f4ca-eee9-45ee-878f-1d8526ea3ce5
+		summarizeBy: sum
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 16b25019-0276-49c2-b19b-533d9922169b
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_d_GIA
+		dataType: int64
+		formatString: #,0
+		lineageTag: 604efcbe-56f3-4551-96de-cd16f0f251bd
+		summarizeBy: sum
+		sourceColumn: vl_d_GIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_atv_RPA
+		dataType: int64
+		formatString: #,0
+		lineageTag: ae3ac6ff-71ab-48f8-b5ed-1f84f2eb2512
+		summarizeBy: sum
+		sourceColumn: vl_atv_RPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_ind_d_GIA
+		dataType: double
+		lineageTag: 26e58060-77bf-4d5d-97a8-32190c2c018a
+		summarizeBy: sum
+		sourceColumn: vl_ind_d_GIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_dispensaGIA = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_12_2_dispensaGIA.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_d_GIA", Int64.Type}, {"vl_atv_RPA", Int64.Type}, {"vl_ind_d_GIA", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

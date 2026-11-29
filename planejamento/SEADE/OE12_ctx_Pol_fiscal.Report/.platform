@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE12_ctx_Pol_fiscal"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7b1486bd-794e-9fdb-4918-39eba8023026"
+  }
+}

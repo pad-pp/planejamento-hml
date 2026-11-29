@@ -1,0 +1,106 @@
+table 'Classificação Risco'
+	excludeFromModelRefresh
+	lineageTag: c0d1e2f3-a4b5-6789-0123-456789abcdef
+
+	column 'Código Risco'
+		dataType: int64
+		formatString: 0
+		lineageTag: c0d1e2f3-a4b5-6789-0123-456789abcdf1
+		summarizeBy: none
+		sourceColumn: Código Risco
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: c0d1e2f3-a4b5-6789-0123-456789abcdf2
+		summarizeBy: none
+		sourceColumn: Classificação
+		sortByColumn: Ordem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: c0d1e2f3-a4b5-6789-0123-456789abcdf4
+		summarizeBy: sum
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Score Mínimo'
+		dataType: double
+		formatString: 0.0
+		lineageTag: d1f4fd33-ae38-4de2-990d-ac29bf6b7846
+		summarizeBy: sum
+		sourceColumn: Score Mínimo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Score Máximo'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 830410a5-1741-4b36-9780-119bbebb8474
+		summarizeBy: sum
+		sourceColumn: Score Máximo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição Programa'
+		dataType: string
+		lineageTag: 86dd2edb-dd91-4adb-bec9-89202fdb3525
+		summarizeBy: none
+		sourceColumn: Descrição Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição Produto'
+		dataType: string
+		lineageTag: cd236d7d-d8ea-41a2-a8e5-b7cf242f2d25
+		summarizeBy: none
+		sourceColumn: Descrição Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cor Fundo'
+		dataType: string
+		lineageTag: 44390a42-bcaf-40b5-a41d-1a96b4a90dc5
+		summarizeBy: none
+		sourceColumn: Cor Fundo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cor Fonte'
+		dataType: string
+		lineageTag: 60247113-d4bd-4d20-a7b7-43103f49ec2a
+		summarizeBy: none
+		sourceColumn: Cor Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Classificação Risco' = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(
+				        type table
+				            [Código Risco = Int64.Type, Classificação = text, Cor Fundo = text, Cor Fonte = text, Ordem = Int64.Type,
+				             #"Score Mínimo" = Double.Type, #"Score Máximo" = Double.Type,
+				             #"Descrição Programa" = text, #"Descrição Produto" = text],
+				        {
+				            {1, "Baixo",  "#2ED573", "black", 1, 0, 2, "O risco baixo pode ser aquele não identificado, mas presente a qualquer atividade que não tenha sido concluída, ou identificado a partir dos dados de seus indicadores como de baixo impacto. Ele evidencia um programa adequadamente estruturado, com boa coerência entre produtos e resultados, metas realistas e execução físico-financeira sem grandes distorções.", "O produto está sendo executado sem apresentar desvios evidentes ao planejado, com entregas físicas e financeiras adequadas. As informações prestadas são claras e completas, e a gestão demonstra capacidade de resposta."},
+				            {2, "Médio", "#ECCC68", "black", 2, 2.5, 6, "O risco médio indica que o programa possui estrutura funcional e coerência suficiente entre produtos e resultados para permitir sua avaliação. Entretanto, podem existir desvios moderados ou significativos na execução física e financeira, evidenciando pontos de atenção que demandam acompanhamento e ajustes. Embora haja risco de comprometimento da efetividade, seus impactos tendem a ser menores do que aqueles observados nos programas classificados como risco alto.", "Com o risco médio, caso o produto apresente desvios significativos na governança, o desempenho deve estar de acordo com o planejado, ou, caso o desempenho apresente restrições significativas, deverá apresentar uma governança satisfatória (ou seja, mesmo diante dos desafios, o gestor demonstra consciência da situação e postura proativa no enfrentamento). O mais provável seria o produto apresentar desvios moderados na execução e na governança. Alguns pontos de ineficiência são evidentes, mas não há comprometimento significativo na condução do produto."},
+				            {3, "Alto",   "#D63031", "white", 3, 6.5, 7.5, "O risco alto indica fragilidades relevantes na estrutura ou na execução do programa. Pode decorrer de baixa coerência entre produtos e resultados, mesmo quando os demais indicadores não apresentam comprometimento extremo, ou de desvios significativos na execução física e financeira, ainda que exista alinhamento parcial entre produtos e resultados. Em ambos os casos, há evidências importantes de comprometimento da efetividade do programa.", "O produto apresenta problemas relevantes de execução física e/ou financeira, possivelmente com alguns pontos com justificativas parciais ou pouco claras. Ainda que a gestão esteja acompanhando os pontos de atenção, não estão sendo implementadas ações corretivas eficazes. Há indícios de planejamento inadequado ou dificuldades operacionais persistentes."},
+				            {4, "Crítico","#2F3542", "white", 4, 8, 10, "Um programa classificado como risco crítico apresenta, obrigatoriamente, inexistência de coerência entre produtos e resultados (4 pontos no Índice de Coerência), o que compromete a lógica de intervenção e impede a gestão orientada por resultados. Além disso, o programa apresenta desempenho físico e/ou financeiro significativamente comprometido, e, geralmente, baixo desempenho no indicador de resultado.", "O produto apresenta falhas tanto na execução quanto na governança. Há baixa ou nenhuma entrega física, desvios financeiros relevantes, ausência de justificativas consistentes por parte do gestor. A gestão não demonstra capacidade de reagir aos pontos de atenção, e as informações prestadas são insuficientes ou inconsistentes."}
+				        }
+				    )
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

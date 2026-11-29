@@ -1,0 +1,132 @@
+table f_adequacao_mun
+	lineageTag: bd4a2742-f755-44ac-91fb-fc7edd932826
+
+	measure vl_adeq_mapa = SUM(f_adequacao_mun[vl_adeq])
+		formatString: 0.0
+		lineageTag: 42eaf19f-d4ee-4581-8c48-7b3a8217075a
+
+	measure vl_adeq_fin = ```
+			
+			    IF(HASONEFILTER(d_muni_ppa[no_muni]),
+			        [vl_adeq_mapa],
+			        [vl_adeq_sp])
+			```
+		formatString: 0.0
+		lineageTag: 10684892-bfc8-4b1b-a378-689742066a6b
+
+	measure LmSuMap_adeq =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[vl_adeq_mapa],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Valor2",
+			                                    [vl_adeq_mapa]
+			                                    ),[Valor2]>=0),
+			                        [Valor2],
+			                        DESC),
+			                [Valor2])
+			            )
+		formatString: 0.0
+		lineageTag: 3d0d6144-ea57-40ae-abee-649854f8e48e
+
+	measure LmInMap_adeq = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			                                MINX(TOPN(1,
+			                                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                                        "Valor2",
+			                                                        [vl_adeq_mapa]),
+			                                                [Valor2]>0
+			                                                ),
+			                                        [Valor2],
+			                                        ASC),[Valor2])
+			                )
+			```
+		lineageTag: 1e32b104-5189-4e80-b145-4df0df1e9871
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: e5e7d972-ea0e-4e47-90f6-d43bad115b9d
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 94d0f5c5-b39a-4867-a4c3-26cf6afa0071
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_et_ensi
+		dataType: int64
+		formatString: 0
+		lineageTag: 4239186d-214c-4328-9579-7ebcc7dba7af
+		summarizeBy: none
+		sourceColumn: cod_et_ensi
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_adeq
+		dataType: double
+		lineageTag: e3c6407d-3976-43d0-81ca-c613348970d4
+		summarizeBy: sum
+		sourceColumn: vl_adeq
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cod_profic
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a667be5-9a47-44c8-9fba-5df28ac77bd7
+		summarizeBy: none
+		sourceColumn: cod_profic
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_adequacao_mun = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_01_2_adequa.csv"),[Delimiter=";", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Column1", type text}, {"Column2", type text}, {"Column3", type number}, {"Column4", type number}, {"Column5", type number}, {"Column6", type number}, {"Column7", type number}, {"Column8", type number}}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"cod_ibge7", Int64.Type}, {"5000200", type number}, {"5000100", type number}, {"9000200", type number}, {"9000100", type number}, {"1200200", type number}, {"1200100", type number}}),
+				    #"Colunas Não Dinâmicas" = Table.UnpivotOtherColumns(#"Tipo Alterado1", {"ano_ref", "cod_ibge7"}, "Atributo", "Valor"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Não Dinâmicas",{{"Valor", "vl_adeq"}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Colunas Renomeadas", "Atributo", "Atributo - Copiar"),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Coluna Duplicada",{{"Atributo - Copiar", "cod_profic"}, {"Atributo", "cod_et_ensi"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas1","5000200","200",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","9000200","200",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","1200200","200",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","5000100","100",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído3","9000100","100",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Valor Substituído4","1200100","100",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído6" = Table.ReplaceValue(#"Valor Substituído5","5000200","5000",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído7" = Table.ReplaceValue(#"Valor Substituído6","5000100","5000",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído8" = Table.ReplaceValue(#"Valor Substituído7","9000200","9000",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído9" = Table.ReplaceValue(#"Valor Substituído8","9000100","9000",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído10" = Table.ReplaceValue(#"Valor Substituído9","1200200","1200",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído11" = Table.ReplaceValue(#"Valor Substituído10","1200100","1200",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Valor Substituído11",{{"cod_et_ensi", Int64.Type}, {"cod_profic", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado2", each ([cod_ibge7] <> 35))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

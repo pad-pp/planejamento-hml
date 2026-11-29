@@ -1,0 +1,193 @@
+table f_res_recicl
+	lineageTag: 93ea7170-cbf2-46e3-936f-23f56f2d9ac3
+
+	measure tot_recicl = CALCULATE(SUM(f_res_recicl[CS026]),f_res_recicl[CS001]="Sim")
+		formatString: #,0.0
+		lineageTag: 34f34a2b-135d-48fa-9e0c-3327ce47b128
+
+	measure tot_recicl_sp = CALCULATE(SUM(f_res_recicl[CS026]),f_res_recicl[CS001]="Sim",ISTEXT(d_muni_ppa[no_muni]),ISTEXT(d_agr_regiao[no_agr_reg]))
+		formatString: #,0.0
+		lineageTag: 3e2dc747-d68d-4432-b2dd-0913b857b99e
+
+	measure zero = 0
+		formatString: 0
+		lineageTag: fbf79eff-c604-4e7f-8d0d-ff949456f6e1
+
+	measure n_coleta =
+			
+			VAR contagem = CALCULATE(COUNT(f_res_recicl[CS001]),f_res_recicl[CS001]="Sim")
+			RETURN
+			IF(contagem>0,contagem,0)
+		formatString: 0
+		lineageTag: d70ae005-0333-4eac-8520-2d9485fa68ba
+
+	measure n_sem_coleta =
+			
+			VAR contagem = CALCULATE(COUNT(f_res_recicl[CS001]),f_res_recicl[CS001]="Não")
+			RETURN
+			IF(contagem>0,contagem,0)
+		formatString: 0
+		lineageTag: f20a064a-48ed-488f-9ec6-4c2b4136e8fe
+
+	measure tot_recicl_map =
+			
+			VAR mun_com_coleta = CALCULATE(COUNT(f_res_recicl[CS001]), f_res_recicl[CS001]="Sim")
+			VAR mun_sem_coleta = CALCULATE(COUNT(f_res_recicl[CS001]), f_res_recicl[CS001]="Não")
+			RETURN
+			IF(mun_com_coleta>0,CALCULATE(SUM(f_res_recicl[CS026]),f_res_recicl[CS001]="Sim"),
+			            IF(mun_sem_coleta>0,0,BLANK()))
+		formatString: #,0.0
+		lineageTag: 6de8da28-b03e-49ed-887e-500edd6405fe
+
+	measure LmInMap_recicl = ```
+			
+			 VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 VAR fx_menor = MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                            "fxtot4",
+			                                            [Fx_recicl],
+			                                            "faixa",
+			                                            [Fx_vl_recicl]
+			                                        ),[fxtot4]>0),
+			                        [fxtot4],
+			                        ASC),
+			                    [faixa])
+			 RETURN
+			            IF(selec_muni," ",
+			                fx_menor
+			            )
+			```
+		lineageTag: 13901cce-27e5-4ae4-b042-38151641e247
+
+	measure LmSuMap_recicl =
+			
+			VAR selec_muni = HASONEFILTER(d_muni_ppa[no_muni])
+			VAR fx_maior = IF(selec_muni,[Fx_vl_recicl],
+			                        MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                            "fxtot4",
+			                                            [Fx_recicl],
+			                                            "faixa",
+			                                            [Fx_vl_recicl]
+			                                        ),
+			                                [fxtot4]>0),
+			                        [fxtot4],
+			                        DESC),
+			                    [faixa])
+			                )
+			RETURN
+			            fx_maior
+		lineageTag: 92318634-067d-4545-b08f-8c058abf71fb
+
+	measure Fx_recicl =
+			
+			VAR n_sim = CALCULATE(COUNT(f_res_recicl[CS001]),f_res_recicl[CS001]="Sim")
+			VAR n_nao = CALCULATE(COUNT(f_res_recicl[CS001]),f_res_recicl[CS001]="Não")
+			RETURN
+			            IF(n_nao>0,1,
+			                IF(AND(n_sim>0,[tot_recicl_map]<100),2,
+			                    IF(AND([tot_recicl_map]>=100,[tot_recicl_map]<250),3,
+			                        IF(AND([tot_recicl_map]>=250,[tot_recicl_map]<1000),4,
+			                            IF(AND([tot_recicl_map]>=1000,[tot_recicl_map]<10000),5,
+			                                IF([tot_recicl_map]>=10000,6,
+			                                    BLANK()
+			                                )
+			                            )
+			                        )
+			                    )
+			                )
+			            )
+		formatString: 0
+		lineageTag: c7411e66-6f67-4242-8425-109446ef6d45
+
+	measure Fx_vl_recicl =
+			
+			VAR n_sim = CALCULATE(COUNT(f_res_recicl[CS001]),f_res_recicl[CS001]="Sim")
+			VAR n_nao = CALCULATE(COUNT(f_res_recicl[CS001]),f_res_recicl[CS001]="Não")
+			RETURN
+			            IF(n_nao>0,"Sem coleta",
+			                IF(AND(n_sim>0,[tot_recicl_map]<100),"De 1 a 99",
+			                    IF(AND([tot_recicl_map]>=100,[tot_recicl_map]<250),"De 100 a 249",
+			                        IF(AND([tot_recicl_map]>=250,[tot_recicl_map]<1000),"De 250 a 999",
+			                            IF(AND([tot_recicl_map]>=1000,[tot_recicl_map]<10000),"De 1.000 a 9.999",
+			                                IF([tot_recicl_map]>=10000,"10.000 ou mais",
+			                                    BLANK()
+			                                )
+			                            )
+			                        )
+			                    )
+			                )
+			            )
+		lineageTag: 4744f27c-5154-4403-be78-cae6f550dd35
+
+	measure n_sem_info =
+			
+			VAR selec_reg = HASONEFILTER(d_agr_regiao[no_agr_reg])
+			VAR selec_muni = HASONEFILTER(d_muni_ppa[no_muni])
+			RETURN
+			            IF(OR(selec_reg,selec_muni),COUNTROWS(d_muni_ppa)-[n_sem_coleta]-[n_coleta],
+			                                        COUNTROWS(d_muni_ppa)-1-[n_sem_coleta]-[n_coleta]
+			            )
+		formatString: 0
+		lineageTag: 37ce4e7e-e986-4d57-82cc-a2a55270a58d
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: 766ebe27-19c5-457c-a5b6-a8e969e353c0
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ac53c9d-6cd7-41cc-9181-42da97b4caec
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_servico
+		dataType: string
+		lineageTag: 141dd2c4-d5ac-429d-af8a-c134cdf61a29
+		summarizeBy: none
+		sourceColumn: tipo_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column CS001
+		dataType: string
+		lineageTag: 7af27a47-b377-4b1f-93b8-ff466f6370ff
+		summarizeBy: none
+		sourceColumn: CS001
+
+		annotation SummarizationSetBy = Automatic
+
+	column CS026
+		dataType: double
+		lineageTag: 467ecc05-bae3-4a4b-80ba-eee9dec730ae
+		summarizeBy: sum
+		sourceColumn: CS026
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_res_recicl = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_07_4_SNIScs026.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge6", Int64.Type}, {"ano_ref", Int64.Type}, {"Serviços", type text}, {"CS001 - Existe coleta seletiva formalizada pela prefeitura no município?", type text}, {"CS026 - Qtd. total recolhida pelos 4 agentes executores da coleta seletiva acima mencionados", type number}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"Serviços", "tipo_servico"}, {"CS001 - Existe coleta seletiva formalizada pela prefeitura no município?", "CS001"}, {"CS026 - Qtd. total recolhida pelos 4 agentes executores da coleta seletiva acima mencionados", "CS026"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas", each ([tipo_servico] <> "" and [tipo_servico] <> "Água e Esgoto"))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,74 @@
+cultureInfo pt-BR
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "d_periodo.dt_an": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "ConceptualProperty": "dt_an"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ano": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_financas.receita_municipal_total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_financas",
+			          "ConceptualProperty": "Receita Municipal Total"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Receita Municipal Total": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "f_financas.receita_municipal_total_percapita": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_financas",
+			          "ConceptualProperty": "Receita Municipal Total percapita"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Receita Municipal Total percapita": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

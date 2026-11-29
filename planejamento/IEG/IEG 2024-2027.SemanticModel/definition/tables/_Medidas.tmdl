@@ -1,0 +1,96 @@
+table _Medidas
+	lineageTag: 2402a75b-173b-4baa-9f18-66b761605bf9
+	sourceLineageTag: 06382402-aa11-44b4-8b3c-7780415b4c71
+
+	measure 'Posição Indicador' = EXTERNALMEASURE("Posição Indicador", INTEGER, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		formatString: 0
+		lineageTag: f22e54e0-55ae-4329-98fe-063b070a1aa2
+		sourceLineageTag: ab5c7155-e3bc-4c0a-b47d-a111e40c5b12
+		dataCategory: Uncategorized
+
+	measure 'Total Indicadores' = EXTERNALMEASURE("Total Indicadores", DOUBLE, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		formatString: 0
+		lineageTag: 0b939b29-3b12-42ba-a437-b0c7d9fdacd8
+		sourceLineageTag: 88c2efb7-05e3-4e86-b87d-f15e7759c226
+		dataCategory: Uncategorized
+
+	measure 'Cor de Tela Opaca quando Programa Selecionado' = EXTERNALMEASURE("Cor de Tela Opaca quando Programa Selecionado", STRING, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		displayFolder: Cores de Visuais
+		lineageTag: f6c2f1f7-725d-41b7-bc8a-d734fb75ecdb
+		sourceLineageTag: 801f0a81-bacb-49cd-a6f0-a1413587c2a8
+		dataCategory: Uncategorized
+
+	measure 'Cor de Visual Indicador de Resultado' = EXTERNALMEASURE("Cor de Visual Indicador de Resultado", STRING, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		displayFolder: Cores de Visuais
+		lineageTag: 1cb94f47-981a-42d0-aea0-ff8289d902f2
+		sourceLineageTag: ddcff6f0-61f8-4762-b7f8-3bbc5164d4d7
+		dataCategory: Uncategorized
+
+	measure 'Cor de Visual Indicador de Produto' = EXTERNALMEASURE("Cor de Visual Indicador de Produto", STRING, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		displayFolder: Cores de Visuais
+		lineageTag: f93212ad-d66e-469d-a536-de3600c1217f
+		sourceLineageTag: d175e2ee-7fbb-4cb7-b9d9-eeaebb757975
+		dataCategory: Uncategorized
+
+	measure 'Cor de Visual Produto com Meta Prioritária' = EXTERNALMEASURE("Cor de Visual Produto com Meta Prioritária", STRING, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		displayFolder: Cores de Visuais
+		lineageTag: 6ec80378-4931-438b-9129-17d17052ef59
+		sourceLineageTag: 101a006f-62e4-4dc2-942e-75a5d3d69ba9
+		dataCategory: Uncategorized
+
+	measure 'Cor de Visual quando Produto Selecionado' = EXTERNALMEASURE("Cor de Visual quando Produto Selecionado", STRING, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		displayFolder: Cores de Visuais
+		lineageTag: 7a4ee1f5-55ee-4264-b35b-d5a312b74d12
+		sourceLineageTag: f649eea0-7640-4d49-b93f-540dbb8a7041
+		dataCategory: Uncategorized
+
+	measure 'Cor de Visual quando OE Selecionado' = EXTERNALMEASURE("Cor de Visual quando OE Selecionado", STRING, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		displayFolder: Cores de Visuais
+		lineageTag: d8856e4e-2149-49ad-bfc7-cfc6f2840d53
+		sourceLineageTag: c032b627-e1ac-471f-93fc-a7cd9f069af6
+		dataCategory: Uncategorized
+
+	measure 'Produto Filtrado' = EXTERNALMEASURE("Produto Filtrado", STRING, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		lineageTag: 2dc2f8bc-a658-49ec-9318-6125e28a3891
+		sourceLineageTag: 5db9b424-e21a-4997-8fdb-ea4997339107
+		dataCategory: Uncategorized
+
+	measure 'Cor de Visual quando Programa Selecionado' = EXTERNALMEASURE("Cor de Visual quando Programa Selecionado", STRING, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		displayFolder: Cores de Visuais
+		lineageTag: 82692537-b4ce-4153-a2e9-087fe060fe81
+		sourceLineageTag: bbfb71a1-d4e8-4bea-bcdd-20eb9c228230
+		dataCategory: Uncategorized
+
+	measure 'Percentual Mínimo de Execução de Meta Física' = EXTERNALMEASURE("Percentual Mínimo de Execução de Meta Física", DOUBLE, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		lineageTag: 1cafdfbf-bbdf-47e3-932b-74e4c7307efd
+		sourceLineageTag: 528cdcb9-c1c5-4c77-9b22-e4ff9e53367e
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Percentual Máximo de Execução de Meta Física' = EXTERNALMEASURE("Percentual Máximo de Execução de Meta Física", DOUBLE, "DirectQuery para AS – Plano Plurianual 2024-2027")
+		lineageTag: 955b8119-6eb1-44e3-a093-a89d6521a2db
+		sourceLineageTag: 339dd94f-2fbf-4637-bfb2-c0bdfd1f3ef3
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column _Medidas
+		dataType: int64
+		formatString: 0
+		lineageTag: 3664ce8a-1e12-47c5-9397-8dadb9885737
+		sourceLineageTag: 5b6744be-813d-4b59-a23a-a962778029ec
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: _Medidas
+
+		annotation SummarizationSetBy = User
+
+	partition _Medidas = entity
+		mode: directQuery
+		source
+			entityName: _Medidas
+			expressionSource: 'DirectQuery para AS – Plano Plurianual 2024-2027'
+
+	annotation PBI_ResultType = Exception
+

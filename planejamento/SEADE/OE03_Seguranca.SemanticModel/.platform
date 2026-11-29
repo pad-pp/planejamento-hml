@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OE03_Seguranca"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "68684925-606b-ac0e-4799-99c70c7134d8"
+  }
+}

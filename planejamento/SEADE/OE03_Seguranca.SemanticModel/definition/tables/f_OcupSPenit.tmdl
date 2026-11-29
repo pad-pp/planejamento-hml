@@ -1,0 +1,61 @@
+table f_OcupSPenit
+	lineageTag: cdbc6154-3cdd-4471-bd67-d1fb9aae07cc
+
+	measure Razao_ocup_sist_penitenciario =
+			
+			VAR capacidade_instalada = SUM(f_OcupSPenit[deno_cp])
+			VAR pop_prisional_md = SUM(f_OcupSPenit[num_oc])
+			RETURN
+			DIVIDE(pop_prisional_md,capacidade_instalada,BLANK())
+		formatString: 0.00
+		lineageTag: 576a176b-5df7-4540-9778-95391f5a926f
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cf7ef6e-baa2-4102-aa4d-7cbcbd885a1c
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_oc
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5ae0aa87-ec19-4b44-9050-9227efa092b9
+		summarizeBy: sum
+		sourceColumn: num_oc
+
+		annotation SummarizationSetBy = Automatic
+
+	column deno_cp
+		dataType: int64
+		formatString: #,0
+		lineageTag: ec5fd94b-7045-4f3c-b42c-bbf98ab2b880
+		summarizeBy: sum
+		sourceColumn: deno_cp
+
+		annotation SummarizationSetBy = Automatic
+
+	column tx_oc_sp
+		dataType: double
+		lineageTag: c4cec927-ca05-430f-b7c3-a7fd14a20887
+		summarizeBy: sum
+		sourceColumn: tx_oc_sp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_OcupSPenit = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_03_1_OcupSPenit.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"num_oc", Int64.Type}, {"deno_cp", Int64.Type}, {"tx_oc_sp", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

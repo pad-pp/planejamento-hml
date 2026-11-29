@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Controle Externo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "536f8f21-3a55-b664-4a85-aee5cea89af9"
+  }
+}

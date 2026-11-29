@@ -1,0 +1,71 @@
+table f_cultura
+	lineageTag: 5f4ed08c-caed-4ece-969f-3fa2285dc142
+
+	measure vl%_tx_part_cult = CALCULATE(SUM(f_cultura[vl_indicador]),f_cultura[no_indicador]="tx_particip_ul_cult")
+		formatString: 0.0
+		lineageTag: b7689733-20b6-45b3-9052-57f21bc387ba
+
+	measure n_ul_tot = CALCULATE(SUM(f_cultura[vl_indicador]),f_cultura[no_indicador]="n_un_locais_tot")
+		formatString: #,0
+		lineageTag: bdb80a5e-2153-4f41-9508-58fa047e9ff3
+
+	measure n_ul_cult = CALCULATE(SUM(f_cultura[vl_indicador]),f_cultura[no_indicador]="n_un_locais_cult")
+		formatString: #,0
+		lineageTag: cd2cd8ff-aaa9-4a84-85f8-fa9374bdc541
+
+	measure n_assal_cult = CALCULATE(SUM(f_cultura[vl_indicador]),f_cultura[no_indicador]="n_ocup_ass_cult")
+		formatString: #,0
+		lineageTag: 6b2bcc72-b1be-44b6-a4ae-7d1160ca67ea
+
+	measure vl_salario_cult = CALCULATE(SUM(f_cultura[vl_indicador]),f_cultura[no_indicador]="vl_salario_cult")
+		formatString: #,0.00
+		lineageTag: d25178fe-d19c-4f64-8af1-1bac053f59f8
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 46cf7a77-97ff-43f7-8fe6-1489fd61b607
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_regiao
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e527574-1d13-4a25-af29-f7e667a8259a
+		summarizeBy: none
+		sourceColumn: co_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_indicador
+		dataType: string
+		lineageTag: 38e4eacc-6224-43cb-8f13-f4546935dd64
+		summarizeBy: none
+		sourceColumn: no_indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_indicador
+		dataType: double
+		lineageTag: 4e01d1fe-81f8-4cf9-b2b1-fbe47f4cb8f8
+		summarizeBy: sum
+		sourceColumn: vl_indicador
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_cultura = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_10_3a5_cultura.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_regiao", Int64.Type}, {"no_indicador", type text}, {"vl_indicador", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

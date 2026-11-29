@@ -1,0 +1,104 @@
+table f_fe
+	lineageTag: 09cd70a6-435f-4a50-8225-fbc59f2ad3e5
+
+	measure soma_fe = SUM(f_fe[n_fe])
+		formatString: #,0
+		lineageTag: cbca49d5-a55b-4182-b099-93a7f1ba6bbe
+
+	measure tx_fe = DIVIDE(SUM(f_fe[n_fe]),[pop_fem_n],BLANK())*100000
+		formatString: 0.00
+		lineageTag: 982deed4-40e4-4983-b8f7-3cc8831c3781
+
+	measure tx_fe_sp =
+			DIVIDE(CALCULATE(SUM(f_fe[n_fe]),
+			                            ISTEXT(d_agr_RA[no_agr_reg]),f_fe[cod_ibge7]),
+			                    CALCULATE(SUM(f_pop_nv[n_pessoas]),
+			                            f_pop_nv[no_sexo]="Mulheres",
+			                            f_pop_nv[fx19_id]="Total",
+			                            f_pop_nv[co_ibge7],
+			                            ISTEXT(d_agr_RA[no_agr_reg])),
+			                        BLANK())*100000
+		formatString: 0.00
+		lineageTag: 4fc3cc0e-aa8f-4fec-875a-76ef7e061e37
+
+	measure LmInMap_Fe = ```
+			
+			 VAR
+			 selec_reg = ISFILTERED(d_agr_RA[no_agr_reg])
+			 RETURN
+			            IF(selec_reg," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_agr_RA[no_agr_reg]),
+			                                    "Taxa2",
+			                                    [tx_fe]
+			                        ),[Taxa2]>0),
+			                        [Taxa2],
+			                        ASC),
+			                [Taxa2])
+			            )
+			```
+		formatString: 0.00
+		lineageTag: 0af9cc10-e81a-4d17-a440-719d2071ed88
+
+	measure LmSuMap_Fe =
+			
+			VAR
+			 selec_reg = ISFILTERED(d_agr_RA[no_agr_reg])
+			 RETURN
+			            IF(selec_reg,[tx_fe],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_agr_RA[no_agr_reg]),
+			                                    "Taxa2",
+			                                    [tx_fe]
+			                                    ),[Taxa2]>0),
+			                        [Taxa2],
+			                    DESC),
+			                [Taxa2])
+			            )
+		formatString: 0.00
+		lineageTag: 7203df91-beec-41bc-aa43-0ed30bff8e03
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 757aa8f5-2880-45f7-aabd-94f95b67c7ae
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 28ea7765-40d2-4f64-92ba-89efa885bd5b
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_fe
+		dataType: int64
+		formatString: 0
+		lineageTag: da2c44b6-18cb-40c3-a567-9c11e9315417
+		summarizeBy: sum
+		sourceColumn: n_fe
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_fe-10813942-a6c4-4f84-9c54-4bc4f5a93022 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_03_2_Feminicidio.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"n_fe", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,74 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship ac4e2a21-d35c-4f32-888c-e144ae595c57
+	fromColumn: f_emp_mpe.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship a02e6669-60d4-42e6-99c1-00f0df65b481
+	fromColumn: f_emp_mpe.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 0826135a-3356-42c9-ac5f-c72f19de4285
+	fromColumn: f_emp_clt.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 81e74747-a206-4329-8c1b-9a2de8965f39
+	fromColumn: f_emp_clt.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+
+relationship fa843b5a-69ca-4e20-9130-35a9872b5847
+	fromColumn: f_vti_sp.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 2761328c-e396-4477-b13a-585a13f11f63
+	fromColumn: f_patente.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_3c18ac94-51c4-4c8f-b74e-780a4726a1e0
+	fromColumn: f_desocup.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 81a82896-3f9b-419d-b67b-98133fd292f5
+	fromColumn: f_desocup.cod_regiao
+	toColumn: d_reg_ibge.co_agr_reg
+
+relationship AutoDetected_0feba835-d377-4f9a-b7e4-df81ff578e80
+	fromColumn: f_mpe_ate2021.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_1c50a8cd-10ef-4bea-bdff-a56968e7db13
+	fromColumn: f_mpe_2022em_diante.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_4e3dd0c6-2227-4fe3-be31-b40c0169a66a
+	fromColumn: f_mpe_ate2021.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship AutoDetected_c8da77b9-146c-49ec-8ce7-486dc8d47770
+	fromColumn: f_mpe_2022em_diante.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship AutoDetected_261b29b7-8842-4320-bc90-1b970fc55d2e
+	fromColumn: f_emp_clt_ate2021.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_c1947a86-da4d-453a-a52d-ab3c54dc1761
+	fromColumn: f_emp_clt_apartir2022.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship f9fd099a-9895-f963-a0f6-d530f6c9c481
+	fromColumn: f_emp_clt_apartir2022.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+
+relationship 34a6b438-34a7-5b1b-604e-9ec6c0ae7947
+	fromColumn: f_emp_clt_ate2021.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+

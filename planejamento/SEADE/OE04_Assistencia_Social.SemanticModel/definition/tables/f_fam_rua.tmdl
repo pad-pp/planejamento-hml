@@ -1,0 +1,211 @@
+table f_fam_rua
+	lineageTag: 0925c047-7f9a-461f-a83d-4dbcdead7564
+
+	measure tot_fam_rua = SUM(f_fam_rua[n_fam_sit_rua])
+		formatString: #,0
+		lineageTag: d174cd1e-845a-4833-9b54-857ac68f4609
+
+	measure tot_fam_rua_esp = CALCULATE(SUM(f_fam_rua[n_fam_sit_rua]),ISTEXT(d_muni_ppa[no_muni]),ISTEXT(d_agr_regiao[no_agr_reg]))
+		formatString: #,0
+		lineageTag: 67ac6051-9852-462f-98b6-ae1199ea9ca8
+
+	measure LmInMap_fam_rua = ```
+			
+			 VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 VAR vl_menor = MINX(TOPN(
+			                        1,
+			                        ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                            "tot4",
+			                                            [tot_fam_rua]
+			                                        ),
+			                        [tot4],
+			                        ASC),
+			                    [tot4])
+			 RETURN
+			            IF(selec_muni," ",
+			                if(vl_menor>0,vl_menor,0)
+			            )
+			```
+		formatString: 0
+		lineageTag: 8189cd1b-11b4-4d46-8ae7-194bd10441b8
+
+	measure LmSuMap_fam_rua = ```
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[tot_fam_rua],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Tot4",
+			                                    [tot_fam_rua]
+			                                    ),[Tot4]>0),
+			                        [Tot4],
+			                        DESC),
+			                [Tot4])
+			            )
+			
+			```
+		formatString: #,0
+		lineageTag: 9eae9868-c504-40df-9f7c-8d6faeba9b24
+
+	measure Fx_fam_rua = ```
+			
+			VAR selec_rg = HASONEFILTER(d_agr_regiao[no_agr_reg])
+			VAR regiao_sel = SELECTEDVALUE(d_agr_regiao[no_agr_reg])
+			RETURN
+			IF(selec_rg,IF(regiao_sel<>BLANK(),
+			                    IF([tot_fam_rua]=0,1,
+			                        IF(AND([tot_fam_rua]>=1,[tot_fam_rua]<5),2,
+			                            IF(AND([tot_fam_rua]>=5,[tot_fam_rua]<10),3,
+			                                IF(AND([tot_fam_rua]>=10,[tot_fam_rua]<30),4,
+			                                    IF(AND([tot_fam_rua]>=30,[tot_fam_rua]<100),5,
+			                                        IF(AND([tot_fam_rua]>=100,[tot_fam_rua]<499),6,
+			                                            IF(AND([tot_fam_rua]>=500,[tot_fam_rua]<3000),7,
+			                                                IF([tot_fam_rua]>=3000,8,
+			                                                    BLANK()
+			                                                )
+			                                            )
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )       
+			                    ),
+			                    IF([tot_fam_rua]=0,BLANK(),
+			                        IF(AND([tot_fam_rua]>=1,[tot_fam_rua]<5),2,
+			                            IF(AND([tot_fam_rua]>=5,[tot_fam_rua]<10),3,
+			                                IF(AND([tot_fam_rua]>=10,[tot_fam_rua]<30),4,
+			                                    IF(AND([tot_fam_rua]>=30,[tot_fam_rua]<100),5,
+			                                        IF(AND([tot_fam_rua]>=100,[tot_fam_rua]<499),6,
+			                                            IF(AND([tot_fam_rua]>=500,[tot_fam_rua]<3000),7,
+			                                                IF([tot_fam_rua]>=3000,8,
+			                                                    BLANK()                                                )
+			                                            )
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )       
+			                    )
+			                ),
+			            IF([tot_fam_rua]=0,1,
+			                        IF(AND([tot_fam_rua]>=1,[tot_fam_rua]<5),2,
+			                            IF(AND([tot_fam_rua]>=5,[tot_fam_rua]<10),3,
+			                                IF(AND([tot_fam_rua]>=10,[tot_fam_rua]<30),4,
+			                                    IF(AND([tot_fam_rua]>=30,[tot_fam_rua]<100),5,
+			                                        IF(AND([tot_fam_rua]>=100,[tot_fam_rua]<499),6,
+			                                            IF(AND([tot_fam_rua]>=500,[tot_fam_rua]<3000),7,
+			                                                IF([tot_fam_rua]>=3000,8,
+			                                                    BLANK()
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+			                )       
+			
+			            )                
+			)
+			```
+		formatString: 0
+		lineageTag: 7e0c31ca-b661-4539-acec-4673908e9606
+
+	measure Fx_leg_fam_rua = ```
+			
+			SWITCH([Fx_fam_rua], 
+			        1,"0",
+			        2,"De 1 a 4",
+			        3,"De 5 a 9",
+			        4,"De 10 a 29",
+			        5,"De 30 a 99",
+			        6,"De 100 a 499",
+			        7,"De 500 a 2.999",
+			        8,"3.000 ou mais"
+			    )
+			```
+		lineageTag: 7ac7424d-e222-4774-8a48-33b07948b952
+
+	measure LmInMap_fxRua = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Valor4",
+			                                    [tot_fam_rua],
+			                                    "Fx4",
+			                                    [Fx_leg_fam_rua]
+			                                    ),[Valor4]>=0
+			                                ),
+			                        [Valor4],
+			                        ASC),
+			                [Fx4])
+			            )
+			```
+		lineageTag: e07f4e3a-ea98-4b5f-a374-2f8516c53645
+
+	measure LmSuMap_fxRua =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[Fx_leg_fam_rua],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Valor4",
+			                                    [tot_fam_rua],
+			                                    "Fx4",
+			                                    [Fx_leg_fam_rua]
+			                                    ),[Valor4]>=0),
+			                        [Valor4],
+			                        DESC),
+			                [Fx4])
+			            )
+		lineageTag: 14e0b5fe-0d65-4b9f-b315-7a47f5fc56b5
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: 06c45e12-c61f-416e-b76a-3e2ddf8682ac
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: c31624dc-80d6-4c21-87b9-4ee9d696276a
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_fam_sit_rua
+		dataType: int64
+		formatString: 0
+		lineageTag: fbf53042-4079-4f15-a036-4ac1b69c8a67
+		summarizeBy: sum
+		sourceColumn: n_fam_sit_rua
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_fam_rua = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_04_4_fam_rua.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge6", Int64.Type}, {"ano_ref", Int64.Type}, {"n_fam_sit_rua", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

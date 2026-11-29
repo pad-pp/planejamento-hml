@@ -1,0 +1,71 @@
+table f_pop_nv
+	lineageTag: e0dc8c1f-43f4-4af2-830c-57359a1610e0
+
+	measure pop_fem_n = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[no_sexo]="Mulheres")
+		formatString: #,0
+		lineageTag: 51820b4c-ce92-471c-801d-da03c2ba2297
+
+	measure pop_tot_n = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx_id_to]="Total")
+		formatString: #,0
+		lineageTag: 19055a96-cc61-4950-85d7-f753c3e6a50b
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 002e3c74-4ec8-4225-bfcd-7e1feeafa27e
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 11a144fb-8a9f-476d-9f49-a30d290c8ade
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_sexo
+		dataType: string
+		lineageTag: 14dbd44d-516a-4e81-b3f2-21dc8e3281f5
+		summarizeBy: none
+		sourceColumn: no_sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx_id_to
+		dataType: string
+		lineageTag: df325c37-4b4a-4002-b246-0499ac179499
+		summarizeBy: none
+		sourceColumn: fx_id_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: ba9d9b36-0aee-4b7c-bbec-75e24f0a54db
+		summarizeBy: sum
+		sourceColumn: n_pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_pop_nv = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_pop_sx_id_seade.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano", Int64.Type}, {"cod_ibge", Int64.Type}, {"municipio", type text}, {"sexo", type text}, {"idade", type text}, {"populacao", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"ano", "ano_ref"}, {"cod_ibge", "co_ibge7"}, {"sexo", "no_sexo"}, {"idade", "fx_id_to"}, {"populacao", "n_pessoas"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas", each ([fx_id_to] = "Total")),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"municipio"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

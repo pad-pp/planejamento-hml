@@ -1,0 +1,125 @@
+table '_Medidas IEG'
+	lineageTag: b257d98e-ab46-422a-b021-369a74e2d1f0
+
+	measure 'Pontuação Máxima IEG' = 250
+		formatString: 0
+		lineageTag: e6ef0921-430f-4d28-909a-d16327febb79
+
+		changedProperty = Name
+
+	measure 'Pontuação Mínima IEG' = 0
+		formatString: 0
+		lineageTag: e1f78067-05ab-4fcb-9162-7bdc8b1893f0
+
+	measure 'Taxa de Alteração do Planejamento Ideal Máxima' = 1.1
+		displayFolder: Alteração Planejamento Orçamentário
+		lineageTag: 93319fd6-a726-4889-9206-da536868abe8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa de Alteração do Planejamento Ideal Mínima' = 0.9
+		displayFolder: Alteração Planejamento Orçamentário
+		lineageTag: d7ad6428-2e64-4d71-9ca5-2030a80f6b36
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa de Alteração do Planejamento Máxima' = 2
+		formatString: 0
+		displayFolder: Alteração Planejamento Orçamentário
+		lineageTag: fdfe755b-4dbc-4fd4-8f39-067facdf92e3
+
+	measure 'Taxa de Alteração do Planejamento Máxima Aceitável' = 1.3
+		displayFolder: Alteração Planejamento Orçamentário
+		lineageTag: 98887f8c-a4f8-44b1-a2a8-fd14fed194fa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa de Alteração do Planejamento Mínima Aceitável' = 0.5
+		displayFolder: Alteração Planejamento Orçamentário
+		lineageTag: c5794bcf-60bb-4aa3-93a1-d214a28897d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Índice de Coerência Máximo' = 1
+		formatString: 0
+		displayFolder: Coerência
+		lineageTag: 59a36a5f-6ab5-4dfe-bb38-a361619d6b6e
+
+	measure 'Índice de Coerência Máximo Aceitável' = 0.4
+		displayFolder: Coerência
+		lineageTag: 33849650-17d8-4b8d-a5af-ea473750e138
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Índice de Coerência Máximo Desejável' = 0.2
+		displayFolder: Coerência
+		lineageTag: 2fe29255-ddd4-4f0c-9cb8-54ba2c319ab6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Índice de Coerência Mínimo' = 0
+		formatString: 0
+		displayFolder: Coerência
+		lineageTag: 41dab118-f1b7-46e2-b50b-49a674bd2d49
+
+	measure 'Pontuação de Coerência entre Indicadores' =
+			
+			VAR media_coerencia = CALCULATE(AVERAGE('IEG-E i-PLAN Programa'[Índice de Coerência no Ano]), 'IEG-E i-PLAN Programa'[Índice de Coerência Válido?])
+			RETURN IF(media_coerencia <= [Índice de Coerência Máximo Desejável], [Pontuação Máxima IEG], IF(media_coerencia >= [Índice de Coerência Máximo Aceitável], [Pontuação Mínima IEG], (([Índice de Coerência Máximo Aceitável] - media_coerencia)/[Índice de Coerência Máximo Desejável])*[Pontuação Máxima IEG]))
+		displayFolder: Coerência
+		lineageTag: 3551c153-5250-4b57-8bf7-d2d32edfaf6e
+
+	measure 'Equilíbrio Orçamentário Máximo' = 1
+		formatString: 0
+		displayFolder: Equilíbrio Orçamentário
+		lineageTag: 9e09e634-417a-4d49-b8db-436459587283
+
+	measure 'Equilíbrio Orçamentário Máximo Aceitável' = 0.4
+		displayFolder: Equilíbrio Orçamentário
+		lineageTag: 42a067d5-fd26-45a0-9c47-6f80cb8b33e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Equilibrio Orçamentário Máximo Desejável' = 0.2
+		displayFolder: Equilíbrio Orçamentário
+		lineageTag: 107f8d5d-3684-4916-9e5b-4c5d4edb5c77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Equilíbrio Orçamentário Mínimo' = 0
+		formatString: 0
+		displayFolder: Equilíbrio Orçamentário
+		lineageTag: 8964b35e-a80a-48e1-913f-969b1890b8cd
+
+	measure 'Pontuação de Equilíbrio Orçamentário' =
+			
+			VAR media_equilibrio = CALCULATE(AVERAGE('IEG-E i-PLAN Programa'[Equilíbrio Orçamentário no Ano]))
+			RETURN IF(media_equilibrio <= [Equilibrio Orçamentário Máximo Desejável], [Pontuação Máxima IEG], IF(media_equilibrio >= [Equilíbrio Orçamentário Máximo Aceitável], [Pontuação Mínima IEG], (([Equilíbrio Orçamentário Máximo Aceitável] - media_equilibrio)/[Equilibrio Orçamentário Máximo Desejável])*[Pontuação Máxima IEG]))
+		displayFolder: Equilíbrio Orçamentário
+		lineageTag: 521b771d-76f4-499d-80ad-1e63c936d68a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Painel PowerBI do Programa' =
+			
+			var codigo_programa = CALCULATE(AVERAGE('Programa'[Código Programa]))
+			RETURN CONCATENATE("https://app.powerbi.com/groups/f098a06c-c225-4dd6-a297-456480c4f634/reports/6f84176b-bd44-41fd-92c4-d76e3c852254/ReportSection0eb478ed2b637e65a207?experience=power-bi&bookmarkGuid=Bookmarkba1a300e41250331cfe8&filter=Programa%2FC_x00F3_digo_x0020_Programa%20eq%20", codigo_programa)
+		lineageTag: 2bb7ab94-2417-47ae-8337-1c067164fbee
+
+	column '_Medidas IEG'
+		isHidden
+		formatString: 0
+		lineageTag: 00e9ff71-a1c6-4787-9678-0dea8b16ad12
+		summarizeBy: sum
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '_Medidas IEG' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = bc22cf589f8b4908add67aad5a525bee
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

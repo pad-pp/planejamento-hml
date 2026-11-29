@@ -1,0 +1,62 @@
+table d_reg_cult
+	lineageTag: cd79576b-f508-48d2-84a0-612cde2ee7e5
+
+	column co_reg_cult
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c437d84-df8b-4dc6-9cc8-eaa82d0fac22
+		summarizeBy: none
+		sourceColumn: co_reg_cult
+
+		annotation SummarizationSetBy = Automatic
+
+	column no1_agr_reg_cult
+		dataType: string
+		lineageTag: be3b7c3e-7b1e-45db-8db8-a42b9df6a65c
+		summarizeBy: none
+		sourceColumn: no1_agr_reg_cult
+		sortByColumn: or_agr2
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column no2_agr_reg_cult
+		dataType: string
+		lineageTag: aa57b0af-4cf1-43cb-8bff-4d3ddf1ec6cf
+		summarizeBy: none
+		sourceColumn: no2_agr_reg_cult
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_agr1
+		dataType: int64
+		formatString: 0
+		lineageTag: 2172ffbf-ef5a-4bc8-a6a7-5212472819f1
+		summarizeBy: none
+		sourceColumn: or_agr1
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_agr2
+		dataType: int64
+		formatString: 0
+		lineageTag: b167e69c-bcae-405a-bcbd-fcb24012382b
+		summarizeBy: none
+		sourceColumn: or_agr2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_reg_cult = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_reg_cult_Sheet = Fonte{[Item="d_reg_cult",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_reg_cult_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg_cult", Int64.Type}, {"no1_agr_reg_cult", type text}, {"no2_agr_reg_cult", type text}, {"or_agr1", Int64.Type}, {"or_agr2", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

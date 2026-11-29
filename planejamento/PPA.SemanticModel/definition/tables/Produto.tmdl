@@ -1,0 +1,86 @@
+table Produto
+	lineageTag: 258fa3b6-99b5-446b-9b4e-2f0b00c4b106
+	sourceLineageTag: [dbo].[Produto]
+
+	column Código_Produto
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 8e4f4176-237c-41e9-b22f-ad4abd1d8d4d
+		sourceLineageTag: Código_Produto
+		summarizeBy: none
+		sourceColumn: Código_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Produto
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 714ff4fe-ae0b-46d9-af39-d974c1e91b83
+		sourceLineageTag: Nome_Produto
+		summarizeBy: none
+		sourceColumn: Nome_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição_Produto
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: a9d016f8-426d-4221-8854-cf1dfa7dff44
+		sourceLineageTag: Descrição_Produto
+		summarizeBy: none
+		sourceColumn: Descrição_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação_Produto
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 565a1fa2-0173-4a3b-a90f-1c521eff7adb
+		sourceLineageTag: Classificação_Produto
+		summarizeBy: none
+		sourceColumn: Classificação_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produto_Prioritário
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: effe7b65-31c1-42ca-98a0-865c62fc7250
+		sourceLineageTag: Produto_Prioritário
+		summarizeBy: none
+		sourceColumn: Produto_Prioritário
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Programa
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: d42aa7ed-a180-43fc-982c-40c40dd2a2b0
+		sourceLineageTag: Código_Programa
+		summarizeBy: none
+		sourceColumn: Código_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_e_Nome_Produto
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 671a630c-034b-437b-be26-dd1c34d24cab
+		sourceLineageTag: Código_e_Nome_Produto
+		summarizeBy: none
+		sourceColumn: Código_e_Nome_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Produto-5a41d222-1576-410c-b1c8-aa4b850b7f74 = entity
+		mode: directLake
+		source
+			entityName: Produto
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

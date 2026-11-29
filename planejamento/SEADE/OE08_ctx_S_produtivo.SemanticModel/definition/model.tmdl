@@ -1,0 +1,33 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["d_periodo","d_muni_ppa","d_agr_regiao","d_titulo","d_reg_ibge","d_agr_RA_piesp","d_setor_inv","f_valor_adic","f_nem_nem","d_sexo","d_pos_ocup","f_pos_ocup","f_pos_ocup_tot","f_piesp_2024"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+
+ref table DateTableTemplate_7b77179f-d877-4765-98d5-b6d20fff281e
+ref table d_periodo
+ref table LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f
+ref table d_muni_ppa
+ref table d_agr_regiao
+ref table d_titulo
+ref table d_reg_ibge
+ref table d_agr_RA_piesp
+ref table d_setor_inv
+ref table f_valor_adic
+ref table f_nem_nem
+ref table d_sexo
+ref table d_pos_ocup
+ref table f_pos_ocup
+ref table f_pos_ocup_tot
+ref table f_piesp_2024
+
+ref cultureInfo pt-BR
+

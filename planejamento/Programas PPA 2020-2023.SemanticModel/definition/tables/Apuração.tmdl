@@ -1,0 +1,326 @@
+table Apuração
+	lineageTag: c159b5b7-3268-424a-86af-c2acfee74ea5
+
+	column 'Código Indicador'
+		dataType: int64
+		formatString: 0
+		lineageTag: 217e4045-16e4-43a1-b229-e6936849480e
+		summarizeBy: none
+		sourceColumn: Código Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta do Ano'
+		dataType: double
+		lineageTag: 4b10ef13-e235-44e0-95ad-427b7b9c744d
+		summarizeBy: sum
+		sourceColumn: Meta do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Apurado no Mês'
+		dataType: double
+		lineageTag: 45077d89-d37c-4557-8471-4c8fed2000e2
+		summarizeBy: sum
+		sourceColumn: Valor Apurado no Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Comentário da Execução'
+		dataType: string
+		lineageTag: b47789ae-0fc1-48f1-9656-b8687676beae
+		summarizeBy: none
+		sourceColumn: Comentário da Execução
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Análise de Monitoramento'
+		dataType: string
+		lineageTag: a969e8a1-cc4f-4cad-8459-168fb9891b48
+		summarizeBy: none
+		sourceColumn: Análise de Monitoramento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Apuração'
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: 8786dd7a-d600-4565-90af-44b5dac14b1e
+		summarizeBy: none
+		sourceColumn: Mês Apuração
+
+		variation Variation
+			isDefault
+			relationship: 7a4f3f16-4ced-4f7b-a809-b99fc9c9cd06
+			defaultHierarchy: LocalDateTable_3504bdca-8c74-46e6-879f-ca9708b702c8.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Valor Apurado Acumulado no Ano'
+		dataType: double
+		lineageTag: f7876a14-0ea9-43e9-b326-6d78084dc6a0
+		summarizeBy: sum
+		sourceColumn: Valor Apurado Acumulado no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Apurado Acumulado no PPA'
+		dataType: double
+		lineageTag: b2264377-eca5-4368-8fc5-ca2e8e0eef58
+		summarizeBy: sum
+		sourceColumn: Valor Apurado Acumulado no PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Meta Esperada no Ano'
+		dataType: double
+		lineageTag: b1e689d5-a988-4aee-bd50-22660787c904
+		summarizeBy: sum
+		sourceColumn: Meta Esperada no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Meta Esperada no PPA'
+		dataType: double
+		lineageTag: cd73b121-893d-465b-b79d-1b5e88546c64
+		summarizeBy: sum
+		sourceColumn: Meta Esperada no PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Percentual de Cumprimento Esperado da Meta do Ano'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 720b99ca-96d4-4bfa-aaa8-bca02da2689a
+		summarizeBy: none
+		sourceColumn: Percentual de Cumprimento Esperado da Meta do Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Percentual de Cumprimento Esperado da Meta do PPA'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f646ef71-35c2-4780-b262-2bc9066303e9
+		summarizeBy: none
+		sourceColumn: Percentual de Cumprimento Esperado da Meta do PPA
+
+		annotation SummarizationSetBy = User
+
+	column 'Percentual de Cumprimento da Meta do Ano'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6d7c37d2-2f78-494a-ba22-9cfef9a9133e
+		summarizeBy: none
+		sourceColumn: Percentual de Cumprimento da Meta do Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Percentual de Cumprimento da Meta do PPA'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 019a5174-a65f-44b1-9f9d-bd6de88219cd
+		summarizeBy: none
+		sourceColumn: Percentual de Cumprimento da Meta do PPA
+
+		annotation SummarizationSetBy = User
+
+	column 'Ano Apuração' = 'Apuração'[Mês Apuração].[Ano]
+		formatString: 0
+		lineageTag: bdc51e0d-40f4-4d85-aa44-a41f60b18c2d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É Última Apuração do Ano?' = 'Apuração'[Mês Apuração] == CALCULATE(MAX('Apuração'[Mês Apuração]), ALLEXCEPT('Apuração', 'Apuração'[Ano Apuração]))
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dfab7f68-8a52-45ae-9f6a-1ded9fc2a18b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É Último Mês de Apuração?' = 'Apuração'[Mês Apuração] = MAX('Apuração'[Mês Apuração])
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c1c35b9b-770f-4013-8dfe-96f40c72bfc2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Ajustado Cumprimento da Meta do Ano' = IF('Apuração'[Percentual de Cumprimento da Meta do Ano] > 3, 3, 'Apuração'[Percentual de Cumprimento da Meta do Ano])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 67e64439-75d1-4f91-bcd2-6bc088a2d2e8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Apuração Física / Execução Orçamentária' = IF('Apuração'[Percentual de Cumprimento da Meta do Ano]/'Apuração'[Liquidado no Ano / Dotação Atualizada (em %)] > 10, 10, 'Apuração'[Percentual de Cumprimento da Meta do Ano]/'Apuração'[Liquidado no Ano / Dotação Atualizada (em %)])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3195f88d-062a-4426-9689-f30107328a57
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Dotação Inicial do Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 1bddd469-c8b8-46e1-a135-b250b0ab082e
+		summarizeBy: sum
+		sourceColumn: Dotação Inicial do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Dotação no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 9bbc008d-3ac5-4b30-8310-e80aba571642
+		summarizeBy: sum
+		sourceColumn: Dotação no Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidação no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: b9f46176-eb6b-475a-bf65-98b065ebfac0
+		summarizeBy: sum
+		sourceColumn: Liquidação no Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidação Acumulada no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 442bf7b7-f6d4-4065-9a24-afa7f833d235
+		summarizeBy: sum
+		sourceColumn: Liquidação Acumulada no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidação Acumulada no PPA'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 00b24f57-a1a5-4436-8581-18d883543f83
+		summarizeBy: sum
+		sourceColumn: Liquidação Acumulada no PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidação Esperada no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: a5159e43-71c7-4b52-96b1-a116b0ae59dd
+		summarizeBy: sum
+		sourceColumn: Liquidação Esperada no Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidação Esperada no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 9cca9802-2ed7-4d3d-a878-fad0a1d4f53e
+		summarizeBy: sum
+		sourceColumn: Liquidação Esperada no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidação Esperada no PPA'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 327aa776-00ad-455c-9f6e-e6e85329f5a2
+		summarizeBy: sum
+		sourceColumn: Liquidação Esperada no PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Custo Anual Unitário Inicial Esperado no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 2fcad9e1-7bda-4583-bd61-da132ba04fd8
+		summarizeBy: sum
+		sourceColumn: Custo Anual Unitário Inicial Esperado no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Custo Anual Unitário Esperado no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: c43dbcb4-1bd4-44a4-9203-31335fd3497a
+		summarizeBy: sum
+		sourceColumn: Custo Anual Unitário Esperado no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Custo Anual Unitário Apurado no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: db26ffee-85b4-4c81-8a98-d4bebd273a00
+		summarizeBy: sum
+		sourceColumn: Custo Anual Unitário Apurado no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidado no Ano / Dotação Atualizada (em %)'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: baa6dd39-4264-4f29-b36f-d5bb8287d054
+		summarizeBy: none
+		sourceColumn: Liquidado no Ano / Dotação Atualizada (em %)
+
+		annotation SummarizationSetBy = User
+
+	column Column1
+		dataType: string
+		lineageTag: afe4dc3f-2ebb-41c3-8653-f8bfb1f40eef
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Apuração-90e322d5-0fc9-44c5-b8cf-441de03e5539 = m
+		mode: import
+		source =
+				let
+				    Source = #"Arquivo Indicadores",
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Código Órgão Responsável Programa", "Nome Órgão Responsável Programa", "Código Programa", "Nome Programa", "Código Produto", "Nome Produto", "Nome Indicador", "Código Órgão Responsável Indicador", "Nome Órgão Responsável Indicador", "Unidade de Medida", "Tipo de Indicador", "Polaridade", "Base Geográfica", "Forma de Totalização Anual", "Forma de Totalização PPA", "Periodicidade", "Meta ao Final do PPA", "Categoria Indicador", "Taxa de Atingimento do Indicador no Ano - IEG-Plan", "Média das Taxas de Atingimento de Resultados no Ano - IEG-Plan", "Média das Taxas de Atingimento de Produto no Ano - IEG-Plan", "Índice de Coerência do Programa no Ano - IEG-Plan"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Exception
+

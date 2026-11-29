@@ -1,0 +1,42 @@
+table 'Despesa Categoria'
+	excludeFromModelRefresh
+	lineageTag: 9b0d5ae3-dfcb-457d-ab30-69774e710f64
+
+	column 'Código Grupo'
+		dataType: int64
+		formatString: 0
+		lineageTag: 854556c3-c6c7-45e5-9e3e-0eff7b75eb84
+		summarizeBy: sum
+		sourceColumn: Código Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição Grupo'
+		dataType: string
+		lineageTag: 016a9c77-a5c9-49b7-92fd-4feb71f47428
+		summarizeBy: none
+		sourceColumn: Descrição Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Descritivo'
+		dataType: string
+		lineageTag: d578d821-9cbf-4d65-9b45-c117be84dedd
+		summarizeBy: none
+		sourceColumn: Grupo Descritivo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Despesa Categoria' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("6wulhtcapyqe5g3tfjv5bptbuq-nsqjr4bfylle3iuxivsibrhwgq.datawarehouse.fabric.microsoft.com", "pad_pp_modelo_semantico"),
+				    df = Fonte{[Schema="dbo",Item="v_categoria_economica"]}[Data]
+				in
+				    df
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

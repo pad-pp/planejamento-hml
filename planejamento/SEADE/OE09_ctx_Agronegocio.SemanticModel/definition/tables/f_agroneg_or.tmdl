@@ -1,0 +1,52 @@
+table f_agroneg_or
+	lineageTag: e9ab70c1-4c43-44f2-867e-60516c19bba3
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 18e6840a-57ab-45af-9e5d-b4a4254736ea
+		summarizeBy: sum
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: ad45b086-0061-4983-be88-5f7908776682
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_cultura
+		dataType: string
+		lineageTag: d30a14f9-e8a9-4e62-9ed9-f7cc2ab0b628
+		summarizeBy: none
+		sourceColumn: co_cultura
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_area
+		dataType: int64
+		formatString: 0
+		lineageTag: bcf43a2e-6f30-4e02-b3f4-2ea30499fadb
+		summarizeBy: sum
+		sourceColumn: vl_area
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_agroneg_or = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_09_agroneg.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"co_cultura", type text}, {"vl_area", Int64.Type}}),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Linhas em Branco Removidas", each ([vl_area] <> null))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

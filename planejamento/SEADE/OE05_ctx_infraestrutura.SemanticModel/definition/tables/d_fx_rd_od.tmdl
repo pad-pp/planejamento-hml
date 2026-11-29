@@ -1,0 +1,73 @@
+table d_fx_rd_od
+	lineageTag: d60f888f-c8ed-4f1c-8e62-4094dae33d77
+
+	column co_fx_rd
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e4d7846-9f47-472a-90a6-d2038b231f5e
+		summarizeBy: none
+		sourceColumn: co_fx_rd
+
+		annotation SummarizationSetBy = Automatic
+
+	column no1_fx_rd
+		dataType: string
+		lineageTag: 040dadb5-ec8a-4161-917b-e7a2179df910
+		summarizeBy: none
+		sourceColumn: no1_fx_rd
+
+		annotation SummarizationSetBy = Automatic
+
+	column no2_fx_rd
+		dataType: string
+		lineageTag: fadaba41-4529-49d9-87ef-697c63d77da8
+		summarizeBy: none
+		sourceColumn: no2_fx_rd
+		sortByColumn: or2_fx_rd
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column no3_fx_rd
+		dataType: string
+		lineageTag: 20cbbe28-7601-4c3f-b78c-b4c31d88db68
+		summarizeBy: none
+		sourceColumn: no3_fx_rd
+		sortByColumn: or2_fx_rd
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column or1_fx_rd
+		dataType: int64
+		formatString: 0
+		lineageTag: 42ecfcb6-5caa-4274-884a-713dec14f767
+		summarizeBy: none
+		sourceColumn: or1_fx_rd
+
+		annotation SummarizationSetBy = Automatic
+
+	column or2_fx_rd
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ca20913-c297-442e-8ca6-2005486fd8c0
+		summarizeBy: none
+		sourceColumn: or2_fx_rd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_fx_rd_od = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_rotulo.xlsx"), null, true),
+				    d_fx_rd_od_Sheet = Fonte{[Item="d_fx_rd_od",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_fx_rd_od_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_fx_rd", Int64.Type}, {"no1_fx_rd", type text}, {"no2_fx_rd", type text}, {"no3_fx_rd", type text}, {"or1_fx_rd", Int64.Type}, {"or2_fx_rd", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

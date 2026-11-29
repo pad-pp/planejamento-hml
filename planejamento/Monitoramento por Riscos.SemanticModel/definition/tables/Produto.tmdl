@@ -1,0 +1,118 @@
+table Produto
+	lineageTag: cd73bc7f-20cc-4713-8af4-05ca9275db8b
+
+	column 'Código Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: de41b74f-3510-4cc0-9b17-8989a0bccbd6
+		summarizeBy: none
+		sourceColumn: Código Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Produto'
+		dataType: string
+		lineageTag: 3211a671-4b10-4ac8-8c0e-ec1838c1747e
+		summarizeBy: none
+		sourceColumn: Nome Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Produto' = IF('Produto'[Código Produto] > 99990000, 'Produto'[Nome Produto], CONCATENATE('Produto'[Código Produto], CONCATENATE(" - ", 'Produto'[Nome Produto])))
+		lineageTag: ade6bf3b-41d7-4516-9984-82195c2691e0
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Programa e Produto para Busca Textual' = LOOKUPVALUE(Programa[Código e Nome Programa], Programa[Código Programa], Produto[Código Programa]) & " " & Produto[Código e Nome Produto]
+		lineageTag: d49c0594-8130-463b-9aab-592e8a93b765
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição Produto'
+		dataType: string
+		lineageTag: 8719f96f-1ff9-4b75-bc99-cfc3887b2a6c
+		summarizeBy: none
+		sourceColumn: Descrição Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Produto Prioritário'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2af48768-03df-4b29-8804-ec0ae5e3e58c
+		summarizeBy: none
+		sourceColumn: Produto Prioritário
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Prioritária' = IF(Produto[Produto Prioritário], "Sim", "Não")
+		lineageTag: db1f03af-9374-496e-9c84-d22b02e39d68
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classificação Produto'
+		dataType: string
+		lineageTag: 06b0f081-1d3a-4047-b85c-960b57907871
+		summarizeBy: none
+		sourceColumn: Classificação Produto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 162c19e3-dc91-42e1-be21-5529fe3ea00c
+		summarizeBy: none
+		sourceColumn: Ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Produto-c85a7be9-d700-469a-8db9-3936b0fa4da4 = m
+		mode: import
+		source =
+				let
+				    Source = #"Arquivo Indicadores",
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Código Produto", "Nome Produto", "Descrição Produto", "Classificação Produto", "Produto Prioritário", "Código Programa", "Status Produto", "Mês Apuração"}),
+				    #"Produtos Mock para IndResultado" = Table.SelectRows(#"Removed Other Columns", each [Código Produto] = null),
+				    #"Duplicatas Removidas Produtos Mock" = Table.Distinct(#"Produtos Mock para IndResultado", {"Código Programa"}),
+				    #"Produtos Reais" = Table.SelectRows(#"Removed Other Columns", each [Código Produto] <> null),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Produtos Reais", {"Código Produto", "Mês Apuração"}),
+				    Colunas = List.RemoveItems(Table.ColumnNames(#"Duplicatas Removidas"), {"Código Produto"}),
+				    #"Agrupa por MaxApuracao" = Table.Group(#"Duplicatas Removidas", {"Código Produto"}, {{"MaxApuracao", each List.Max([Mês Apuração]), type nullable date}, {"Todo o Resto", each _, type table []}}),
+				    #"Todo o Resto Expandido" = Table.ExpandTableColumn(#"Agrupa por MaxApuracao", "Todo o Resto", Colunas, Colunas),
+				    #"Filtra Última Apuração" = Table.SelectRows(#"Todo o Resto Expandido", each [Mês Apuração] = [MaxApuracao]),
+				    #"Remove MaxApuracao" = Table.RemoveColumns(#"Filtra Última Apuração",{"MaxApuracao"}),
+				    TodosProdutos = Table.Combine({#"Duplicatas Removidas Produtos Mock", #"Remove MaxApuracao"}),
+				    #"Coluna Ativo" = Table.AddColumn(TodosProdutos, "Ativo", each [Status Produto] = "Ativo"),
+				    #"Remove MesApuracao" = Table.RemoveColumns(#"Coluna Ativo", {"Mês Apuração"}),
+				    #"Código para IndResultado" = Table.ReplaceValue(#"Remove MesApuracao",null,each [Código Programa] + 99990000,Replacer.ReplaceValue,{"Código Produto"}),
+				    #"Descrição para IndResultado" = Table.ReplaceValue(#"Código para IndResultado","","INDICADORES DE RESULTADO",Replacer.ReplaceValue,{"Nome Produto"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Descrição para IndResultado",{{"Código Produto", Int64.Type}, {"Produto Prioritário", type logical}, {"Código Programa", Int64.Type}, {"Ativo", type logical}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Changed Type",{"Código Programa", "Código Produto", "Nome Produto", "Descrição Produto", "Classificação Produto", "Produto Prioritário"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas",{"Código Programa", "Status Produto"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

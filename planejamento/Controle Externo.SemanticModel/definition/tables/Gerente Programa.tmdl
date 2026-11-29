@@ -1,0 +1,59 @@
+table 'Gerente Programa'
+	lineageTag: aae24299-4e6f-4d59-9c5a-941966de6ccd
+
+	column Nome
+		dataType: string
+		lineageTag: a00b8c39-579e-478b-a84a-f3b5779a4908
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column E-Mail
+		dataType: string
+		lineageTag: bd2056c8-4e61-4cee-b445-12b38c425d0a
+		summarizeBy: none
+		sourceColumn: E-Mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5777a349-3a10-4cd3-beb7-32600e77002d
+		summarizeBy: none
+		sourceColumn: Código Órgão
+
+		annotation SummarizationSetBy = User
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c4d524a-f5ad-4254-ad43-7f58debab1d7
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Perfil
+		dataType: string
+		lineageTag: 9b170582-727d-4575-9327-996eecc408ac
+		summarizeBy: none
+		sourceColumn: Perfil
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Gerente Programa' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos%20Compartilhados/CPMRs/PowerBI/Indicadores%20Programas%20PPA%202024-2027/Dados/gerentes_programa.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Nome", type text}, {"E-Mail", type text}, {"Código Órgão", Int64.Type}, {"Código Programa", Int64.Type}, {"Perfil", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

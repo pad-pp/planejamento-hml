@@ -1,0 +1,42 @@
+table f_tic_dom
+	lineageTag: 5cd1bf92-236f-4324-b708-bb555a2d777c
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f4468b9-285c-4adb-9af1-54cad3074a7e
+		summarizeBy: sum
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 4648acf9-eedb-463e-beb9-eedfe15b39f8
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_%_g1
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5a140869-de6e-472c-a408-d682f28f0828
+		summarizeBy: sum
+		sourceColumn: vl_%_g1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_tic_dom-7dfd2c9d-788b-41bd-9722-24d8d8b615b1 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_11_2_tic_domic.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_%_g1", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

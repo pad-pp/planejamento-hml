@@ -1,0 +1,96 @@
+table f_lesao_cd
+	lineageTag: 96551728-9f9b-4a39-a126-ca2bf7d76b26
+
+	measure n_lesao_cd = SUM(f_lesao_cd[n_lesa_c_d])
+		formatString: #,0
+		lineageTag: 21a9aecb-a50a-4352-bad6-0784767a06c9
+
+	measure tx_lesao_cd = DIVIDE([n_lesao_cd],[pop_tot_n],BLANK())*100000
+		formatString: #,0.0
+		lineageTag: 77a7cf43-97d4-4ed6-8aaa-6aac80d4f9f5
+
+	measure tx_lesao_cd_sp = CALCULATE(DIVIDE([n_lesao_cd],[pop_tot_n],BLANK())*100000,ISTEXT(d_RA[no_agr_reg]))
+		formatString: 0.0
+		lineageTag: 629b45ea-30be-4d88-ae2d-a904d1c0dc48
+
+	measure Mapa3_max =
+			
+			VAR
+			 selec_reg = ISFILTERED(d_RA[no_agr_reg])
+			 RETURN
+			            IF(selec_reg,[tx_lesao_cd],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_RA[no_agr_reg]),
+			                                    "taxa3",
+			                                    [tx_lesao_cd]
+			                                    ),[taxa3]>0),
+			                        [taxa3],
+			                    DESC),
+			                [taxa3])
+			            )
+		formatString: 0.0
+		lineageTag: d2bb79f7-f6b0-4100-b01b-3db35f545ed0
+
+	measure Mapa3_min = ```
+			
+			 VAR selec_reg = ISFILTERED(d_RA[no_agr_reg])
+			 VAR minimo = MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_RA[no_agr_reg]),
+			                                    "taxa3",
+			                                    [tx_lesao_cd]
+			                        ),[taxa3]>0),
+			                        [taxa3],
+			                        ASC),
+			                [taxa3])
+			 RETURN
+			            IF(selec_reg," ",
+			                IF(minimo>0,minimo,0)
+			            )
+			```
+		formatString: 0.0
+		lineageTag: 8ac09fa1-5d7e-4d19-ab06-c684a47d85d3
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 52c98b2d-8299-463b-9f46-20393c25ab70
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a48d293-3b49-4335-bc7b-2371e0b94ec4
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_lesa_c_d
+		dataType: int64
+		formatString: 0
+		lineageTag: 09abe3ff-3c7f-4eff-a9c7-96e50c605aa9
+		summarizeBy: sum
+		sourceColumn: n_lesa_c_d
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_lesao_cd = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_03_3_lesao_cd.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"n_lesa_c_d", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

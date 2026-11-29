@@ -1,0 +1,144 @@
+table 'IEG-E i-PLAN Programa'
+	lineageTag: d5c43121-36d4-4ca9-b944-85870b033ee4
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: b84b8412-3c27-4a92-b9e8-d11a849242ea
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Apuração'
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: c4461411-41d3-4327-b994-89d7a29f3346
+		summarizeBy: none
+		sourceColumn: Mês Apuração
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Média das Taxas de Coerência de Resultados no Ano'
+		dataType: double
+		lineageTag: 8677dfc2-1f9c-42ed-83db-9c0b4ddff034
+		summarizeBy: average
+		sourceColumn: Média das Taxas de Coerência de Resultados no Ano
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Média das Taxas de Coerência de Produto no Ano'
+		dataType: double
+		lineageTag: 606eb36a-3fc8-4b59-8fea-153a7aabf2b5
+		summarizeBy: average
+		sourceColumn: Média das Taxas de Coerência de Produto no Ano
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Índice de Coerência no Ano'
+		dataType: double
+		lineageTag: c4275cb3-8e99-4ff4-b358-8faa7ee74de6
+		summarizeBy: sum
+		sourceColumn: Índice de Coerência no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Equilíbrio Orçamentário no Ano'
+		dataType: double
+		lineageTag: 0984613a-206c-4b5a-b88f-3007e4133442
+		summarizeBy: sum
+		sourceColumn: Equilíbrio Orçamentário no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Taxa de Alteração do Planejamento Inicial'
+		dataType: double
+		lineageTag: c1700122-f0c1-4bb2-92eb-859f326d7a7f
+		summarizeBy: average
+		sourceColumn: Taxa de Alteração do Planejamento Inicial
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Índice de Coerência Válido?' = AND(-1000 <= 'IEG-E i-PLAN Programa'[Índice de Coerência no Ano], 'IEG-E i-PLAN Programa'[Índice de Coerência no Ano] <= 1000)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 50518c23-c6a6-48fa-a63e-86fa1a3573e9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pontuação Alteração Planejamento Orçamentário' = ```
+			
+			IF('IEG-E i-PLAN Programa'[Taxa de Alteração do Planejamento Inicial] < [Taxa de Alteração do Planejamento Mínima Aceitável], 
+			    [Pontuação Mínima IEG], 
+			IF('IEG-E i-PLAN Programa'[Taxa de Alteração do Planejamento Inicial] < [Taxa de Alteração do Planejamento Ideal Mínima], 
+			    [Pontuação Máxima IEG]*('IEG-E i-PLAN Programa'[Taxa de Alteração do Planejamento Inicial] - [Taxa de Alteração do Planejamento Mínima Aceitável])
+			    /
+			    ([Taxa de Alteração do Planejamento Ideal Mínima] - [Taxa de Alteração do Planejamento Mínima Aceitável]),
+			IF('IEG-E i-PLAN Programa'[Taxa de Alteração do Planejamento Inicial] < [Taxa de Alteração do Planejamento Ideal Máxima], 
+			    [Pontuação Máxima IEG],
+			IF('IEG-E i-PLAN Programa'[Taxa de Alteração do Planejamento Inicial] < [Taxa de Alteração do Planejamento Máxima Aceitável],
+			    [Pontuação Máxima IEG]*([Taxa de Alteração do Planejamento Máxima Aceitável] - 'IEG-E i-PLAN Programa'[Taxa de Alteração do Planejamento Inicial])
+			    /
+			    ([Taxa de Alteração do Planejamento Máxima Aceitável] - [Taxa de Alteração do Planejamento Ideal Máxima]),
+			    [Pontuação Mínima IEG]
+			))))
+			```
+		lineageTag: 90ca78eb-fb7d-44d3-ad21-e4e2c8dea129
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dotação Inicial do Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 52bb547e-be0b-4af8-bb85-b569adaf8d82
+		summarizeBy: sum
+		sourceColumn: Dotação Inicial do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Dotação no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 494fc826-f0fb-469d-b8d9-2657e93932c0
+		summarizeBy: sum
+		sourceColumn: Dotação no Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	partition 'IEG-E i-PLAN Programa' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos%20Compartilhados/DPPP/PowerBI/Indicadores%20Programas%20PPA%202024-2027/Dados/ieg_programas.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","inf","∞",Replacer.ReplaceText,{"Média das Taxas de Coerência de Resultados no Ano", "Média das Taxas de Coerência de Produto no Ano", "Índice de Coerência no Ano", "Equilíbrio Orçamentário no Ano"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"Código Programa", Int64.Type}, {"Mês Apuração", type date}, {"Média das Taxas de Coerência de Resultados no Ano", type number}, {"Média das Taxas de Coerência de Produto no Ano", type number}, {"Índice de Coerência no Ano", type number}, {"Equilíbrio Orçamentário no Ano", type number}, {"Dotação Inicial do Ano", Currency.Type}, {"Dotação no Mês", Currency.Type}, {"Taxa de Alteração do Planejamento Inicial", type number}}),
+				    #"Remove Programas fora do PPA" = Table.SelectRows(#"Changed Type", each ([Código Programa] <> 0 and [Código Programa] <> 1 and [Código Programa] <> 102 and [Código Programa] <> 2101 and [Código Programa] <> 5125 and [Código Programa] <> 5303))
+				in
+				    #"Remove Programas fora do PPA"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

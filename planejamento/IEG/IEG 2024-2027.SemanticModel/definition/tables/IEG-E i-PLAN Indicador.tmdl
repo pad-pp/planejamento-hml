@@ -1,0 +1,122 @@
+table 'IEG-E i-PLAN Indicador'
+	lineageTag: 6dbe4d48-c8ec-4d3f-899d-8104059a8c86
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a463da4-f98b-4322-a091-746dc7e08d36
+		summarizeBy: sum
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Indicador'
+		dataType: int64
+		formatString: 0
+		lineageTag: 68caaac6-13e5-4bd5-afdf-72cf2af7279e
+		summarizeBy: none
+		sourceColumn: Código Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Apuração'
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: 4f433654-1d59-41e4-83ea-2dade4dcd9b2
+		summarizeBy: none
+		sourceColumn: Mês Apuração
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Taxa de Coerência no Ano'
+		dataType: double
+		lineageTag: 86c87230-5f9d-4b8b-a2c1-9d5b9099b04e
+		summarizeBy: sum
+		sourceColumn: Taxa de Coerência no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Equilíbrio Orçamentário no Ano'
+		dataType: double
+		lineageTag: ebdb1d56-d8c9-4c97-8828-2d5033aa700b
+		summarizeBy: sum
+		sourceColumn: Equilíbrio Orçamentário no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Taxa de Alteração do Planejamento Inicial'
+		dataType: double
+		lineageTag: 4cd20494-90fe-4e7a-be63-7603d589bab5
+		summarizeBy: sum
+		sourceColumn: Taxa de Alteração do Planejamento Inicial
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Alta incoerência' = IF('IEG-E i-PLAN Indicador'[Taxa de Coerência no Ano] > [Índice de Coerência Máximo Aceitável], "Sim", "Não")
+		lineageTag: 9346385c-277a-43d9-b75f-9f5c53445b45
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Desequilíbrio Orçamentário' = IF('IEG-E i-PLAN Indicador'[Equilíbrio Orçamentário no Ano] > [Equilíbrio Orçamentário Máximo Aceitável], "Sim", "Não")
+		lineageTag: fd8ca327-ac21-4978-9269-305deee97ada
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dotação Inicial do Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 8a7f3608-7031-4acd-b586-c0807a58fe72
+		summarizeBy: sum
+		sourceColumn: Dotação Inicial do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Dotação no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 22bc1834-1e13-40c4-96e5-15995ad91b98
+		summarizeBy: sum
+		sourceColumn: Dotação no Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Liquidação Acumulada no Ano'
+		dataType: string
+		lineageTag: bf0e4017-e1fb-4aea-8b60-6791d3b65222
+		summarizeBy: none
+		sourceColumn: Liquidação Acumulada no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'IEG-E i-PLAN Indicador' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos%20Compartilhados/DPPP/PowerBI/Indicadores%20Programas%20PPA%202024-2027/Dados/ieg_indicadores.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","inf","∞",Replacer.ReplaceText,{"Taxa de Coerência no Ano", "Equilíbrio Orçamentário no Ano"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"Código Programa", Int64.Type}, {"Código Indicador", Int64.Type}, {"Mês Apuração", type date}, {"Taxa de Coerência no Ano", type number}, {"Equilíbrio Orçamentário no Ano", type number}, {"Dotação Inicial do Ano", Currency.Type}, {"Dotação no Mês", Currency.Type}, {"Taxa de Alteração do Planejamento Inicial", type number}}),
+				    #"Remove Programas fora do PPA" = Table.SelectRows(#"Changed Type", each ([Código Programa] <> 0 and [Código Programa] <> 1 and [Código Programa] <> 102 and [Código Programa] <> 2101 and [Código Programa] <> 5125 and [Código Programa] <> 5303))
+				in
+				    #"Remove Programas fora do PPA"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

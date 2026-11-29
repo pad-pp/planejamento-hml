@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE05_Infraestrutura"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7f4b9167-f496-9047-40e0-59a835a8e023"
+  }
+}

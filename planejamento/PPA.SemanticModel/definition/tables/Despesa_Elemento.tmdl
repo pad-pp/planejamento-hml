@@ -1,0 +1,34 @@
+table Despesa_Elemento
+	lineageTag: 699514da-d94f-497e-aadc-c7d687308fff
+	sourceLineageTag: [dbo].[Despesa_Elemento]
+
+	column Código_Elemento
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 74b56910-91fa-437f-a8b5-dc965d9fb5e4
+		sourceLineageTag: Código_Elemento
+		summarizeBy: sum
+		sourceColumn: Código_Elemento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição_Elemento
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 44df5319-cb4d-4ede-bc7b-5d382ec5fc73
+		sourceLineageTag: Descrição_Elemento
+		summarizeBy: none
+		sourceColumn: Descrição_Elemento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Despesa_Elemento-49d83a84-4e89-4081-a56f-a2324dc8bef0 = entity
+		mode: directLake
+		source
+			entityName: Despesa_Elemento
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

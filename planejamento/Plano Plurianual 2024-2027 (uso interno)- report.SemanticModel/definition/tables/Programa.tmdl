@@ -1,0 +1,128 @@
+table Programa
+	lineageTag: 2b9d90e0-a84e-4a0e-a949-5a57a4936ee8
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0986c00e-bee4-4faf-b695-dd82756d18c6
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Programa'
+		dataType: string
+		lineageTag: 588dc84b-e6ce-4382-9ed7-0c61edcc2e16
+		summarizeBy: none
+		sourceColumn: Nome Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Programa' = CONCATENATE(RIGHT("0000" & 'Programa'[Código Programa], 4), CONCATENATE(" - ", 'Programa'[Nome Programa]))
+		lineageTag: d031ff4c-0e8f-44e6-a3e2-dcb05f39b914
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Objetivo Programa'
+		dataType: string
+		lineageTag: 9475bf03-21fb-4ca2-b759-04c061f10b02
+		summarizeBy: none
+		sourceColumn: Objetivo Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Abrangência Espacial'
+		dataType: string
+		lineageTag: 712ff513-01e4-4b93-baf4-69af5c7bafd0
+		summarizeBy: none
+		sourceColumn: Abrangência Espacial
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 3193f709-83cc-400f-b914-26f381d07b85
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		lineageTag: f8dbf1cd-3016-4e58-81e4-3de69c9ffe1f
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão Responsável Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: d22f5c51-e4f9-4524-aae7-bfb709c9299b
+		summarizeBy: sum
+		sourceColumn: Código Órgão Responsável Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Órgão Responsável' = LOOKUPVALUE('Órgão'[Nome Órgão Simplificado], 'Órgão'[Código Órgão], 'Programa'[Código Órgão Responsável Programa])
+		lineageTag: 28b73b38-bc64-4264-b55e-a1249de1430a
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Diagnóstico Programa'
+		dataType: string
+		lineageTag: 8f5d4e3f-f193-4e66-9c20-d419c1dfe644
+		summarizeBy: none
+		sourceColumn: Diagnóstico Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Poder Órgão Responsável' = LOOKUPVALUE('Órgão'[Poder], 'Órgão'[Código Órgão], 'Programa'[Código Órgão Responsável Programa])
+		lineageTag: a20eef71-230f-4992-beff-6a8d67573cb7
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Programa-88cc9bba-b8eb-4fb3-a7f5-0eab04c697ef = m
+		mode: import
+		source =
+				let
+				    Source = #"Arquivo Indicadores",
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Source,{"Código Órgão Responsável Programa", "Código Programa", "Nome Programa", "Objetivo Programa", "Diagnóstico Programa", "Abrangência Espacial Programa", "Tipo Programa", "Classificação Programa", "Descrição Produto", "Produto Prioritário", "Mês Apuração", "Houve Apuração no Mês?"}),
+				    #"Linhas Agrupadas1" = Table.Group(#"Outras Colunas Removidas", {"Código Programa"}, {{"Todo o Resto", each _, type table [Código Programa=nullable number, Nome Programa=nullable text, Objetivo Programa=nullable text, Diagnóstico Programa=nullable text, Abrangência Espacial Programa=nullable text, Tipo Programa=nullable text, Classificação Programa=nullable text, Código Órgão Responsável Indicador=nullable number, Mês Apuração=nullable date, #"Houve Apuração no Mês?"=logical]}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Agrupadas1", "Última Apuração", each Table.Max([Todo o Resto], "Mês Apuração")),
+				    #"Última Apuração Expandido" = Table.ExpandRecordColumn(#"Personalização Adicionada", "Última Apuração", {"Nome Programa", "Objetivo Programa", "Diagnóstico Programa", "Abrangência Espacial Programa", "Tipo Programa", "Classificação Programa", "Código Órgão Responsável Programa"}, {"Nome Programa", "Objetivo Programa", "Diagnóstico Programa", "Abrangência Espacial Programa", "Tipo Programa", "Classificação Programa", "Código Órgão Responsável Programa"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Última Apuração Expandido",{"Todo o Resto"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Colunas Removidas",{{"Abrangência Espacial Programa", "Abrangência Espacial"}, {"Tipo Programa", "Tipo"}, {"Classificação Programa", "Classificação"}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Renamed Columns",{{"Código Órgão Responsável Programa", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

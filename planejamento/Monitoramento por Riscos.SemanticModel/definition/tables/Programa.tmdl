@@ -1,0 +1,175 @@
+table Programa
+	lineageTag: 2b9d90e0-a84e-4a0e-a949-5a57a4936ee8
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0986c00e-bee4-4faf-b695-dd82756d18c6
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Programa'
+		dataType: string
+		lineageTag: 588dc84b-e6ce-4382-9ed7-0c61edcc2e16
+		summarizeBy: none
+		sourceColumn: Nome Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Programa' = CONCATENATE(RIGHT("0000" & 'Programa'[Código Programa], 4), CONCATENATE(" - ", 'Programa'[Nome Programa]))
+		lineageTag: d031ff4c-0e8f-44e6-a3e2-dcb05f39b914
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Objetivo Programa'
+		dataType: string
+		lineageTag: 9475bf03-21fb-4ca2-b759-04c061f10b02
+		summarizeBy: none
+		sourceColumn: Objetivo Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Abrangência Espacial Programa'
+		dataType: string
+		lineageTag: 712ff513-01e4-4b93-baf4-69af5c7bafd0
+		summarizeBy: none
+		sourceColumn: Abrangência Espacial Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Programa'
+		dataType: string
+		lineageTag: 3193f709-83cc-400f-b914-26f381d07b85
+		summarizeBy: none
+		sourceColumn: Tipo Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classificação Programa'
+		dataType: string
+		lineageTag: f8dbf1cd-3016-4e58-81e4-3de69c9ffe1f
+		summarizeBy: none
+		sourceColumn: Classificação Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão Responsável Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: d22f5c51-e4f9-4524-aae7-bfb709c9299b
+		summarizeBy: sum
+		sourceColumn: Código Órgão Responsável Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Órgão Responsável' = LOOKUPVALUE('Órgão'[Nome Órgão Simplificado], 'Órgão'[Código Órgão], 'Programa'[Código Órgão Responsável Programa])
+		lineageTag: 28b73b38-bc64-4264-b55e-a1249de1430a
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Diagnóstico Programa'
+		dataType: string
+		lineageTag: 8f5d4e3f-f193-4e66-9c20-d419c1dfe644
+		summarizeBy: none
+		sourceColumn: Diagnóstico Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Poder Órgão Responsável' = LOOKUPVALUE('Órgão'[Poder], 'Órgão'[Código Órgão], 'Programa'[Código Órgão Responsável Programa])
+		lineageTag: a20eef71-230f-4992-beff-6a8d67573cb7
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Programa com Indicador de Resultado com baixo desempenho?' = ```
+			
+			VAR indicadoresResultado = FILTER(
+			    RELATEDTABLE('Indicador Apuração'),
+			    RELATED('Indicador'[Categoria Indicador]) = "Resultado"
+			        && RELATED('Indicador'[Substituído]) = FALSE
+			        && 'Indicador Apuração'[Indicador Descontinuado?] = FALSE
+			        && 'Indicador Apuração'[Última Apuração Esperada] = 'Indicador Apuração'[Mês Apuração]
+			)
+			VAR ultimoAnoComApuracao = MAXX(indicadoresResultado, YEAR('Indicador Apuração'[Mês Apuração]))
+			VAR apuracoesUltimoAno = FILTER(
+			    indicadoresResultado, 
+			    YEAR('Indicador Apuração'[Mês Apuração]) = ultimoAnoComApuracao
+			)
+			VAR indicadoresResultadoRuins = FILTER(
+			    ApuracoesUltimoAno,
+			    'Indicador Apuração'[Mês Apuração] = CALCULATE(
+			        MAX('Indicador Apuração'[Mês Apuração]),
+			        ApuracoesUltimoAno,
+			        ALLEXCEPT(
+			            'Indicador Apuração',
+			            'Indicador Apuração'[Código Indicador]
+			        )
+			    )
+			    && 'Indicador Apuração'[Percentual de Cumprimento da Meta do Ano] < 0.5
+			)
+			RETURN IF (
+			    ISBLANK(ultimoAnoComApuracao), BLANK(),
+			    COUNTROWS(indicadoresResultadoRuins) > 0
+			)
+			```
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 94fce69a-41b4-4548-802f-f9f62f16738a
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Órgão' = CONCATENATE(RIGHT("0000" & 'Programa'[Código Órgão Responsável Programa], 4), CONCATENATE(" - ", LOOKUPVALUE('Órgão'[Nome Órgão Simplificado], 'Órgão'[Código Órgão], Programa[Código Órgão Responsável Programa])))
+		lineageTag: 39a36335-bceb-40de-a620-87c9afc53382
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Programa-88cc9bba-b8eb-4fb3-a7f5-0eab04c697ef = m
+		mode: import
+		source =
+				let
+				    Source = #"Arquivo Indicadores",
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Source,{"Código Órgão Responsável Programa", "Código Programa", "Nome Programa", "Objetivo Programa", "Diagnóstico Programa", "Abrangência Espacial Programa", "Tipo Programa", "Classificação Programa", "Mês Apuração"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas", {"Código Programa", "Mês Apuração"}),
+				    Colunas = List.RemoveItems(Table.ColumnNames(#"Duplicatas Removidas"), {"Código Programa"}),
+				    #"Agrupa por MaxApuracao" = Table.Group(#"Duplicatas Removidas", {"Código Programa"}, {{"MaxApuracao", each List.Max([Mês Apuração]), type nullable date}, {"Todo o Resto", each _, type table []}}),
+				    #"Todo o Resto Expandido" = Table.ExpandTableColumn(#"Agrupa por MaxApuracao", "Todo o Resto", Colunas, Colunas),
+				    #"Filtra Última Apuração" = Table.SelectRows(#"Todo o Resto Expandido", each [Mês Apuração] = [MaxApuracao]),
+				    #"Remove MaxApuracao" = Table.RemoveColumns(#"Filtra Última Apuração", {"MaxApuracao", "Mês Apuração"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Remove MaxApuracao",{{"Código Programa", Int64.Type}, {"Código Órgão Responsável Programa", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

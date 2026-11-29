@@ -1,0 +1,38 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 5b122b7c-90ac-42bf-a65c-6e32051aca34
+	fromColumn: f_agroneg_or.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship adbeebae-57bf-4c77-b05f-5b548c9bedc7
+	fromColumn: f_agroneg_mun.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship aabedb54-564f-4d65-a1b4-35d0c3d9b3e5
+	fromColumn: f_agroneg_esp.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 35025536-dc7b-4c08-8c4e-e166b248b187
+	fromColumn: f_agroneg_mun.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 3aa2a040-3581-4931-be11-289f8a06fd6f
+	fromColumn: f_agroneg_or.co_cultura
+	toColumn: d_agroneg.co_cultura
+
+relationship 7376c689-6fda-45b8-8072-07ac863667ec
+	fromColumn: f_agroneg_mun.co_cultura
+	toColumn: d_agroneg.co_cultura
+
+relationship 12500faa-cefe-43ce-8181-01fba7bf9611
+	fromColumn: f_agroneg_esp.co_cultura
+	toColumn: d_agroneg.co_cultura
+

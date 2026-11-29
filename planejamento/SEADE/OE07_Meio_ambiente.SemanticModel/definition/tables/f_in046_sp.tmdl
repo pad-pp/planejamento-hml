@@ -1,0 +1,91 @@
+table f_in046_sp
+	lineageTag: 980ce7db-4d7f-40f2-b238-5e04ce977c58
+
+	measure esg_trat_sp = SUM(f_in046_sp[ES006])+SUM(f_in046_sp[ES015])
+		formatString: #,0
+		lineageTag: 61155adb-85c8-4c0c-b0f6-4cb458dd720a
+
+	measure agu_cons_sp = SUM(f_in046_sp[AG010])-SUM(f_in046_sp[AG019])
+		lineageTag: f530ea8d-204c-4e16-94a1-0e1cea433171
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cod_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: b9c539ef-4d2e-4236-9197-897bf404bec9
+		summarizeBy: sum
+		sourceColumn: cod_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 903d1a76-8315-489d-83ed-f6708049f42c
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column AG010
+		dataType: double
+		lineageTag: e65816a0-8d76-449f-9d53-3566d3a28bf7
+		summarizeBy: sum
+		sourceColumn: AG010
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AG019
+		dataType: double
+		lineageTag: 9389de87-e42f-4123-b29e-011f5d52845d
+		summarizeBy: sum
+		sourceColumn: AG019
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ES006
+		dataType: double
+		lineageTag: eb838dcc-4748-495e-9878-0bf102d48af2
+		summarizeBy: sum
+		sourceColumn: ES006
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ES015
+		dataType: double
+		lineageTag: 80b5d7a8-8cf1-454b-a7a1-e44d39db2795
+		summarizeBy: sum
+		sourceColumn: ES015
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IN046
+		dataType: double
+		formatString: 0.0
+		lineageTag: ce65b247-ce0d-41ea-8269-9ad2946215b0
+		summarizeBy: sum
+		sourceColumn: IN046
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_in046_sp = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_07_2_SNISin046_sp.csv"),[Delimiter=";", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"AG010", type number}, {"AG019", type number}, {"ES006", type number}, {"ES015", type number}, {"IN046", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

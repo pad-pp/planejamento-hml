@@ -1,0 +1,93 @@
+table f_ictem_mun
+	lineageTag: bb6878a5-5b10-4e67-abec-63e9b324ab42
+
+	measure ictem_fin =
+			IF(HASONEFILTER(d_muni_ppa[no_muni]),
+			                SUM(f_ictem_mun[vl_ictem]),
+			                SUM(f_ictem_esp[vl_ictem])
+			                )
+		formatString: 0.00
+		lineageTag: b7685e7a-7dd9-461d-8066-bbd649c34b85
+
+	measure LmInMap_ind5 = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "ind5",
+			                                    MIN(f_ictem_mun[vl_ictem])
+			                        ),[ind5]>0),
+			                        [ind5],
+			                        ASC),
+			                [ind5])
+			            )
+			```
+		lineageTag: 028e8630-c6b4-4b02-acad-6f7856813a02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LmSuMap_ind5 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[ictem_fin],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "ind5",
+			                                    MAX(f_ictem_mun[vl_ictem])
+			                                    ),[ind5]>0),
+			                        [ind5],
+			                    DESC),
+			                [ind5])
+			            )
+		formatString: 0.00
+		lineageTag: 573bce8b-600d-4e2d-9e34-8f9eca6f469d
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b938b37-618a-4f78-ba1d-dee9abe5d01d
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fcd39be-a019-4943-98d1-f170407d7a82
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_ictem
+		dataType: double
+		formatString: 0.00
+		lineageTag: c21a0d45-a4d0-48f3-8c33-2049eea9153d
+		summarizeBy: sum
+		sourceColumn: vl_ictem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_ictem_mun = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_07_5_ICTEM.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_ictem", type number}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([cod_ibge7] <> 35)),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Linhas Filtradas", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Linhas em Branco Removidas", each ([vl_ictem] <> null))
+				in
+				    #"Linhas Filtradas1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,66 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship d1e19475-88f3-4547-8301-64df3c088c54
+	fromColumn: f_valor_adic.'ano_ref '
+	toColumn: d_periodo.ano_ref
+
+relationship fed84150-ee18-4a48-991d-96f69ce6cb43
+	fromColumn: f_valor_adic.'cod_ibge7 '
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 8672955c-082b-41f6-b550-4b4609fb9c8d
+	fromColumn: f_valor_adic.setor
+	toColumn: d_setor_inv.no_setor_inv
+
+relationship 30926724-538e-4e52-9fb0-8267ebc3de9b
+	fromColumn: f_nem_nem.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 5c4bc4f1-9e1a-4e0c-97b5-ffa663d90f27
+	fromColumn: f_nem_nem.co_agr_reg
+	toColumn: d_reg_ibge.co_agr_reg
+
+relationship 3c7fdb27-1374-4e1b-aefb-3f7f64894625
+	fromColumn: f_nem_nem.co_sexo
+	toColumn: d_sexo.co_sexo
+
+relationship AutoDetected_7c4c7f3b-b2af-4799-984b-2b6a7d16f6e6
+	fromColumn: f_pos_ocup.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship f5221e50-a82a-41c7-8892-cff627de15db
+	fromColumn: f_pos_ocup.co_reg
+	toColumn: d_reg_ibge.co_agr_reg
+
+relationship 91fe45b1-2ccd-4246-a8c4-caf7ebf28a83
+	fromColumn: f_pos_ocup.cat_pos_ocup
+	toColumn: d_pos_ocup.no2_pos_oc
+
+relationship AutoDetected_d80cdc9f-cb81-4b80-97c6-e931e6868da7
+	fromColumn: f_pos_ocup_tot.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship b261efa2-363b-4c8e-9020-2835189de092
+	fromColumn: f_pos_ocup_tot.co_reg
+	toColumn: d_reg_ibge.co_agr_reg
+
+relationship AutoDetected_c14bd855-22ec-416d-acde-e96ff490e8b1
+	fromColumn: f_piesp_2024.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 36647548-b2d3-4a58-9d4f-d2b6dea12521
+	fromColumn: f_piesp_2024.no_setor_segm
+	toColumn: d_setor_inv.no_setor_inv
+
+relationship f20fb8f7-7b67-41d1-9967-b6b2d56081dc
+	fromColumn: f_piesp_2024.no_RA
+	toColumn: d_agr_RA_piesp.no_agr_reg
+

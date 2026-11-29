@@ -1,0 +1,96 @@
+table f_furto_veic
+	lineageTag: fe2edf7f-6379-46d0-832d-8a6543c49c38
+
+	measure n_veic_f_e_r = SUM(f_furto_veic[n_roub_vei])
+		formatString: #,0
+		lineageTag: aaff2179-14ec-4ee5-96d6-8ccfab4d0c34
+
+	measure tx_veic_f_e_r = DIVIDE([n_veic_f_e_r],[pop_tot_n],BLANK())*100000
+		formatString: #,0.0
+		lineageTag: 0d56147b-1a63-41fe-b202-4247e943224e
+
+	measure tx_veic_f_e_r_sp = CALCULATE(DIVIDE([n_veic_f_e_r],[pop_tot_n],BLANK())*100000,ISTEXT(d_RA[no_agr_reg]))
+		formatString: 0.0
+		lineageTag: 1b76c470-c4f2-497b-8a9b-842c95896620
+
+	measure Mapa1_min = ```
+			
+			 VAR selec_reg = ISFILTERED(d_RA[no_agr_reg])
+			 VAR minimo = MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_RA[no_agr_reg]),
+			                                    "taxa1",
+			                                    [tx_veic_f_e_r]
+			                        ),[taxa1]>0),
+			                        [taxa1],
+			                        ASC),
+			                [taxa1])
+			 RETURN
+			            IF(selec_reg," ",
+			                IF(minimo>0,minimo,0)
+			            )
+			```
+		formatString: 0.0
+		lineageTag: 79671600-23dc-41df-9b52-fe435ce89f3b
+
+	measure Mapa1_max =
+			
+			VAR
+			 selec_reg = ISFILTERED(d_RA[no_agr_reg])
+			 RETURN
+			            IF(selec_reg,[tx_veic_f_e_r],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_RA[no_agr_reg]),
+			                                    "taxa1",
+			                                    [tx_veic_f_e_r]
+			                                    ),[taxa1]>0),
+			                        [taxa1],
+			                    DESC),
+			                [taxa1])
+			            )
+		formatString: 0.0
+		lineageTag: 716322c0-b793-48ab-9dad-fefbb4670a51
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: bf91891e-f15c-4246-b730-08e96fea3c21
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 43db8bf3-5d7d-447e-83d5-9d5224d28f71
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_roub_vei
+		dataType: int64
+		formatString: 0
+		lineageTag: c4944f11-230f-45ec-a477-545d65ac658f
+		summarizeBy: sum
+		sourceColumn: n_roub_vei
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_furto_veic = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_03_1_furto_veic.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"n_roub_vei", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

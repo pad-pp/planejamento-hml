@@ -1,0 +1,61 @@
+table f_pop15a17_EM_SP
+	lineageTag: 9d8bbe98-4d96-4b2c-8f41-8160c548eaf9
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: b61b700a-1606-4f1c-9862-75e36db6b884
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao_sp
+		dataType: int64
+		formatString: 0
+		lineageTag: 1396a32b-d895-410e-a6eb-cc1bd3977262
+		summarizeBy: sum
+		sourceColumn: regiao_sp
+
+		annotation SummarizationSetBy = Automatic
+
+	column perc_em_1517
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2142ba63-f739-4a27-93be-c6952cdb63f2
+		summarizeBy: sum
+		sourceColumn: perc_em_1517
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_em
+		dataType: int64
+		formatString: 0
+		lineageTag: c70b7334-ea15-4061-906e-2fb73d030f3c
+		summarizeBy: sum
+		sourceColumn: pop_em
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_1517
+		dataType: int64
+		formatString: 0
+		lineageTag: 51a5025e-9e5d-44b2-9689-d56e06224988
+		summarizeBy: sum
+		sourceColumn: pop_1517
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_pop15a17_EM_SP-f92dcce9-732c-4a91-a179-37f224634aa0 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_01_3_Aluno15a17EM.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"regiao_sp", Int64.Type}, {"perc_em_1517", type number}, {"pop_em", Int64.Type}, {"pop_1517", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([regiao_sp] = 100))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

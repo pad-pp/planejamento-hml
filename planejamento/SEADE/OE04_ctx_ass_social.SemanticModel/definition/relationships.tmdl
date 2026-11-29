@@ -1,0 +1,74 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship e05c1de3-3a55-4814-bf15-da2e5e34db73
+	fromColumn: f_prot_social.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 166ee0f8-3a90-459f-80f4-18794f626cee
+	fromColumn: f_prot_social.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 55c74dee-3fe9-4299-a563-59b17cfb5e90
+	fromColumn: f_prot_social.no1_prot_so
+	toColumn: d_prot_social.no1_prot_so
+
+relationship a31fd5bc-f4d5-4ff2-9a53-52d55d2a8045
+	fromColumn: f_fonte_rend.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 565265f5-9333-4d13-96b8-d002fd3ff488
+	fromColumn: f_fonte_total.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship fb2687af-e1b3-4ba4-ac12-18f06f88be0e
+	fromColumn: f_fonte_rend.cod_fonte
+	toColumn: d_fonte_rend.cod_fonte
+
+relationship f1d3cb49-1a39-4e4c-aeb6-caa3268d9490
+	fromColumn: f_fonte_total.cod_regiao
+	toColumn: d_reg_ibge.co_agr_reg
+
+relationship 480cab4f-a9f8-489f-86e1-4827f5b42933
+	fromColumn: f_fonte_rend.cod_regiao
+	toColumn: d_reg_ibge.co_agr_reg
+
+relationship 03c3920b-5d44-4f1b-919f-3c15beab1231
+	fromColumn: f_desocup.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship f8073efd-c307-4aa5-ba92-c1d55576a4c9
+	fromColumn: f_desocup.cod_regiao
+	toColumn: d_reg_ibge.co_agr_reg
+
+relationship 9402702a-6485-45d4-a877-5c5a4d139664
+	fromColumn: f_desocup.cod_sexo
+	toColumn: d_sexo.co_sexo
+
+relationship 60c29a15-1df3-4481-9f95-3f654a9d4c2b
+	fromColumn: f_desocup.cod_cor
+	toColumn: d_cor.co_cor
+
+relationship 9f087019-92b4-43c4-90fb-dee77f14db09
+	fromColumn: f_cadun_pobr.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship b62b608b-15da-4b9b-9ae5-a26772724fde
+	fromColumn: f_cadun_pobr.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+
+relationship AutoDetected_945aa013-f943-469f-bd20-825ec0229d1f
+	fromColumn: f_pop_nv.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_56761017-f4dd-4113-8fa1-60ff3cb681a1
+	fromColumn: f_pop_nv.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+

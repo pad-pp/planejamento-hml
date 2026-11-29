@@ -1,0 +1,4076 @@
+cultureInfo pt-BR
+
+	linguisticMetadata =
+			{
+			  "Version": "3.5.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "d_periodo_1.id_data_cp.variation.hierarquia_de_data": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "VariationSource": "id_data_cp",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "hierarquia de data": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "hierarquia de information": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de fact": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de info": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de statistic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "hierarquia de document": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de figure": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "hierarquia de record": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.id_data_cp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "ConceptualProperty": "id_data_cp"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id data cp": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_data_cp": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "identification data cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identity data cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "identifier data cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "id information cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "id fact cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "id info cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "id statistic cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "credential data cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "id document cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "id figure cp": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "d_periodo_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "d periodo 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "d_periodo1": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.id_data_cp.variation.hierarquia_de_data.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "VariationSource": "id_data_cp",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id data cp ano": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "identification data cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identity data cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identifier data cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id information cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id fact cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id info cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id statistic cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "credential data cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "id document cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "id figure cp ano": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "VariationSource": "id_data_cp",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Trimestre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id data cp trimestre": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "identification data cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identity data cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identifier data cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id information cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id fact cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id info cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id statistic cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "credential data cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "id document cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "id figure cp trimestre": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "VariationSource": "id_data_cp",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Mês"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id data cp mê": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "identification data cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identity data cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identifier data cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id information cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id fact cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id info cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id statistic cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "credential data cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "id document cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "id figure cp mê": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.id_data_cp.variation.hierarquia_de_data.dia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "VariationSource": "id_data_cp",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Hierarquia de datas",
+			          "HierarchyLevel": "Dia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id data cp dia": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "identification data cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identity data cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "identifier data cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id information cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id fact cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id info cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "id statistic cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "credential data cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "id document cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "id figure cp dia": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.ano_ref": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "ConceptualProperty": "ano_ref"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ano ref": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ano_ref": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "ano arbitrator": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "ano adjudicator": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "ano mediator": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "ano arbiter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "ano referee": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "ano umpire": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "ano judge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "Ano": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Ano*": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.ind_aux_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "ConceptualProperty": "ind_aux1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ind aux 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ind_aux1": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.ind_aux_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "ConceptualProperty": "ind_aux2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ind aux 2": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ind_aux2": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.no_aux_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "ConceptualProperty": "no_aux1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no aux 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_aux1": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "aux 1": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "number aux 1": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.no_aux_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "ConceptualProperty": "no_aux2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no aux 2": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_aux2": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "aux 2": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "number aux 2": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.or_aux_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "ConceptualProperty": "or_aux1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "or aux 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "or_aux1": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "aux 1": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "d_periodo_1.or_aux_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_periodo",
+			          "ConceptualProperty": "or_aux2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "or aux 2": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "or_aux2": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "aux 2": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "d muni ppa": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "d_muni_ppa": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.co_ibge_7": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "co_ibge7"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "co ibge 7": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "co_ibge7": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "cod ibge": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.co_ibge_6": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "co_ibge6"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "co ibge 6": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "co_ibge6": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.no_muni": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "no_muni"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no muni": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_muni": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "muni": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "number muni": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "Município": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.gid_ra": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "gid_ra"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gid ra": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "gid_ra": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.gid_rg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "gid_rg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gid rg": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "gid_rg": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.gid_rm": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "gid_rm"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gid rm": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "gid_rm": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.co_porte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "co_porte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "co porte": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "co_porte": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "porte": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.co_regiao_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "co_regiao2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "co regiao 2": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "co_regiao2": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.co_extra_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "co_extra1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "co extra 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "co_extra1": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "extra 1": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "d_muni_ppa.or_extra_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_muni_ppa",
+			          "ConceptualProperty": "or_extra1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "or extra 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "or_extra1": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "extra 1": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_regiao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_regiao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "d agr regiao": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "d_agr_regiao": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_regiao.co_ibge_7": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_regiao",
+			          "ConceptualProperty": "co_ibge7"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "co ibge 7": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "co_ibge7": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_regiao.no_agrup": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_regiao",
+			          "ConceptualProperty": "no_agrup"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no agrup": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_agrup": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "number agrup": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "Agrupamento": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_regiao.co_agr_reg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_regiao",
+			          "ConceptualProperty": "co_agr_reg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "co agr reg": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "co_agr_reg": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_regiao.no_agr_reg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_regiao",
+			          "ConceptualProperty": "no_agr_reg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no agr reg": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_agr_reg": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "number agr reg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_regiao.or_agr_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_regiao",
+			          "ConceptualProperty": "or_agr1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "or agr 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "or_agr1": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "agr 1": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_regiao.id_agrup": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_regiao",
+			          "ConceptualProperty": "id_agrup"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "id agrup": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "id_agrup": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "identification agrup": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identity agrup": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "identifier agrup": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "credential agrup": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_regiao.nome_area_gen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_regiao",
+			          "ConceptualProperty": "nome_area_gen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nome area gen": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nome_area_gen": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "gen": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "area gen": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "nome region gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "nome locale gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "nome locality gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "nome neighbourhood gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "region gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "locale gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "locality gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "neighbourhood gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "nome district gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "nome continent gen": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "d_titulo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_titulo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "d titulo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "d_titulo": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_titulo.co_adm_ind": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_titulo",
+			          "ConceptualProperty": "co_adm_ind"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "co adm ind": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "co_adm_ind": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_titulo.no_tema": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_titulo",
+			          "ConceptualProperty": "no_tema"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no tema": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_tema": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "number tema": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "d_titulo.ti_grafico": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_titulo",
+			          "ConceptualProperty": "ti_grafico"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ti grafico": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "ti_grafico": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_titulo.no_rotulo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_titulo",
+			          "ConceptualProperty": "no_rotulo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no rotulo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_rotulo": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "number rotulo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "d_titulo.no_aba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_titulo",
+			          "ConceptualProperty": "no_aba"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no aba": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_aba": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "aba": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "number aba": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "d_titulo.nt_rodape": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_titulo",
+			          "ConceptualProperty": "nt_rodape"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nt rodape": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nt_rodape": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_titulo.no_area_seg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_titulo",
+			          "ConceptualProperty": "no_area_seg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no area seg": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_area_seg": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "no region seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "no locale seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "no locality seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "no neighbourhood seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "number area seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "no district seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "no continent seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "no field seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "no neighborhood seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "no section seg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_RA": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_RA"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "d agr RA": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "d_agr_RA": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_RA.no_agrup": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_RA",
+			          "ConceptualProperty": "no_agrup"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no agrup": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_agrup": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "number agrup": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_RA.co_agr_reg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_RA",
+			          "ConceptualProperty": "co_agr_reg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "co agr reg": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "co_agr_reg": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "cod RA": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_RA.no_agr_reg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_RA",
+			          "ConceptualProperty": "no_agr_reg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "no agr reg": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "no_agr_reg": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "number agr reg": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_RA.or_agr_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_RA",
+			          "ConceptualProperty": "or_agr1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "or agr 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "or_agr1": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "agr 1": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "d_agr_RA.nome_area_RA": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_agr_RA",
+			          "ConceptualProperty": "nome_area_RA"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nome area RA": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "nome_area_RA": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "RA": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "area RA": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "nome region ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "nome locale ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "nome locality ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "nome neighbourhood ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "region ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "locale ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "locality ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "neighbourhood ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "nome district ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "nome continent ra": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "f_matric_est.perc_matr_est": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "f_matric_est",
+			          "ConceptualProperty": "perc_matr_est"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% matrículas da rede estadual": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "d_periodo_1_id_data_cp_variation_hierarquia_de_data_ano_has_d_periodo_1_id_data_cp_variation_hierarquia_de_data_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.ano": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.ano"
+			          }
+			        },
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.ano"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "anos_have_trimestres"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_anos"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_are_in_anos"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_id_data_cp_variation_hierarquia_de_data_has_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			          }
+			        },
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.dia": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_dias"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_id_data_cp_variation_hierarquia_de_data_has_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			          }
+			        },
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_mê"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_id_data_cp_variation_hierarquia_de_data_has_trimestre": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			          }
+			        },
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_trimestres"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_id_data_cp_variation_hierarquia_de_data_has_ano": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			          }
+			        },
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.ano": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.ano"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.ano"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "hierarquia_de_data_have_anos"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_id_data_cp_has_variation_hierarquia_de_data": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1.id_data_cp": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp"
+			          }
+			        },
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "id_data_cps_have_hierarquia_de_data"
+			        }
+			      ]
+			    },
+			    "d_agr_regiao_has_d_muni_ppa": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_regiao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_regiao": {
+			          "Target": {
+			            "Entity": "d_agr_regiao"
+			          }
+			        },
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          },
+			          "Nouns": [
+			            {
+			              "co ibge 7": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_regiao"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_regiaos_have_d_muni_ppas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_agr_regiao"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_d_agr_regiaos"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_has_f_pos_oc_tot": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1"
+			          }
+			        },
+			        "f_pos_oc_tot": {
+			          "Target": {
+			            "Entity": "f_pos_oc_tot"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1"
+			            },
+			            "Object": {
+			              "Role": "f_pos_oc_tot"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_periodo_1_have_f_pos_oc_tots"
+			        }
+			      ]
+			    },
+			    "d_agr_RA_has_nome_area_RA": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_RA"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_RA": {
+			          "Target": {
+			            "Entity": "d_agr_RA"
+			          }
+			        },
+			        "d_agr_RA.nome_area_RA": {
+			          "Target": {
+			            "Entity": "d_agr_RA.nome_area_RA"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_RA"
+			            },
+			            "Object": {
+			              "Role": "d_agr_RA.nome_area_RA"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_RA_have_nome_area_RA"
+			        }
+			      ]
+			    },
+			    "d_agr_RA_has_or_agr_1": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_RA"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_RA": {
+			          "Target": {
+			            "Entity": "d_agr_RA"
+			          }
+			        },
+			        "d_agr_RA.or_agr_1": {
+			          "Target": {
+			            "Entity": "d_agr_RA.or_agr_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_RA"
+			            },
+			            "Object": {
+			              "Role": "d_agr_RA.or_agr_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_RA_have_or_agr_1"
+			        }
+			      ]
+			    },
+			    "d_agr_RA_has_no_agr_reg": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_RA"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_RA": {
+			          "Target": {
+			            "Entity": "d_agr_RA"
+			          }
+			        },
+			        "d_agr_RA.no_agr_reg": {
+			          "Target": {
+			            "Entity": "d_agr_RA.no_agr_reg"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_RA"
+			            },
+			            "Object": {
+			              "Role": "d_agr_RA.no_agr_reg"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_RA_have_no_agr_regs"
+			        }
+			      ]
+			    },
+			    "d_agr_RA_has_co_agr_reg": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_RA"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_RA": {
+			          "Target": {
+			            "Entity": "d_agr_RA"
+			          }
+			        },
+			        "d_agr_RA.co_agr_reg": {
+			          "Target": {
+			            "Entity": "d_agr_RA.co_agr_reg"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_RA"
+			            },
+			            "Object": {
+			              "Role": "d_agr_RA.co_agr_reg"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_RA_have_co_agr_regs"
+			        }
+			      ]
+			    },
+			    "d_agr_RA_has_no_agrup": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_RA"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_RA": {
+			          "Target": {
+			            "Entity": "d_agr_RA"
+			          }
+			        },
+			        "d_agr_RA.no_agrup": {
+			          "Target": {
+			            "Entity": "d_agr_RA.no_agrup"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_RA"
+			            },
+			            "Object": {
+			              "Role": "d_agr_RA.no_agrup"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_RA_have_no_agrups"
+			        }
+			      ]
+			    },
+			    "d_titulo_has_no_area_seg": {
+			      "Binding": {
+			        "ConceptualEntity": "d_titulo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_titulo": {
+			          "Target": {
+			            "Entity": "d_titulo"
+			          }
+			        },
+			        "d_titulo.no_area_seg": {
+			          "Target": {
+			            "Entity": "d_titulo.no_area_seg"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_titulo"
+			            },
+			            "Object": {
+			              "Role": "d_titulo.no_area_seg"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_titulos_have_no_area_seg"
+			        }
+			      ]
+			    },
+			    "d_titulo_has_nt_rodape": {
+			      "Binding": {
+			        "ConceptualEntity": "d_titulo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_titulo": {
+			          "Target": {
+			            "Entity": "d_titulo"
+			          }
+			        },
+			        "d_titulo.nt_rodape": {
+			          "Target": {
+			            "Entity": "d_titulo.nt_rodape"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_titulo"
+			            },
+			            "Object": {
+			              "Role": "d_titulo.nt_rodape"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_titulos_have_nt_rodapes"
+			        }
+			      ]
+			    },
+			    "d_titulo_has_no_aba": {
+			      "Binding": {
+			        "ConceptualEntity": "d_titulo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_titulo": {
+			          "Target": {
+			            "Entity": "d_titulo"
+			          }
+			        },
+			        "d_titulo.no_aba": {
+			          "Target": {
+			            "Entity": "d_titulo.no_aba"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_titulo"
+			            },
+			            "Object": {
+			              "Role": "d_titulo.no_aba"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_titulos_have_no_abas"
+			        }
+			      ]
+			    },
+			    "d_titulo_has_no_rotulo": {
+			      "Binding": {
+			        "ConceptualEntity": "d_titulo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_titulo": {
+			          "Target": {
+			            "Entity": "d_titulo"
+			          }
+			        },
+			        "d_titulo.no_rotulo": {
+			          "Target": {
+			            "Entity": "d_titulo.no_rotulo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_titulo"
+			            },
+			            "Object": {
+			              "Role": "d_titulo.no_rotulo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_titulos_have_no_rotulos"
+			        }
+			      ]
+			    },
+			    "d_titulo_has_ti_grafico": {
+			      "Binding": {
+			        "ConceptualEntity": "d_titulo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_titulo": {
+			          "Target": {
+			            "Entity": "d_titulo"
+			          }
+			        },
+			        "d_titulo.ti_grafico": {
+			          "Target": {
+			            "Entity": "d_titulo.ti_grafico"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_titulo"
+			            },
+			            "Object": {
+			              "Role": "d_titulo.ti_grafico"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_titulos_have_ti_graficos"
+			        }
+			      ]
+			    },
+			    "d_titulo_has_no_tema": {
+			      "Binding": {
+			        "ConceptualEntity": "d_titulo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_titulo": {
+			          "Target": {
+			            "Entity": "d_titulo"
+			          }
+			        },
+			        "d_titulo.no_tema": {
+			          "Target": {
+			            "Entity": "d_titulo.no_tema"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_titulo"
+			            },
+			            "Object": {
+			              "Role": "d_titulo.no_tema"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_titulos_have_no_temas"
+			        }
+			      ]
+			    },
+			    "d_titulo_has_co_adm_ind": {
+			      "Binding": {
+			        "ConceptualEntity": "d_titulo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_titulo": {
+			          "Target": {
+			            "Entity": "d_titulo"
+			          }
+			        },
+			        "d_titulo.co_adm_ind": {
+			          "Target": {
+			            "Entity": "d_titulo.co_adm_ind"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_titulo"
+			            },
+			            "Object": {
+			              "Role": "d_titulo.co_adm_ind"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_titulos_have_co_adm_inds"
+			        }
+			      ]
+			    },
+			    "d_agr_regiao_has_nome_area_gen": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_regiao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_regiao": {
+			          "Target": {
+			            "Entity": "d_agr_regiao"
+			          }
+			        },
+			        "d_agr_regiao.nome_area_gen": {
+			          "Target": {
+			            "Entity": "d_agr_regiao.nome_area_gen"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_regiao"
+			            },
+			            "Object": {
+			              "Role": "d_agr_regiao.nome_area_gen"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_regiaos_have_nome_area_gen"
+			        }
+			      ]
+			    },
+			    "d_agr_regiao_has_id_agrup": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_regiao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_regiao": {
+			          "Target": {
+			            "Entity": "d_agr_regiao"
+			          }
+			        },
+			        "d_agr_regiao.id_agrup": {
+			          "Target": {
+			            "Entity": "d_agr_regiao.id_agrup"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_regiao"
+			            },
+			            "Object": {
+			              "Role": "d_agr_regiao.id_agrup"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_regiaos_have_id_agrups"
+			        }
+			      ]
+			    },
+			    "d_agr_regiao_has_or_agr_1": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_regiao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_regiao": {
+			          "Target": {
+			            "Entity": "d_agr_regiao"
+			          }
+			        },
+			        "d_agr_regiao.or_agr_1": {
+			          "Target": {
+			            "Entity": "d_agr_regiao.or_agr_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_regiao"
+			            },
+			            "Object": {
+			              "Role": "d_agr_regiao.or_agr_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_regiaos_have_or_agr_1"
+			        }
+			      ]
+			    },
+			    "d_agr_regiao_has_no_agr_reg": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_regiao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_regiao": {
+			          "Target": {
+			            "Entity": "d_agr_regiao"
+			          }
+			        },
+			        "d_agr_regiao.no_agr_reg": {
+			          "Target": {
+			            "Entity": "d_agr_regiao.no_agr_reg"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_regiao"
+			            },
+			            "Object": {
+			              "Role": "d_agr_regiao.no_agr_reg"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_regiaos_have_no_agr_regs"
+			        }
+			      ]
+			    },
+			    "d_agr_regiao_has_co_agr_reg": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_regiao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_regiao": {
+			          "Target": {
+			            "Entity": "d_agr_regiao"
+			          }
+			        },
+			        "d_agr_regiao.co_agr_reg": {
+			          "Target": {
+			            "Entity": "d_agr_regiao.co_agr_reg"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_regiao"
+			            },
+			            "Object": {
+			              "Role": "d_agr_regiao.co_agr_reg"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_regiaos_have_co_agr_regs"
+			        }
+			      ]
+			    },
+			    "d_agr_regiao_has_no_agrup": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_regiao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_regiao": {
+			          "Target": {
+			            "Entity": "d_agr_regiao"
+			          }
+			        },
+			        "d_agr_regiao.no_agrup": {
+			          "Target": {
+			            "Entity": "d_agr_regiao.no_agrup"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_agr_regiao"
+			            },
+			            "Object": {
+			              "Role": "d_agr_regiao.no_agrup"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_regiaos_have_no_agrups"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_or_extra_1": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.or_extra_1": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.or_extra_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.or_extra_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_or_extra_1"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_co_extra_1": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.co_extra_1": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.co_extra_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.co_extra_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_co_extra_1"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_co_regiao_2": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.co_regiao_2": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.co_regiao_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.co_regiao_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_co_regiao_2"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_co_porte": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.co_porte": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.co_porte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.co_porte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_co_porte"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_gid_rm": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.gid_rm": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.gid_rm"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.gid_rm"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_gid_rms"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_gid_rg": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.gid_rg": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.gid_rg"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.gid_rg"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_gid_rgs"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_gid_ra": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.gid_ra": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.gid_ra"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.gid_ra"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_gid_ra"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_no_muni": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.no_muni": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.no_muni"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.no_muni"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_no_munis"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_co_ibge_6": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.co_ibge_6": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.co_ibge_6"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.co_ibge_6"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_co_ibge_6"
+			        }
+			      ]
+			    },
+			    "d_muni_ppa_has_co_ibge_7": {
+			      "Binding": {
+			        "ConceptualEntity": "d_muni_ppa"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_muni_ppa": {
+			          "Target": {
+			            "Entity": "d_muni_ppa"
+			          }
+			        },
+			        "d_muni_ppa.co_ibge_7": {
+			          "Target": {
+			            "Entity": "d_muni_ppa.co_ibge_7"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_muni_ppa"
+			            },
+			            "Object": {
+			              "Role": "d_muni_ppa.co_ibge_7"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_muni_ppas_have_co_ibge_7"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_has_or_aux_2": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1"
+			          }
+			        },
+			        "d_periodo_1.or_aux_2": {
+			          "Target": {
+			            "Entity": "d_periodo_1.or_aux_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.or_aux_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_periodo_1_have_or_aux_2"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_has_or_aux_1": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1"
+			          }
+			        },
+			        "d_periodo_1.or_aux_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1.or_aux_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.or_aux_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_periodo_1_have_or_aux_1"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_has_no_aux_2": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1"
+			          }
+			        },
+			        "d_periodo_1.no_aux_2": {
+			          "Target": {
+			            "Entity": "d_periodo_1.no_aux_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.no_aux_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_periodo_1_have_no_aux_2"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_has_no_aux_1": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1"
+			          }
+			        },
+			        "d_periodo_1.no_aux_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1.no_aux_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.no_aux_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_periodo_1_have_no_aux_1"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_has_ind_aux_2": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1"
+			          }
+			        },
+			        "d_periodo_1.ind_aux_2": {
+			          "Target": {
+			            "Entity": "d_periodo_1.ind_aux_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.ind_aux_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_periodo_1_have_ind_aux_2"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_has_ind_aux_1": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1"
+			          }
+			        },
+			        "d_periodo_1.ind_aux_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1.ind_aux_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.ind_aux_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_periodo_1_have_ind_aux_1"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_has_ano_ref": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1"
+			          }
+			        },
+			        "d_periodo_1.ano_ref": {
+			          "Target": {
+			            "Entity": "d_periodo_1.ano_ref"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.ano_ref"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_periodo_1_have_ano_refs"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_has_id_data_cp": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1": {
+			          "Target": {
+			            "Entity": "d_periodo_1"
+			          }
+			        },
+			        "d_periodo_1.id_data_cp": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_periodo_1_have_id_data_cps"
+			        }
+			      ]
+			    },
+			    "d_agr_RA_in_nome_area_RA": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_RA"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_RA": {
+			          "Target": {
+			            "Entity": "d_agr_RA"
+			          }
+			        },
+			        "d_agr_RA.nome_area_RA": {
+			          "Target": {
+			            "Entity": "d_agr_RA.nome_area_RA"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "d_agr_RA.nome_area_RA"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "d_agr_RA"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "d_agr_RA.nome_area_RA"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_RA_are_in_nome_area_RA"
+			        }
+			      ]
+			    },
+			    "d_agr_regiao_in_nome_area_gen": {
+			      "Binding": {
+			        "ConceptualEntity": "d_agr_regiao"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_agr_regiao": {
+			          "Target": {
+			            "Entity": "d_agr_regiao"
+			          }
+			        },
+			        "d_agr_regiao.nome_area_gen": {
+			          "Target": {
+			            "Entity": "d_agr_regiao.nome_area_gen"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "d_agr_regiao.nome_area_gen"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "d_agr_regiao"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "d_agr_regiao.nome_area_gen"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_agr_regiaos_are_in_nome_area_gen"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_id_data_cp_variation_hierarquia_de_data_trimestre_has_d_periodo_1_id_data_cp_variation_hierarquia_de_data_mê": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			          }
+			        },
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "trimestres_have_mê"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_trimestres"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.trimestre"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_are_in_trimestres"
+			        }
+			      ]
+			    },
+			    "d_periodo_1_id_data_cp_variation_hierarquia_de_data_mê_has_d_periodo_1_id_data_cp_variation_hierarquia_de_data_dia": {
+			      "Binding": {
+			        "ConceptualEntity": "d_periodo"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			          }
+			        },
+			        "d_periodo_1.id_data_cp.variation.hierarquia_de_data.dia": {
+			          "Target": {
+			            "Entity": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.dia"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.dia"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mê_have_dias"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.dia"
+			            },
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_have_mê"
+			        },
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.dia"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "d_periodo_1.id_data_cp.variation.hierarquia_de_data.mê"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dias_are_in_mê"
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

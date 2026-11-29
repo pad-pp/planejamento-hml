@@ -1,0 +1,74 @@
+table Órgão
+	lineageTag: e2ceca4b-910f-4a89-b0a0-b3c6b0f112f3
+
+	column 'Código Órgão'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9015e74a-b7f8-48ba-b6a4-9f63ef1c6a96
+		summarizeBy: none
+		sourceColumn: Código Órgão
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Órgão'
+		dataType: string
+		lineageTag: 8aeabcc6-0a54-4176-a951-f02c2f633b7a
+		summarizeBy: none
+		sourceColumn: Nome Órgão
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Poder
+		dataType: string
+		lineageTag: 13baff1b-5b8a-4a65-84f8-bab1456a6363
+		summarizeBy: none
+		sourceColumn: Poder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Órgão' = CONCATENATE(RIGHT("00000" & 'Órgão'[Código Órgão], 5), CONCATENATE(" - ", 'Órgão'[Nome Órgão]))
+		lineageTag: e31daf2d-84de-4c72-bbdc-b10c21afa55e
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Órgão Simplificado'
+		dataType: string
+		lineageTag: 916e2e7c-8a84-4730-a306-1bfbcd9c6491
+		summarizeBy: none
+		sourceColumn: Nome Órgão Simplificado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Órgão-c2fdfb7e-51a8-4c9d-b87c-7f3f0e053d5f = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos%20Compartilhados/CPMRs/PowerBI/Indicadores%20Programas%20PPA%202024-2027/Dados/orgaos.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Código", Int64.Type}, {"Nome", type text}, {"Poder", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Código", "Código Órgão"}, {"Nome", "Nome Órgão"}, {"Nome Simplificado", "Nome Órgão Simplificado"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Renamed Columns","DESENVOLVIMENTO","DESENV.",Replacer.ReplaceText,{"Nome Órgão Simplificado"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","ADMINISTRAÇÃO","ADM.",Replacer.ReplaceText,{"Nome Órgão Simplificado"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1"," DO ESTADO","",Replacer.ReplaceText,{"Nome Órgão Simplificado"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","INFRAESTRUTURA","INFRA.",Replacer.ReplaceText,{"Nome Órgão Simplificado"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído3","ECONOMIA E INDÚSTRIA","ECON. E IND.",Replacer.ReplaceText,{"Nome Órgão Simplificado"})
+				in
+				    #"Valor Substituído4"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

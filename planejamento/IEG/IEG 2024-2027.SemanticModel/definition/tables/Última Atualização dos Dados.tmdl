@@ -1,0 +1,28 @@
+table 'Última Atualização dos Dados'
+	lineageTag: ba7b36c8-7e3f-48ec-98a5-d5cc30e103b6
+	sourceLineageTag: 8f517d63-b89a-46a8-9909-ebc57a015501
+
+	column 'Última Atualização'
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn:ss
+		lineageTag: f39fc656-037f-4b28-9332-71e377aa7295
+		sourceLineageTag: 11e92617-5dc1-43af-b0e9-fa822380a985
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Última Atualização
+
+		variation Variation
+			isDefault
+			relationship: eb941daa-d62a-4b8c-8a88-f14389d161f3
+			defaultHierarchy: LocalDateTable_a6df3193-7635-483e-94f4-9f1d4e681fdd.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = User
+
+	partition 'Última Atualização dos Dados' = entity
+		mode: directQuery
+		source
+			entityName: Última Atualização dos Dados
+			expressionSource: 'DirectQuery para AS – Plano Plurianual 2024-2027'
+
+	annotation PBI_ResultType = Exception
+

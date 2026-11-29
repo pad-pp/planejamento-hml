@@ -1,0 +1,48 @@
+table 'Produto Programa'
+	lineageTag: c8242c8f-a064-419c-aa19-1d2ac3ec41dd
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: bbddfa38-987f-4dd4-985f-f8509bf2706e
+		summarizeBy: sum
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: d4320f95-86f4-4f0e-9528-ff001a7fa39c
+		summarizeBy: sum
+		sourceColumn: Código Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: db18258a-21aa-4a02-a630-2b9dd9c6ce8d
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = User
+
+	partition 'Produto Programa' = m
+		mode: import
+		source =
+				let
+				    Fonte = #"Arquivo Indicadores",
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"Código Programa", "Código Produto", "Status Produto", "Mês Apuração"}),
+				    #"Ano Inserido" = Table.AddColumn(#"Outras Colunas Removidas", "Ano", each Date.Year([Mês Apuração]), Int64.Type),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Ano Inserido", each ([Status Produto] = "Ativo")),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"Mês Apuração", "Status Produto"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas"),
+				    #"Filtrar Indicadores Resultado" = Table.SelectRows(#"Duplicatas Removidas", each [Código Produto] <> null and [Código Produto] <> "")
+				in
+				    #"Filtrar Indicadores Resultado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

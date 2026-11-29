@@ -1,0 +1,56 @@
+table 'Objetivos Estratégicos'
+	lineageTag: 8e4613f8-f2e2-4390-811b-1210b9d8c159
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 329a96c1-95ea-4d42-925d-27e0c2b031dc
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código
+		dataType: int64
+		formatString: 0
+		lineageTag: ee8afb74-e2f1-4c93-bde2-51a0d5343756
+		summarizeBy: none
+		sourceColumn: Código
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: e45919ec-3fd3-4441-939e-f262585dac83
+		summarizeBy: none
+		sourceColumn: Nome
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		lineageTag: b518d856-335c-41b3-ae30-42645b17db2f
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Objetivos Estratégicos' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("6wulhtcapyqe5g3tfjv5bptbuq-nsqjr4bfylle3iuxivsibrhwgq.datawarehouse.fabric.microsoft.com", "pad_pp_modelo_semantico"),
+				    df = Fonte{[Schema="dbo",Item="v_objetivo_estrategico"]}[Data]
+				in
+				    df
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

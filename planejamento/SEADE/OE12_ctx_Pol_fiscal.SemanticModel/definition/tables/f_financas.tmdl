@@ -1,0 +1,828 @@
+table f_financas
+	lineageTag: 8062115c-a79c-4ff1-96b3-71d19c9660b9
+
+	measure 'Estado de São Paulo' =
+			
+			VAR esp_rc_to = CALCULATE(SUM(f_financas[rc_to]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_hab_m = CALCULATE(SUM(f_pop_nv[n_pessoas]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_tr_ca = CALCULATE(SUM(f_financas[tr_ca]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_tr_co = CALCULATE(SUM(f_financas[tr_co]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_op_cr = CALCULATE(SUM(f_financas[op_cr]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_tr_to = esp_tr_co + esp_tr_ca
+			VAR esp_im_pt = CALCULATE(SUM(f_financas[im_pt]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_im_ss = CALCULATE(SUM(f_financas[im_ss]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_im_tb = CALCULATE(SUM(f_financas[im_tb]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_cp_fp = CALCULATE(SUM(f_financas[cp_fp]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_cp_cm = CALCULATE(SUM(f_financas[cp_cm]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_cp_va = CALCULATE(SUM(f_financas[cp_va]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_rm_pr = CALCULATE([soma_rm_pr],ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_rm_to = CALCULATE(SUM(f_financas[rm_to]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_rm_cp = CALCULATE([soma_rm_cp],ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_tr_rn = CALCULATE(SUM(f_financas[tr_rn]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_tr_cf = CALCULATE(SUM(f_financas[tr_cf]),ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR esp_im_pt_rc = DIVIDE(esp_im_pt, esp_rc_to, BLANK())*100
+			VAR esp_im_pt_pc = DIVIDE(esp_im_pt, esp_hab_m, BLANK())
+			VAR esp_im_ss_rc = DIVIDE(esp_im_ss, esp_rc_to, BLANK())*100
+			VAR esp_im_ss_pc = DIVIDE(esp_im_ss, esp_hab_m, BLANK())
+			VAR esp_im_tb_rc = DIVIDE(esp_im_tb, esp_rc_to, BLANK())*100
+			VAR esp_im_tb_pc = DIVIDE(esp_im_tb, esp_hab_m, BLANK())
+			VAR esp_cp_fp_rc = DIVIDE(esp_cp_fp, esp_rc_to, BLANK())*100
+			VAR esp_cp_fp_pc = DIVIDE(esp_cp_fp, esp_hab_m, BLANK())
+			VAR esp_cp_cm_rc = DIVIDE(esp_cp_cm, esp_rc_to, BLANK())*100
+			VAR esp_cp_cm_pc = DIVIDE(esp_cp_cm, esp_hab_m, BLANK())
+			VAR esp_cp_va_rc = DIVIDE(esp_cp_va, esp_rc_to, BLANK())*100
+			VAR esp_cp_va_pc = DIVIDE(esp_cp_va, esp_hab_m, BLANK())
+			VAR esp_op_cr_rt = DIVIDE(esp_op_cr, esp_rm_to, BLANK())*100
+			VAR esp_op_cr_pc = DIVIDE(esp_op_cr, esp_hab_m, BLANK())
+			VAR esp_rm_pr_rt = DIVIDE(esp_rm_pr, esp_rm_to, BLANK())*100
+			VAR esp_rm_pr_pc = DIVIDE(esp_rm_pr, esp_hab_m, BLANK())
+			VAR esp_rm_to_pc = DIVIDE(esp_rm_to, esp_hab_m, BLANK())
+			VAR esp_rm_cp_rc = DIVIDE(esp_rm_cp, esp_rc_to, BLANK())*100
+			VAR esp_rm_cp_pc = DIVIDE(esp_rm_cp, esp_hab_m, BLANK())
+			VAR esp_tr_rn_rc = DIVIDE(esp_tr_rn, esp_rc_to, BLANK())*100
+			VAR esp_tr_rn_pc = DIVIDE(esp_tr_rn, esp_hab_m, BLANK())
+			VAR esp_tr_cf_rc = DIVIDE(esp_tr_cf, esp_rc_to, BLANK())*100
+			VAR esp_tr_cf_pc = DIVIDE(esp_tr_cf, esp_hab_m, BLANK())
+			VAR esp_tr_to_rt = DIVIDE(esp_tr_to, esp_rm_to, BLANK())*100
+			VAR esp_tr_co_rc = DIVIDE(esp_tr_co, esp_rc_to, BLANK())*100
+			VAR esp_tr_co_pc = DIVIDE(esp_tr_co, esp_hab_m, BLANK())
+			VAR esp_tr_to_pc = DIVIDE(esp_tr_to, esp_hab_m, BLANK())
+			RETURN
+			SWITCH(FILTERS('Variáveis'[Variáveis Campos]),
+			"'f_financas'[raz_im_pt_rc]",esp_im_pt_rc,
+			"'f_financas'[raz_im_pt_pc]",esp_im_pt_pc,
+			"'f_financas'[raz_im_ss_rc]",esp_im_ss_rc,
+			"'f_financas'[raz_im_ss_pc]",esp_im_ss_pc,
+			"'f_financas'[raz_im_tb_rc]",esp_im_tb_rc,
+			"'f_financas'[raz_im_tb_pc]",esp_im_tb_pc,
+			"'f_financas'[raz_cp_fp_rc]",esp_cp_fp_rc,
+			"'f_financas'[raz_cp_fp_pc]",esp_cp_fp_pc,
+			"'f_financas'[raz_cp_cm_rc]",esp_cp_cm_rc,
+			"'f_financas'[raz_cp_cm_pc]",esp_cp_cm_pc,
+			"'f_financas'[raz_cp_va_rc]",esp_cp_va_rc,
+			"'f_financas'[raz_cp_va_pc]",esp_cp_va_pc,
+			"'f_financas'[raz_op_cr_rt]",esp_op_cr_rt,
+			"'f_financas'[raz_op_cr_pc]",esp_op_cr_pc,
+			"'f_financas'[raz_rm_pr_rt]",esp_rm_pr_rt,
+			"'f_financas'[raz_rm_pr_pc]",esp_rm_pr_pc,
+			"'f_financas'[raz_rm_to_pc]",esp_rm_to_pc,
+			"'f_financas'[raz_rm_cp_rc]",esp_rm_cp_rc,
+			"'f_financas'[raz_rm_cp_pc]",esp_rm_cp_pc,
+			"'f_financas'[raz_tr_rn_rc]",esp_tr_rn_rc,
+			"'f_financas'[raz_tr_rn_pc]",esp_tr_rn_pc,
+			"'f_financas'[raz_tr_cf_rc]",esp_tr_cf_rc,
+			"'f_financas'[raz_tr_cf_pc]",esp_tr_cf_pc,
+			"'f_financas'[raz_tr_to_rt]",esp_tr_to_rt,
+			"'f_financas'[raz_tr_co_rc]",esp_tr_co_rc,
+			"'f_financas'[raz_tr_co_pc]",esp_tr_co_pc,
+			"'f_financas'[raz_tr_to_pc]",esp_tr_to_pc,
+			9999999999)
+		formatString: #,0.00
+		lineageTag: ea6c442a-2c9e-4387-af24-6b6055a93af9
+
+	measure 'Área selecionada' =
+			SWITCH(FILTERS('Variáveis'[Variáveis Campos]),
+			"'f_financas'[soma_im_pt]",[soma_im_pt],
+			"'f_financas'[raz_im_pt_rc]",[raz_im_pt_rc],
+			"'f_financas'[raz_im_pt_pc]",[raz_im_pt_pc],
+			"'f_financas'[soma_im_ss]",[soma_im_ss],
+			"'f_financas'[raz_im_ss_rc]",[raz_im_ss_rc],
+			"'f_financas'[raz_im_ss_pc]",[raz_im_ss_pc],
+			"'f_financas'[soma_im_tb]",[soma_im_tb],
+			"'f_financas'[raz_im_tb_rc]",[raz_im_tb_rc],
+			"'f_financas'[raz_im_tb_pc]",[raz_im_tb_pc],
+			"'f_financas'[soma_cp_fp]",[soma_cp_fp],
+			"'f_financas'[raz_cp_fp_rc]",[raz_cp_fp_rc],
+			"'f_financas'[raz_cp_fp_pc]",[raz_cp_fp_pc],
+			"'f_financas'[soma_cp_cm]",[soma_cp_cm],
+			"'f_financas'[raz_cp_cm_rc]",[raz_cp_cm_rc],
+			"'f_financas'[raz_cp_cm_pc]",[raz_cp_cm_pc],
+			"'f_financas'[soma_cp_va]",[soma_cp_va],
+			"'f_financas'[raz_cp_va_rc]",[raz_cp_va_rc],
+			"'f_financas'[raz_cp_va_pc]",[raz_cp_va_pc],
+			"'f_financas'[raz_op_cr_rt]",[raz_op_cr_rt],
+			"'f_financas'[raz_op_cr_pc]",[raz_op_cr_pc],
+			"'f_financas'[soma_rm_pr]",[soma_rm_pr],
+			"'f_financas'[raz_rm_pr_rt]",[raz_rm_pr_rt],
+			"'f_financas'[raz_rm_pr_pc]",[raz_rm_pr_pc],
+			"'f_financas'[soma_rm_to]",[soma_rm_to],
+			"'f_financas'[raz_rm_to_pc]",[raz_rm_to_pc],
+			"'f_financas'[soma_rm_cp]",[soma_rm_cp],
+			"'f_financas'[raz_rm_cp_rc]",[raz_rm_cp_rc],
+			"'f_financas'[raz_rm_cp_pc]",[raz_rm_cp_pc],
+			"'f_financas'[soma_tr_rn]",[soma_tr_rn],
+			"'f_financas'[raz_tr_rn_rc]",[raz_tr_rn_rc],
+			"'f_financas'[raz_tr_rn_pc]",[raz_tr_rn_pc],
+			"'f_financas'[soma_tr_cf]",[soma_tr_cf],
+			"'f_financas'[raz_tr_cf_rc]",[raz_tr_cf_rc],
+			"'f_financas'[raz_tr_cf_pc]",[raz_tr_cf_pc],
+			"'f_financas'[raz_tr_to_rt]",[raz_tr_to_rt],
+			"'f_financas'[soma_tr_co]",[soma_tr_co],
+			"'f_financas'[raz_tr_co_rc]",[raz_tr_co_rc],
+			"'f_financas'[raz_tr_co_pc]",[raz_tr_co_pc],
+			"'f_financas'[raz_tr_to_pc]",[raz_tr_to_pc],
+			9999999999)
+		formatString: #,0.00
+		lineageTag: 3e216745-cb57-4915-b432-76621c58ea9b
+
+	measure graf_minimo =
+			
+			VAR Selecionado = ISFILTERED(d_muni_ppa[no_muni])
+			VAR mi_im_pt = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_im_pt]),[Menor])
+			VAR mi_im_pt_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_im_pt_rc]),[Menor])
+			VAR mi_im_pt_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_im_pt_pc]),[Menor])
+			VAR mi_im_ss = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_im_ss]),[Menor])
+			VAR mi_im_ss_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_im_ss_rc]),[Menor])
+			VAR mi_im_ss_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_im_ss_pc]),[Menor])
+			VAR mi_im_tb = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_im_tb]),[Menor])
+			VAR mi_im_tb_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_im_tb_rc]),[Menor])
+			VAR mi_im_tb_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_im_tb_pc]),[Menor])
+			VAR mi_cp_fp = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_cp_fp]),[Menor])
+			VAR mi_cp_fp_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_cp_fp_rc]),[Menor])
+			VAR mi_cp_fp_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_cp_fp_pc]),[Menor])
+			VAR mi_cp_cm = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_cp_cm]),[Menor])
+			VAR mi_cp_cm_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_cp_cm_rc]),[Menor])
+			VAR mi_cp_cm_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_cp_cm_pc]),[Menor])
+			VAR mi_cp_va = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_cp_va]),[Menor])
+			VAR mi_cp_va_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_cp_va_rc]),[Menor])
+			VAR mi_cp_va_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_cp_va_pc]),[Menor])
+			VAR mi_op_cr_rt = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_op_cr_rt]),[Menor])
+			VAR mi_op_cr_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_op_cr_pc]),[Menor])
+			VAR mi_rm_pr = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_rm_pr]),[Menor])
+			VAR mi_rm_pr_rt = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_rm_pr_rt]),[Menor])
+			VAR mi_rm_pr_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_rm_pr_pc]),[Menor])
+			VAR mi_rm_to = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_rm_to]),[Menor])
+			VAR mi_rm_to_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_rm_to_pc]),[Menor])
+			VAR mi_rm_cp = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_rm_cp]),[Menor])
+			VAR mi_rm_cp_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_rm_cp_rc]),[Menor])
+			VAR mi_rm_cp_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_rm_cp_pc]),[Menor])
+			VAR mi_tr_rn = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_tr_rn]),[Menor])
+			VAR mi_tr_rn_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_tr_rn_rc]),[Menor])
+			VAR mi_tr_rn_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_tr_rn_pc]),[Menor])
+			VAR mi_tr_cf = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_tr_cf]),[Menor])
+			VAR mi_tr_cf_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_tr_cf_rc]),[Menor])
+			VAR mi_tr_cf_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_tr_cf_pc]),[Menor])
+			VAR mi_tr_to_rt = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_tr_to_rt]),[Menor])
+			VAR mi_tr_co = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[soma_tr_co]),[Menor])
+			VAR mi_tr_co_rc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_tr_co_rc]),[Menor])
+			VAR mi_tr_co_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_tr_co_pc]),[Menor])
+			VAR mi_tr_to_pc = MINX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Menor",'f_financas'[raz_tr_to_pc]),[Menor])
+			RETURN
+			IF(Selecionado," ",SWITCH(FILTERS('Variáveis'[Variáveis Campos]),
+			"'f_financas'[soma_im_pt]",mi_im_pt,
+			"'f_financas'[raz_im_pt_rc]",mi_im_pt_rc,
+			"'f_financas'[raz_im_pt_pc]",mi_im_pt_pc,
+			"'f_financas'[soma_im_ss]",mi_im_ss,
+			"'f_financas'[raz_im_ss_rc]",mi_im_ss_rc,
+			"'f_financas'[raz_im_ss_pc]",mi_im_ss_pc,
+			"'f_financas'[soma_im_tb]",mi_im_tb,
+			"'f_financas'[raz_im_tb_rc]",mi_im_tb_rc,
+			"'f_financas'[raz_im_tb_pc]",mi_im_tb_pc,
+			"'f_financas'[soma_cp_fp]",mi_cp_fp,
+			"'f_financas'[raz_cp_fp_rc]",mi_cp_fp_rc,
+			"'f_financas'[raz_cp_fp_pc]",mi_cp_fp_pc,
+			"'f_financas'[soma_cp_cm]",mi_cp_cm,
+			"'f_financas'[raz_cp_cm_rc]",mi_cp_cm_rc,
+			"'f_financas'[raz_cp_cm_pc]",mi_cp_cm_pc,
+			"'f_financas'[soma_cp_va]",mi_cp_va,
+			"'f_financas'[raz_cp_va_rc]",mi_cp_va_rc,
+			"'f_financas'[raz_cp_va_pc]",mi_cp_va_pc,
+			"'f_financas'[raz_op_cr_rt]",mi_op_cr_rt,
+			"'f_financas'[raz_op_cr_pc]",mi_op_cr_pc,
+			"'f_financas'[soma_rm_pr]",mi_rm_pr,
+			"'f_financas'[raz_rm_pr_rt]",mi_rm_pr_rt,
+			"'f_financas'[raz_rm_pr_pc]",mi_rm_pr_pc,
+			"'f_financas'[soma_rm_to]",mi_rm_to,
+			"'f_financas'[raz_rm_to_pc]",mi_rm_to_pc,
+			"'f_financas'[soma_rm_cp]",mi_rm_cp,
+			"'f_financas'[raz_rm_cp_rc]",mi_rm_cp_rc,
+			"'f_financas'[raz_rm_cp_pc]",mi_rm_cp_pc,
+			"'f_financas'[soma_tr_rn]",mi_tr_rn,
+			"'f_financas'[raz_tr_rn_rc]",mi_tr_rn_rc,
+			"'f_financas'[raz_tr_rn_pc]",mi_tr_rn_pc,
+			"'f_financas'[soma_tr_cf]",mi_tr_cf,
+			"'f_financas'[raz_tr_cf_rc]",mi_tr_cf_rc,
+			"'f_financas'[raz_tr_cf_pc]",mi_tr_cf_pc,
+			"'f_financas'[raz_tr_to_rt]",mi_tr_to_rt,
+			"'f_financas'[soma_tr_co]",mi_tr_co,
+			"'f_financas'[raz_tr_co_rc]",mi_tr_co_rc,
+			"'f_financas'[raz_tr_co_pc]",mi_tr_co_pc,
+			"'f_financas'[raz_tr_to_pc]",mi_tr_to_pc,
+			BLANK()))
+		lineageTag: 40486c6b-8fbb-4e9e-951c-5eedf53bcbca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure graf_maximo =
+			
+			VAR ma_im_pt = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_im_pt]),[Maior])
+			VAR ma_im_pt_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_im_pt_rc]),[Maior])
+			VAR ma_im_pt_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_im_pt_pc]),[Maior])
+			VAR ma_im_ss = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_im_ss]),[Maior])
+			VAR ma_im_ss_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_im_ss_rc]),[Maior])
+			VAR ma_im_ss_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_im_ss_pc]),[Maior])
+			VAR ma_im_tb = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_im_tb]),[Maior])
+			VAR ma_im_tb_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_im_tb_rc]),[Maior])
+			VAR ma_im_tb_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_im_tb_pc]),[Maior])
+			VAR ma_cp_fp = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_cp_fp]),[Maior])
+			VAR ma_cp_fp_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_cp_fp_rc]),[Maior])
+			VAR ma_cp_fp_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_cp_fp_pc]),[Maior])
+			VAR ma_cp_cm = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_cp_cm]),[Maior])
+			VAR ma_cp_cm_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_cp_cm_rc]),[Maior])
+			VAR ma_cp_cm_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_cp_cm_pc]),[Maior])
+			VAR ma_cp_va = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_cp_va]),[Maior])
+			VAR ma_cp_va_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_cp_va_rc]),[Maior])
+			VAR ma_cp_va_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_cp_va_pc]),[Maior])
+			VAR ma_op_cr_rt = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_op_cr_rt]),[Maior])
+			VAR ma_op_cr_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_op_cr_pc]),[Maior])
+			VAR ma_rm_pr = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_rm_pr]),[Maior])
+			VAR ma_rm_pr_rt = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_rm_pr_rt]),[Maior])
+			VAR ma_rm_pr_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_rm_pr_pc]),[Maior])
+			VAR ma_rm_to = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_rm_to]),[Maior])
+			VAR ma_rm_to_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_rm_to_pc]),[Maior])
+			VAR ma_rm_cp = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_rm_cp]),[Maior])
+			VAR ma_rm_cp_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_rm_cp_rc]),[Maior])
+			VAR ma_rm_cp_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_rm_cp_pc]),[Maior])
+			VAR ma_tr_rn = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_tr_rn]),[Maior])
+			VAR ma_tr_rn_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_tr_rn_rc]),[Maior])
+			VAR ma_tr_rn_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_tr_rn_pc]),[Maior])
+			VAR ma_tr_cf = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_tr_cf]),[Maior])
+			VAR ma_tr_cf_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_tr_cf_rc]),[Maior])
+			VAR ma_tr_cf_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_tr_cf_pc]),[Maior])
+			VAR ma_tr_to_rt = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_tr_to_rt]),[Maior])
+			VAR ma_tr_co = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[soma_tr_co]),[Maior])
+			VAR ma_tr_co_rc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_tr_co_rc]),[Maior])
+			VAR ma_tr_co_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_tr_co_pc]),[Maior])
+			VAR ma_tr_to_pc = MAXX(SUMMARIZE(f_financas,f_financas[dt_an],f_financas[cd_ibge7],"Maior",'f_financas'[raz_tr_to_pc]),[Maior])
+			RETURN
+			SWITCH(FILTERS('Variáveis'[Variáveis Campos]),
+			"'f_financas'[soma_im_pt]",ma_im_pt,
+			"'f_financas'[raz_im_pt_rc]",ma_im_pt_rc,
+			"'f_financas'[raz_im_pt_pc]",ma_im_pt_pc,
+			"'f_financas'[soma_im_ss]",ma_im_ss,
+			"'f_financas'[raz_im_ss_rc]",ma_im_ss_rc,
+			"'f_financas'[raz_im_ss_pc]",ma_im_ss_pc,
+			"'f_financas'[soma_im_tb]",ma_im_tb,
+			"'f_financas'[raz_im_tb_rc]",ma_im_tb_rc,
+			"'f_financas'[raz_im_tb_pc]",ma_im_tb_pc,
+			"'f_financas'[soma_cp_fp]",ma_cp_fp,
+			"'f_financas'[raz_cp_fp_rc]",ma_cp_fp_rc,
+			"'f_financas'[raz_cp_fp_pc]",ma_cp_fp_pc,
+			"'f_financas'[soma_cp_cm]",ma_cp_cm,
+			"'f_financas'[raz_cp_cm_rc]",ma_cp_cm_rc,
+			"'f_financas'[raz_cp_cm_pc]",ma_cp_cm_pc,
+			"'f_financas'[soma_cp_va]",ma_cp_va,
+			"'f_financas'[raz_cp_va_rc]",ma_cp_va_rc,
+			"'f_financas'[raz_cp_va_pc]",ma_cp_va_pc,
+			"'f_financas'[raz_op_cr_rt]",ma_op_cr_rt,
+			"'f_financas'[raz_op_cr_pc]",ma_op_cr_pc,
+			"'f_financas'[soma_rm_pr]",ma_rm_pr,
+			"'f_financas'[raz_rm_pr_rt]",ma_rm_pr_rt,
+			"'f_financas'[raz_rm_pr_pc]",ma_rm_pr_pc,
+			"'f_financas'[soma_rm_to]",ma_rm_to,
+			"'f_financas'[raz_rm_to_pc]",ma_rm_to_pc,
+			"'f_financas'[soma_rm_cp]",ma_rm_cp,
+			"'f_financas'[raz_rm_cp_rc]",ma_rm_cp_rc,
+			"'f_financas'[raz_rm_cp_pc]",ma_rm_cp_pc,
+			"'f_financas'[soma_tr_rn]",ma_tr_rn,
+			"'f_financas'[raz_tr_rn_rc]",ma_tr_rn_rc,
+			"'f_financas'[raz_tr_rn_pc]",ma_tr_rn_pc,
+			"'f_financas'[soma_tr_cf]",ma_tr_cf,
+			"'f_financas'[raz_tr_cf_rc]",ma_tr_cf_rc,
+			"'f_financas'[raz_tr_cf_pc]",ma_tr_cf_pc,
+			"'f_financas'[raz_tr_to_rt]",ma_tr_to_rt,
+			"'f_financas'[soma_tr_co]",ma_tr_co,
+			"'f_financas'[raz_tr_co_rc]",ma_tr_co_rc,
+			"'f_financas'[raz_tr_co_pc]",ma_tr_co_pc,
+			"'f_financas'[raz_tr_to_pc]",ma_tr_to_pc,
+			BLANK())
+		formatString: #,0.00
+		lineageTag: 3f973652-0396-402e-8fa9-a0e1c8f34e1a
+
+	measure soma_im_pt = SUM(f_financas[im_pt])
+		lineageTag: 449e5a73-105e-463b-beea-6d10436d6671
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_im_tb = SUM(f_financas[im_tb])
+		lineageTag: 5a9a657b-2ef9-4a86-bfb8-61a597ad920a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_im_ss = SUM(f_financas[im_ss])
+		lineageTag: bd12c12d-d8c1-4337-93ab-887abb68d9fe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_cp_fp = SUM(f_financas[cp_fp])
+		lineageTag: 51625e7c-33ef-43f3-9de7-212dfd81cdd8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_cp_cm = SUM(f_financas[cp_cm])
+		lineageTag: 08bc8697-a67f-410c-82d0-f3d19fb2f7a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_cp_va = SUM(f_financas[cp_va])
+		lineageTag: 3ac58ef6-013f-4dc5-b600-c84185fcdc81
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_rm_pr =
+			SUM(f_financas[im_to])+
+			             SUM(f_financas[tx_to])+
+			             SUM(f_financas[co_me])+
+			             SUM(f_financas[re_ct])+
+			             SUM(f_financas[re_pa])+
+			             SUM(f_financas[re_ag])+
+			             SUM(f_financas[re_in])+
+			             SUM(f_financas[re_se])+
+			             SUM(f_financas[rc_ou])+
+			             SUM(f_financas[al_be])+
+			             SUM(f_financas[am_em])+
+			             SUM(f_financas[ca_ou])
+		lineageTag: a0f5a144-5169-433e-b212-6ed91b326bed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_rm_to = SUM(f_financas[rm_to])
+		lineageTag: b0a542b3-a127-41c0-ae7a-e3dfa368c700
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_rm_cp =
+			SUM(f_financas[im_to])+
+			             SUM(f_financas[tx_to])+
+			             SUM(f_financas[co_me])+
+			             SUM(f_financas[re_ct])+
+			             SUM(f_financas[re_pa])+
+			             SUM(f_financas[re_ag])+
+			             SUM(f_financas[re_in])+
+			             SUM(f_financas[re_se])+
+			             SUM(f_financas[rc_ou])
+		lineageTag: 01d513b8-eaae-44f0-b742-c4b3b295f9be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_tr_rn = SUM(f_financas[tr_rn])
+		lineageTag: 85754ff2-b2eb-4733-aedf-2ebd7b6ef33c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_tr_cf = SUM(f_financas[tr_cf])
+		lineageTag: 7facc606-34b0-46f9-8068-b45a1efa01b0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_tr_co = SUM(f_financas[tr_co])
+		lineageTag: 920d6d7e-b7fc-4205-a583-b014adc26214
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_rc_to = SUM(f_financas[rc_to])
+		lineageTag: 7633a944-4037-4e25-a7cb-9f757d4d2427
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_im_pt_pc = DIVIDE([soma_im_pt],[soma_hab_nv],BLANK())
+		lineageTag: fb30ba29-b09a-45d2-8fd2-fe4ca11a1e6b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_im_ss_rc = DIVIDE([soma_im_ss],[soma_rc_to],BLANK())*100
+		lineageTag: 5443857a-1811-44bd-83b6-660051dd79d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_im_ss_pc = DIVIDE([soma_im_ss],[soma_hab_nv],BLANK())
+		lineageTag: 834c604f-5fc5-4cb8-a9c1-a1e30f6bbdfb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_im_tb_pc = DIVIDE([soma_im_tb],[soma_hab_nv],BLANK())
+		lineageTag: 60c19712-bc07-4392-a0e8-9aab03303b58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_im_tb_rc = DIVIDE([soma_im_tb],[soma_rc_to],BLANK())*100
+		lineageTag: d6d62418-278f-42e6-a606-29bc4ce28c7f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_cp_fp_rc = DIVIDE([soma_cp_fp],[soma_rc_to],BLANK())*100
+		lineageTag: eaa5168e-60de-4fe9-adaf-bcd3683d7e73
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_cp_cm_rc = DIVIDE([soma_cp_cm],[soma_rc_to],BLANK())*100
+		lineageTag: fd9e3473-ad54-4593-89b0-24b036e9c9b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_cp_va_rc = DIVIDE([soma_cp_va],[soma_rc_to],BLANK())*100
+		lineageTag: 5b142c71-800c-4574-8e36-006ba8c9855f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_rm_cp_rc = DIVIDE([soma_rm_cp],[soma_rc_to],BLANK())*100
+		lineageTag: 0e8f5b68-fec8-41aa-a241-719ad9793155
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_tr_rn_rc = DIVIDE([soma_tr_rn],[soma_rc_to],BLANK())*100
+		lineageTag: 0e46dcbb-8d54-4c90-98a3-53249e6f5720
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_tr_co_rc = DIVIDE([soma_tr_co],[soma_rc_to],BLANK())*100
+		lineageTag: 870c2632-da1a-40b3-abe4-88764da37552
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_tr_cf_rc = DIVIDE([soma_tr_cf],[soma_rc_to],BLANK())*100
+		lineageTag: fc19b57a-0d63-4d2a-b4c7-d40b62b254d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_tr_ca = SUM(f_financas[tr_ca])
+		lineageTag: 8f0b70cf-5904-422f-bfd7-390f490de082
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_tr_to = [soma_tr_co]+[soma_tr_ca]
+		lineageTag: f88f45a6-1425-4791-9d0f-2dfcb238bc2b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_tr_to_pc = DIVIDE([soma_tr_to],[soma_hab_nv],BLANK())
+		lineageTag: 4bc33641-6cdb-4c58-8948-b686e2de3650
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_tr_co_pc = DIVIDE([soma_tr_co],[soma_hab_nv],BLANK())
+		lineageTag: 83302cb4-83aa-4cb2-a5e9-37a1937a4261
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_tr_cf_pc = DIVIDE([soma_tr_cf],[soma_hab_nv],BLANK())
+		lineageTag: b9701efe-acd2-4e9a-baaa-f1f5829ae256
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_tr_rn_pc = DIVIDE([soma_tr_rn],[soma_hab_nv],BLANK())
+		lineageTag: d61d0b80-4439-4b39-ae0b-0678017aa394
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_rm_cp_pc = DIVIDE([soma_rm_cp],[soma_hab_nv],BLANK())
+		lineageTag: ca975153-0c4f-4344-9dda-55bfbe2743f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_rm_to_pc = DIVIDE([soma_rm_to],[soma_hab_nv],BLANK())
+		lineageTag: 6df74da0-4767-429d-bafb-34e36e51752b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_rm_pr_pc = DIVIDE([soma_rm_pr],[soma_hab_nv],BLANK())
+		lineageTag: 830c29f1-c477-4fad-a142-086576d5407d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure soma_op_cr = SUM(f_financas[op_cr])
+		lineageTag: 9bdc1829-7292-4d52-b756-f0b3dcd32e8f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_op_cr_pc = TRUNC(DIVIDE([soma_op_cr],[soma_hab_nv],BLANK()),2)
+		formatString: 0.00
+		lineageTag: 4acdf7c9-3e6b-4f08-a510-8307b03f6490
+
+	measure raz_op_cr_rt = DIVIDE([soma_op_cr],[soma_rm_to],BLANK())*100
+		lineageTag: 33a99518-87ce-4056-8283-f01970e7c0f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_rm_pr_rt = DIVIDE([soma_rm_pr],[soma_rm_to],BLANK())*100
+		lineageTag: 0281c663-aac5-4cab-928f-75ecf768ae4c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_tr_to_rt = DIVIDE([soma_tr_to],[soma_rm_to],BLANK())*100
+		lineageTag: c81cfe28-1f6d-4658-a000-fe69db6218f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_cp_cm_pc = DIVIDE([soma_cp_cm],[soma_hab_nv],BLANK())
+		lineageTag: 93b7dacb-a1cb-495d-b138-849a5957cfb1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_cp_fp_pc = DIVIDE([soma_cp_fp],[soma_hab_nv],BLANK())
+		lineageTag: 8fa6c4da-2700-412c-a346-831e98dd5a3e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_cp_va_pc = DIVIDE([soma_cp_va],[soma_hab_nv],BLANK())
+		lineageTag: 9cfbb79e-6881-4e40-bedc-ce3bf63f8158
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure raz_im_pt_rc = DIVIDE([soma_im_pt],[soma_rc_to],BLANK())*100
+		lineageTag: 8a33255c-73f0-405e-99e5-5ccf34c488ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dt_an
+		dataType: string
+		lineageTag: 1c9ef03a-e851-4d30-a0e9-b3dcd04728ab
+		summarizeBy: none
+		sourceColumn: dt_an
+
+		annotation SummarizationSetBy = Automatic
+
+	column cd_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: f32a4c31-55ac-4829-97c7-7543418fcb86
+		summarizeBy: none
+		sourceColumn: cd_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column rm_to
+		dataType: double
+		lineageTag: b8e1ca24-da8f-4cad-908e-96a9078b91bf
+		summarizeBy: sum
+		sourceColumn: rm_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column al_be
+		dataType: decimal
+		lineageTag: 52d0ac08-a4b7-4208-b880-d091b5b7acb9
+		summarizeBy: sum
+		sourceColumn: al_be
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column am_em
+		dataType: decimal
+		lineageTag: d6731a5e-bbf6-4045-9767-753aa8ec0f97
+		summarizeBy: sum
+		sourceColumn: am_em
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column co_me
+		dataType: decimal
+		lineageTag: 289840fe-775e-45f0-94a4-8f68bb3c012f
+		summarizeBy: sum
+		sourceColumn: co_me
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cp_fp
+		dataType: decimal
+		lineageTag: 0192f6cb-1de8-4c64-bc7d-ef436d060f95
+		summarizeBy: sum
+		sourceColumn: cp_fp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cp_cm
+		dataType: decimal
+		lineageTag: ade388c3-c102-49f2-91d2-fd1658843af9
+		summarizeBy: sum
+		sourceColumn: cp_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cp_va
+		dataType: decimal
+		lineageTag: 4e0ab0c4-ca43-4b8d-8221-1ba2c538d71a
+		summarizeBy: sum
+		sourceColumn: cp_va
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column im_to
+		dataType: decimal
+		lineageTag: 42d5446a-4414-47ed-a0be-91dd2225e6ec
+		summarizeBy: sum
+		sourceColumn: im_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column im_pt
+		dataType: decimal
+		lineageTag: 728421c0-17f3-47fe-b085-7dcf9bd67418
+		summarizeBy: sum
+		sourceColumn: im_pt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column im_ss
+		dataType: decimal
+		lineageTag: 6aec614e-6427-4888-9b0a-4f835901d538
+		summarizeBy: sum
+		sourceColumn: im_ss
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column im_tb
+		dataType: decimal
+		lineageTag: 158921c2-7535-440b-a041-daaf3c639aad
+		summarizeBy: sum
+		sourceColumn: im_tb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column op_cr
+		dataType: decimal
+		formatString: 0.000
+		lineageTag: 51f7ee1a-49eb-4813-8b26-5a138110ee3c
+		summarizeBy: sum
+		sourceColumn: op_cr
+
+		annotation SummarizationSetBy = Automatic
+
+	column rc_ou
+		dataType: decimal
+		lineageTag: 29064a94-1e61-414b-b22b-0baa1ad4316e
+		summarizeBy: sum
+		sourceColumn: rc_ou
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ca_ou
+		dataType: decimal
+		lineageTag: 29cea7a0-cc14-4acc-94db-fa665d26cbde
+		summarizeBy: sum
+		sourceColumn: ca_ou
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column re_ag
+		dataType: decimal
+		lineageTag: a3bc123f-d0cc-463b-a21a-0faf1c66cf41
+		summarizeBy: sum
+		sourceColumn: re_ag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column re_ct
+		dataType: decimal
+		lineageTag: 14fb5eff-4a9c-4995-b9b9-67139a161069
+		summarizeBy: sum
+		sourceColumn: re_ct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column re_se
+		dataType: decimal
+		lineageTag: e75218a0-876d-42db-a68f-4a10811e34c8
+		summarizeBy: sum
+		sourceColumn: re_se
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column re_in
+		dataType: decimal
+		lineageTag: ecb6118d-9d7d-4c06-b771-581c5a198c84
+		summarizeBy: sum
+		sourceColumn: re_in
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column re_pa
+		dataType: decimal
+		lineageTag: 39b25680-0e45-446f-8929-37729dae53c7
+		summarizeBy: sum
+		sourceColumn: re_pa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rc_to
+		dataType: decimal
+		lineageTag: 86a9c090-d2f8-4212-b231-4d8774109634
+		summarizeBy: sum
+		sourceColumn: rc_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column re_ca
+		dataType: decimal
+		lineageTag: 0643e2b9-f456-4ec1-b2b3-b63d9d9cc29c
+		summarizeBy: sum
+		sourceColumn: re_ca
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tx_to
+		dataType: decimal
+		lineageTag: 548d9e3c-b6e6-49e8-ab22-1012237cfe07
+		summarizeBy: sum
+		sourceColumn: tx_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tr_cf
+		dataType: decimal
+		lineageTag: 3f72831f-65ef-4a6b-bae7-af5667b20284
+		summarizeBy: sum
+		sourceColumn: tr_cf
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tr_co
+		dataType: decimal
+		lineageTag: a692a89f-cabb-445f-815f-1819d6749838
+		summarizeBy: sum
+		sourceColumn: tr_co
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tr_rn
+		dataType: decimal
+		lineageTag: 33c8b15e-2ae5-4399-b78a-1c84983f0284
+		summarizeBy: sum
+		sourceColumn: tr_rn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tr_ca
+		dataType: decimal
+		lineageTag: f2e9c7b0-166e-435d-85bf-30e85708e8c8
+		summarizeBy: sum
+		sourceColumn: tr_ca
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_financas-2b11f6d1-bfaa-4f13-9dd3-673c1ceff7be = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_12_financa.csv"),[Delimiter=";", Columns=29, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"rm_to", type number}, {"al_be", type number}, {"am_em", type number}, {"co_me", type number}, {"cp_fp", type number}, {"cp_cm", type number}, {"cp_va", type number}, {"im_to", type number}, {"im_pt", type number}, {"im_ss", type number}, {"im_tb", type number}, {"op_cr", type number}, {"rc_ou", type number}, {"ca_ou", type number}, {"re_ag", type number}, {"re_ct", type number}, {"re_se", type number}, {"re_in", type number}, {"re_pa", type number}, {"rc_to", type number}, {"re_ca", type number}, {"tx_to", type number}, {"tr_cf", type number}, {"tr_co", type number}, {"tr_rn", type number}, {"tr_ca", type number}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{""}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Removidas",{{"cd_ibge7", Int64.Type}, {"am_em", Currency.Type}, {"al_be", Currency.Type}, {"co_me", Currency.Type}, {"cp_fp", Currency.Type}, {"cp_cm", Currency.Type}, {"cp_va", Currency.Type}, {"im_to", Currency.Type}, {"im_pt", Currency.Type}, {"im_ss", Currency.Type}, {"im_tb", Currency.Type}, {"op_cr", Currency.Type}, {"rc_ou", Currency.Type}, {"ca_ou", Currency.Type}, {"re_ag", Currency.Type}, {"re_ct", Currency.Type}, {"re_se", Currency.Type}, {"re_in", Currency.Type}, {"re_pa", Currency.Type}, {"rc_to", Currency.Type}, {"re_ca", Currency.Type}, {"tx_to", Currency.Type}, {"tr_cf", Currency.Type}, {"tr_co", Currency.Type}, {"tr_rn", Currency.Type}, {"tr_ca", Currency.Type}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

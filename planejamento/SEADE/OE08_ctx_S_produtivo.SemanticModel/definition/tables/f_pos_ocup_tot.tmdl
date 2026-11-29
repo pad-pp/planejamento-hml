@@ -1,0 +1,55 @@
+table f_pos_ocup_tot
+	lineageTag: d86a14b5-9692-426f-ba16-5e04aba97234
+
+	measure tot_ocupados = SUM(f_pos_ocup_tot[n_pessoas])
+		formatString: #,0
+		lineageTag: 0d0128fc-4dfd-4f24-8193-6dc78bd7b5dc
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: dbad3728-eb89-4f4d-b8e6-e7332b1914ce
+		summarizeBy: none
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 127bc094-fb87-4d73-b1bb-8db90406c99d
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_pos_ocup
+		dataType: string
+		lineageTag: 3c5df21a-74de-431f-abc0-a3be6f93f0e9
+		summarizeBy: none
+		sourceColumn: cat_pos_ocup
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b4e8bfe-3758-4ce4-b765-1da2075ae802
+		summarizeBy: sum
+		sourceColumn: n_pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_pos_ocup_tot = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_08_2_pos_oc.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"cat_pos_ocup", type text}, {"n_pessoas", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([cat_pos_ocup] = "Total de ocupados"))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

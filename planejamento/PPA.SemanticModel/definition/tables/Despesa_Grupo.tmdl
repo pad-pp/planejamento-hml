@@ -1,0 +1,34 @@
+table Despesa_Grupo
+	lineageTag: 48bc266a-0309-41e9-918a-467b7f86fa86
+	sourceLineageTag: [dbo].[Despesa_Grupo]
+
+	column Código_Grupo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c27d11d5-b870-4984-8fc1-3af9bb507550
+		sourceLineageTag: Código_Grupo
+		summarizeBy: sum
+		sourceColumn: Código_Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição_Grupo
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: f3eaa8eb-ab81-4691-b8a0-7ded51003cc7
+		sourceLineageTag: Descrição_Grupo
+		summarizeBy: none
+		sourceColumn: Descrição_Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Despesa_Grupo-9dcea5a2-82a2-4c34-8463-16ac842f7508 = entity
+		mode: directLake
+		source
+			entityName: Despesa_Grupo
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

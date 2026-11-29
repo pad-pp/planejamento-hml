@@ -1,0 +1,173 @@
+table f_obito_infantil_Seade
+	lineageTag: 44633a39-3537-4e90-ae5f-910bff3d9b08
+
+	measure tx_mtdd_inf = IF([tot_nasc_vv_s]=0,BLANK(),[tot_ObInf]/[tot_nasc_vv_s]*1000)
+		formatString: #,0.0
+		lineageTag: 1b4ad668-47d2-41ea-b528-3e69c4e7f62a
+
+	measure tx_mt_in_sp =
+			DIVIDE(CALCULATE(SUM(f_obito_infantil_Seade[qt_cat_inf]),
+			                            ISTEXT('d_muni_ppa'[no_muni]),
+			                            ISTEXT('d_agr_regiao'[no_agr_reg])),
+			                    CALCULATE(SUM(f_nasc_vivo_Seade[n_nv_seade]),
+			                            ISTEXT('d_muni_ppa'[no_muni]),
+			                            ISTEXT('d_agr_regiao'[no_agr_reg])),
+			                        BLANK())*1000
+		lineageTag: 974c91a3-2ff8-45a0-81c6-2f5812e4c2b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure fx_map_Mt_I = ```
+			
+			VAR selec_rg = HASONEFILTER(d_agr_regiao[no_agr_reg])
+			VAR regiao_sel = SELECTEDVALUE(d_agr_regiao[no_agr_reg])
+			RETURN
+			IF(selec_rg,IF(regiao_sel<>BLANK(),
+			                                    IF([tx_mtdd_inf]=0,1,
+			                                        IF(AND([tx_mtdd_inf]>0,[tx_mtdd_inf]<10),2,
+			                                            IF(AND([tx_mtdd_inf]>=10,[tx_mtdd_inf]<15),3,
+			                                                IF(AND([tx_mtdd_inf]>=15,[tx_mtdd_inf]<20),4,
+			                                                    IF([tx_mtdd_inf]>=20,5,BLANK()
+			                                                    )
+			                                                )
+			                                            )
+			                                        )
+			                                    ),
+			                                    IF([tx_mtdd_inf]=0,BLANK(),
+			                                        IF(AND([tx_mtdd_inf]>0,[tx_mtdd_inf]<10),2,
+			                                            IF(AND([tx_mtdd_inf]>=10,[tx_mtdd_inf]<15),3,
+			                                                IF(AND([tx_mtdd_inf]>=15,[tx_mtdd_inf]<20),4,
+			                                                    IF([tx_mtdd_inf]>=20,5,BLANK()
+			                                                    )
+			                                                )
+			                                            )
+			                                        )
+			                                    )
+			                ),
+			            IF([tx_mtdd_inf]=0,1,
+			                IF(AND([tx_mtdd_inf]>0,[tx_mtdd_inf]<10),2,
+			                    IF(AND([tx_mtdd_inf]>=10,[tx_mtdd_inf]<15),3,
+			                        IF(AND([tx_mtdd_inf]>=15,[tx_mtdd_inf]<20),4,
+			                            IF([tx_mtdd_inf]>=20,5,BLANK()
+			                            )
+			                        )
+			                    )
+			                )
+			            )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 2cc9838f-197b-4b5f-8742-c716c17ca773
+
+	measure leg_map_MtI =
+			SWITCH([fx_map_Mt_I],1,"Igual a 0",
+			                            2,"Até 10",
+			                            3,"De 10 a 14,9",
+			                            4,"De 15 a 19,9",
+			                            5,"20 ou mais")
+		lineageTag: fe55e869-8968-433a-93e7-65b92ac6f299
+
+	measure LmInMap_MtI = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Taxa1",
+			                                    [tx_mtdd_inf],
+			                                    "Fx1",
+			                                    [leg_map_MtI]
+			                                    ),[Taxa1]>=0
+			                                ),
+			                        [Taxa1],
+			                        1),
+			                [fx1])
+			            )
+			```
+		lineageTag: a521c51f-030a-47a7-8426-44d7b8c880b6
+
+	measure LmSuMap_MtI =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[leg_map_MtI],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Taxa2",
+			                                    [tx_mtdd_inf],
+			                                    "Fx2",
+			                                    [leg_map_MtI]
+			                                    ),[Taxa2]>=0),
+			                        [Taxa2],
+			                        0),
+			                [fx2])
+			            )
+		lineageTag: 5ca62c80-a492-4402-a855-2e6d6cd32aca
+
+	measure tot_ObInf = SUM(f_obito_infantil_Seade[qt_cat_inf])
+		formatString: #,0
+		lineageTag: 7dec88ad-f049-44fa-9d16-b0d8e3aa78dc
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e06de6f-3a82-4f79-8032-ab6cf4baea07
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 260f9d88-e1c1-4282-8340-9b368c031f34
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_cat_inf
+		dataType: string
+		lineageTag: 39641239-641f-4ce5-8fa2-02399d733fc5
+		summarizeBy: none
+		sourceColumn: no_cat_inf
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_cat_inf
+		dataType: double
+		formatString: #,0
+		lineageTag: 4434bece-4339-4b86-877a-7007be39bdd2
+		summarizeBy: sum
+		sourceColumn: qt_cat_inf
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_obito_infantil_Seade-fe367edd-f393-44d7-bf8f-b73c9506e00f = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_02_3_ObitoInfantil.csv"),[Delimiter=";", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"ob_men1ano", Int64.Type}, {"ob_men7dia", Int64.Type}, {"ob_28d364d", Int64.Type}, {"ob_7a27dia", Int64.Type}, {"nsc_vivols", Int64.Type}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado",null,0,Replacer.ReplaceValue,{"ob_men1ano"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído",null,0,Replacer.ReplaceValue,{"ob_men7dia"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1",null,0,Replacer.ReplaceValue,{"ob_28d364d"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2",null,0,Replacer.ReplaceValue,{"ob_7a27dia"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Valor Substituído3", each ([ano_ref] = 2012 or [ano_ref] = 2013 or [ano_ref] = 2014 or [ano_ref] = 2015 or [ano_ref] = 2016 or [ano_ref] = 2017 or [ano_ref] = 2018 or [ano_ref] = 2019 or [ano_ref] = 2020 or [ano_ref] = 2021 or [ano_ref] = 2022 or [ano_ref] = 2023)),
+				    #"Colunas Não Dinâmicas" = Table.UnpivotOtherColumns(#"Linhas Filtradas1", {"co_ibge7", "ano_ref"}, "Atributo", "Valor"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Não Dinâmicas",{{"Atributo", "no_cat_inf"}, {"Valor", "qt_cat_inf"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas", each ([no_cat_inf] <> "nsc_vivols" and [no_cat_inf] <> "ob_men1ano"))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

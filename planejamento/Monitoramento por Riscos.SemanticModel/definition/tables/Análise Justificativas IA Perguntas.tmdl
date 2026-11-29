@@ -1,0 +1,47 @@
+table 'Análise Justificativas IA Perguntas'
+	lineageTag: 24eacd50-8aee-4e09-9cf6-f8d0750e0a51
+
+	column 'Id Pergunta'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e131172-68c4-4b0a-8a8b-ed995a6361e2
+		summarizeBy: none
+		sourceColumn: Id Pergunta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pergunta
+		dataType: string
+		lineageTag: 9f6ce3b1-6375-459f-88c6-6350e26625df
+		summarizeBy: none
+		sourceColumn: Pergunta
+		sortByColumn: Ordem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cdb194b-6d8e-409d-894a-a1ab69c7936d
+		summarizeBy: none
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Análise Justificativas IA Perguntas' = m
+		mode: import
+		source =
+				let
+				    // Lakehouse MonitoramentoRiscos — fonte direta (perguntas_dpe também no Lakehouse)
+				    Fonte = Sql.Database("6wulhtcapyqe5g3tfjv5bptbuq-opuyt6vmlbne7dponfisybylqa.datawarehouse.fabric.microsoft.com", "MonitoramentoRiscos"),
+				    dbo_perguntas_dpe = Fonte{[Schema="dbo",Item="perguntas_dpe"]}[Data],
+				    #"Colunas Renomeadas" = Table.RenameColumns(dbo_perguntas_dpe,{{"id_pergunta", "Id Pergunta"}, {"pergunta", "Pergunta"}, {"ordem", "Ordem"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

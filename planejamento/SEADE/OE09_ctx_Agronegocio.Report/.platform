@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE09_ctx_Agronegocio"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0eafea26-6869-9641-4204-5da25417f61d"
+  }
+}

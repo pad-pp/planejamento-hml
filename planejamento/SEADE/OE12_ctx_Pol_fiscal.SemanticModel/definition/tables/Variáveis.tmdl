@@ -1,0 +1,153 @@
+table Variáveis
+	lineageTag: 1f447bb9-6359-47e2-a984-801f614b6960
+
+	measure Numerador =
+			SWITCH(FILTERS('Variáveis'[Variáveis Campos]),
+			"'f_financas'[raz_im_pt_rc]",[soma_im_pt],
+			"'f_financas'[raz_im_pt_pc]",[soma_im_pt],
+			"'f_financas'[raz_im_ss_rc]",[soma_im_ss],
+			"'f_financas'[raz_im_ss_pc]",[soma_im_ss],
+			"'f_financas'[raz_im_tb_rc]",[soma_im_tb],
+			"'f_financas'[raz_im_tb_pc]",[soma_im_tb],
+			"'f_financas'[raz_cp_fp_rc]",[soma_cp_fp],
+			"'f_financas'[raz_cp_fp_pc]",[soma_cp_fp],
+			"'f_financas'[raz_cp_cm_rc]",[soma_cp_cm],
+			"'f_financas'[raz_cp_cm_pc]",[soma_cp_cm],
+			"'f_financas'[raz_cp_va_rc]",[soma_cp_va],
+			"'f_financas'[raz_cp_va_pc]",[soma_cp_va],
+			"'f_financas'[raz_op_cr_rt]",[soma_op_cr],
+			"'f_financas'[raz_op_cr_pc]",[soma_op_cr],
+			"'f_financas'[raz_rm_pr_rt]",[soma_rm_pr],
+			"'f_financas'[raz_rm_pr_pc]",[soma_rm_pr],
+			"'f_financas'[raz_rm_to_pc]",[soma_rm_to],
+			"'f_financas'[raz_rm_cp_rc]",[soma_rm_cp],
+			"'f_financas'[raz_rm_cp_pc]",[soma_rm_cp],
+			"'f_financas'[raz_tr_rn_rc]",[soma_tr_rn],
+			"'f_financas'[raz_tr_rn_pc]",[soma_tr_rn],
+			"'f_financas'[raz_tr_cf_rc]",[soma_tr_cf],
+			"'f_financas'[raz_tr_cf_pc]",[soma_tr_cf],
+			"'f_financas'[raz_tr_to_rt]",[soma_tr_to],
+			"'f_financas'[raz_tr_co_rc]",[soma_tr_co],
+			"'f_financas'[raz_tr_co_pc]",[soma_tr_co],
+			"'f_financas'[raz_tr_to_pc]",[soma_tr_to],
+			9999999999)
+		formatString: #,0
+		lineageTag: d855adc7-c1c8-411c-a573-c347de078dae
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Denominador =
+			SWITCH(FILTERS('Variáveis'[Variáveis Campos]),
+			"'f_financas'[raz_im_pt_rc]",[soma_rc_to],
+			"'f_financas'[raz_im_pt_pc]",[soma_hab_nv],
+			"'f_financas'[raz_im_ss_rc]",[soma_rc_to],
+			"'f_financas'[raz_im_ss_pc]",[soma_hab_nv],
+			"'f_financas'[raz_im_tb_rc]",[soma_rc_to],
+			"'f_financas'[raz_im_tb_pc]",[soma_hab_nv],
+			"'f_financas'[raz_cp_fp_rc]",[soma_rc_to],
+			"'f_financas'[raz_cp_fp_pc]",[soma_hab_nv],
+			"'f_financas'[raz_cp_cm_rc]",[soma_rc_to],
+			"'f_financas'[raz_cp_cm_pc]",[soma_hab_nv],
+			"'f_financas'[raz_cp_va_rc]",[soma_rc_to],
+			"'f_financas'[raz_cp_va_pc]",[soma_hab_nv],
+			"'f_financas'[raz_op_cr_rt]",[soma_rm_to],
+			"'f_financas'[raz_op_cr_pc]",[soma_hab_nv],
+			"'f_financas'[raz_rm_pr_rt]",[soma_rm_to],
+			"'f_financas'[raz_rm_pr_pc]",[soma_hab_nv],
+			"'f_financas'[raz_rm_to_pc]",[soma_hab_nv],
+			"'f_financas'[raz_rm_cp_rc]",[soma_rc_to],
+			"'f_financas'[raz_rm_cp_pc]",[soma_hab_nv],
+			"'f_financas'[raz_tr_rn_rc]",[soma_rc_to],
+			"'f_financas'[raz_tr_rn_pc]",[soma_hab_nv],
+			"'f_financas'[raz_tr_cf_rc]",[soma_rc_to],
+			"'f_financas'[raz_tr_cf_pc]",[soma_hab_nv],
+			"'f_financas'[raz_tr_to_rt]",[soma_rm_to],
+			"'f_financas'[raz_tr_co_rc]",[soma_rc_to],
+			"'f_financas'[raz_tr_co_pc]",[soma_hab_nv],
+			"'f_financas'[raz_tr_to_pc]",[soma_hab_nv],
+			9999999999)
+		formatString: #,0
+		lineageTag: 4b8fff07-3e7d-442e-8c59-4fdc9002b2c0
+
+	column Variáveis
+		lineageTag: 748b4ff4-bc42-4926-8e1d-71b5aabe3f61
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Variáveis Ordem'
+
+		relatedColumnDetails
+			groupByColumn: 'Variáveis Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Variáveis Campos'
+		isHidden
+		lineageTag: 68aa2a3c-3eaa-42d9-8b12-0c2ffca1b248
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Variáveis Ordem'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Variáveis Ordem'
+		isHidden
+		formatString: 0
+		lineageTag: 19ab7555-0005-4af9-bfe4-1017c2a78da4
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Variáveis-3b8f3043-884f-43e7-9eeb-847fa0ed3915 = calculated
+		mode: import
+		source =
+				{
+				("Arrecadação do IPTU  (R$ correntes)",NAMEOF('f_financas'[soma_im_pt]), 0),
+				("Arrecadação do IPTU / Receitas correntes (%)",NAMEOF('f_financas'[raz_im_pt_rc]), 1),
+				("Arrecadação do IPTU per capita (R$ correntes)",NAMEOF('f_financas'[raz_im_pt_pc]), 2),
+				("Arrecadação do ISS (R$ correntes)",NAMEOF('f_financas'[soma_im_ss]), 3),
+				("Arrecadação do ISS / Receitas correntes (%)",NAMEOF('f_financas'[raz_im_ss_rc]), 4),
+				("Arrecadação do ISS per capita (R$ correntes)",NAMEOF('f_financas'[raz_im_ss_pc]), 5),
+				("Arrecadação do ITBI (R$ correntes)",NAMEOF('f_financas'[soma_im_tb]), 6),
+				("Arrecadação do ITBI / Receitas correntes (%)",NAMEOF('f_financas'[raz_im_tb_rc]), 7),
+				("Arrecadação do ITBI per capita (R$ correntes)",NAMEOF('f_financas'[raz_im_tb_pc]), 8),
+				("Cota-parte do Fundo de participação dos municípios (R$ correntes)",NAMEOF('f_financas'[soma_cp_fp]), 9),
+				("Cota-parte do Fundo de participação dos municípios / Receitas correntes (%)",NAMEOF('f_financas'[raz_cp_fp_rc]), 10),
+				("Cota-parte do Fundo de participação dos municípios per capita (R$ correntes)",NAMEOF('f_financas'[raz_cp_fp_pc]), 11),
+				("Cota-parte do ICMS (R$ correntes)",NAMEOF('f_financas'[soma_cp_cm]), 12),
+				("Cota-parte do ICMS / Receitas correntes (%)",NAMEOF('f_financas'[raz_cp_cm_rc]), 13),
+				("Cota-parte do ICMS per capita (R$ correntes)",NAMEOF('f_financas'[raz_cp_cm_pc]), 14),
+				("Cota-parte do IPVA (R$ correntes)",NAMEOF('f_financas'[soma_cp_va]), 15),
+				("Cota-parte do IPVA / Receitas correntes (%)",NAMEOF('f_financas'[raz_cp_va_rc]), 16),
+				("Cota-parte do IPVA per capita (R$ correntes)",NAMEOF('f_financas'[raz_cp_va_pc]), 17),
+				("Operações de credito / Receita total (%)",NAMEOF('f_financas'[raz_op_cr_rt]), 18),
+				("Operações de credito per capita (R$ correntes)",NAMEOF('f_financas'[raz_op_cr_pc]), 19),
+				("Receita municipal própria (R$ correntes)",NAMEOF('f_financas'[soma_rm_pr]), 20),
+				("Receita municipal própria / Receita total (%)",NAMEOF('f_financas'[raz_rm_pr_rt]), 21),
+				("Receita municipal própria per capita (R$ correntes)",NAMEOF('f_financas'[raz_rm_pr_pc]), 22),
+				("Receita municipal total (R$ correntes)",NAMEOF('f_financas'[soma_rm_to]), 23),
+				("Receita municipal total per capita (R$ correntes)",NAMEOF('f_financas'[raz_rm_to_pc]), 24),
+				("Receitas municipais correntes próprias (R$ correntes)",NAMEOF('f_financas'[soma_rm_cp]), 25),
+				("Receitas municipais correntes próprias / Receitas correntes (%)",NAMEOF('f_financas'[raz_rm_cp_rc]), 26),
+				("Receitas municipais correntes próprias per capita (R$ correntes)",NAMEOF('f_financas'[raz_rm_cp_pc]), 27),
+				("Transferências das compensações financeiras pela exploração de recursos naturais - Estado (R$ correntes)",NAMEOF('f_financas'[soma_tr_cf]), 28),
+				("Transferências das compensações financeiras pela exploração de recursos naturais - Estado / Receitas correntes (%)",NAMEOF('f_financas'[raz_tr_cf_rc]), 29),
+				("Transferências das compensações financeiras pela exploração de recursos naturais - Estado per capita (R$ correntes)",NAMEOF('f_financas'[raz_tr_cf_pc]), 30),
+				("Transferências das compensações financeiras pela exploração de recursos naturais - União (R$ correntes)",NAMEOF('f_financas'[soma_tr_rn]), 31),
+				("Transferências das compensações financeiras pela exploração de recursos naturais - União / Receitas correntes (%)",NAMEOF('f_financas'[raz_tr_rn_rc]), 32),
+				("Transferências das compensações financeiras pela exploração de recursos naturais - União per capita (R$ correntes)",NAMEOF('f_financas'[raz_tr_rn_pc]), 33),
+				("Transferências / Receita total (%)",NAMEOF('f_financas'[raz_tr_to_rt]), 34),
+				("Transferências correntes (R$ correntes)",NAMEOF('f_financas'[soma_tr_co]), 35),
+				("Transferências correntes / Receitas correntes (%)",NAMEOF('f_financas'[raz_tr_co_rc]), 36),
+				("Transferências correntes per capita (R$ correntes)",NAMEOF('f_financas'[raz_tr_co_pc]), 37),
+				("Transferências per capita (R$ correntes)",NAMEOF('f_financas'[raz_tr_to_pc]), 38)
+				     }
+
+	annotation PBI_Id = e98ed7c0f7324f42a6ff1cf76d86c7cb
+

@@ -1,0 +1,31 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship eed8e848-a8cb-453d-8541-3b18a4e5cd84
+	fromColumn: f_nota_ebt.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship c26f7cdf-654b-4dc2-a93a-cdf325e87039
+	crossFilteringBehavior: bothDirections
+	fromColumn: f_nota_ebt.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship AutoDetected_e567464c-cd98-488b-be1f-950690494d6c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: f_recursos.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_7fb6fbd6-2bfc-418c-b1ef-e53a34c27851
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: f_web_denuncia.ano_ref
+	toColumn: d_periodo.ano_ref
+

@@ -1,0 +1,117 @@
+table 'IEG-E i-PLAN Indicador'
+	lineageTag: 490dec6b-b8f9-4ea7-b53c-ec14e319ce21
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: bcc5520b-9f28-4499-b6a2-09bf56d43c49
+		summarizeBy: sum
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Indicador'
+		dataType: int64
+		formatString: 0
+		lineageTag: f1ce7938-8ec0-4011-8f71-3f715a265e27
+		summarizeBy: none
+		sourceColumn: Código Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Apuração'
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: 0129eb85-6fa4-4fc3-bbe1-c13d72c18f51
+		summarizeBy: none
+		sourceColumn: Mês Apuração
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Taxa de Coerência no Ano'
+		dataType: double
+		lineageTag: e64d307b-e953-47ab-abef-001a8886495f
+		summarizeBy: sum
+		sourceColumn: Taxa de Coerência no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Alta incoerência' = IF('IEG-E i-PLAN Indicador'[Taxa de Coerência no Ano] > 0.4, "Sim", "Não")
+		lineageTag: ec9f3b1e-6171-41ab-b58e-35f03334610e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Desequilíbrio Orçamentário' = IF('IEG-E i-PLAN Indicador'[Equilíbrio Orçamentário no Ano] > 0.4, "Sim", "Não")
+		lineageTag: fc70c24b-4387-4422-8e7a-3e4bb4854a81
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Equilíbrio Orçamentário no Ano'
+		dataType: double
+		lineageTag: 4393f63d-9f81-4e5e-8800-2e0ce7cb1ec7
+		summarizeBy: average
+		sourceColumn: Equilíbrio Orçamentário no Ano
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Taxa de Alteração do Planejamento Inicial'
+		dataType: double
+		lineageTag: 640abaa3-d4cf-4be4-8570-7c8c42400ccb
+		summarizeBy: average
+		sourceColumn: Taxa de Alteração do Planejamento Inicial
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dotação Inicial do Ano'
+		dataType: string
+		lineageTag: a76592e6-0780-4839-b41d-8a5e889d017a
+		summarizeBy: none
+		sourceColumn: Dotação Inicial do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dotação no Mês'
+		dataType: string
+		lineageTag: c84b9721-0d51-4930-afc5-f2cdf70bc4e1
+		summarizeBy: none
+		sourceColumn: Dotação no Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Liquidação Acumulada no Ano'
+		dataType: string
+		lineageTag: 72949385-e1ce-45be-b4d9-a1f01121f0a2
+		summarizeBy: none
+		sourceColumn: Liquidação Acumulada no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'IEG-E i-PLAN Indicador' = m
+		mode: import
+		source =
+				let
+				    SiteSharePoint = SharePoint.Files("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/", [ApiVersion=15]),
+				    arquivocsv = Table.SelectRows(SiteSharePoint, each [Name] = "ieg_indicadores.csv" and [Folder Path] = "https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos Compartilhados/CPMRs/PowerBI/Indicadores Programas PPA 2024-2027/Dados/"),
+				    Fonte = Csv.Document(arquivocsv{0}[Content], [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","inf","∞",Replacer.ReplaceText,{"Taxa de Coerência no Ano", "Taxa de Alteração do Planejamento Inicial", "Equilíbrio Orçamentário no Ano"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"Código Programa", Int64.Type}, {"Código Indicador", Int64.Type}, {"Mês Apuração", type date}, {"Taxa de Coerência no Ano", type number}, {"Equilíbrio Orçamentário no Ano", type number}, {"Taxa de Alteração do Planejamento Inicial", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

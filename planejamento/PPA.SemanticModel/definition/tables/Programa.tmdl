@@ -1,0 +1,95 @@
+table Programa
+	lineageTag: 1bfbeafa-6a71-4387-a97c-8b3bde041d13
+	sourceLineageTag: [dbo].[Programa]
+
+	column Código_Programa
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 6a7de09c-353a-4615-906b-5a1f6cc91534
+		sourceLineageTag: Código_Programa
+		summarizeBy: none
+		sourceColumn: Código_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Programa
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 7187d03b-08de-4fb3-8037-a4ed2748fe5e
+		sourceLineageTag: Nome_Programa
+		summarizeBy: none
+		sourceColumn: Nome_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objetivo_Programa
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 629e9eb5-ab63-4d62-ac1c-13d240bb08cd
+		sourceLineageTag: Objetivo_Programa
+		summarizeBy: none
+		sourceColumn: Objetivo_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diagnóstico_Programa
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 03093076-f07d-4f6e-850a-99fa65bd5275
+		sourceLineageTag: Diagnóstico_Programa
+		summarizeBy: none
+		sourceColumn: Diagnóstico_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Abrangência_Espacial
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 6ad902c3-9d4f-4e3e-9869-fc5df3bc9a2e
+		sourceLineageTag: Abrangência_Espacial
+		summarizeBy: none
+		sourceColumn: Abrangência_Espacial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 5dac0666-5ba6-4774-bd91-660d74c12d90
+		sourceLineageTag: Tipo
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classificação
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: f63dcd37-9c6c-4367-823c-e31860200bad
+		sourceLineageTag: Classificação
+		summarizeBy: none
+		sourceColumn: Classificação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Órgão_Responsável_Programa
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0675750d-1c1b-4f28-b8ef-515c93c75b89
+		sourceLineageTag: Código_Órgão_Responsável_Programa
+		summarizeBy: sum
+		sourceColumn: Código_Órgão_Responsável_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Programa-9839ada2-0071-41cb-a047-52ef8a04f35d = entity
+		mode: directLake
+		source
+			entityName: Programa
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

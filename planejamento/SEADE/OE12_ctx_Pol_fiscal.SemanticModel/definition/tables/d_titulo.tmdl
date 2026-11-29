@@ -1,0 +1,73 @@
+table d_titulo
+	lineageTag: 612e66da-b779-45bd-babc-59b49a4f9486
+
+	measure no_area_selec = ```
+			
+			                IF(HASONEFILTER(d_muni_ppa[no_muni]),VALUES(d_muni_ppa[no_muni]),
+			                    IF(HASONEFILTER(d_agr_regiao[no_agr_reg]),VALUES(d_agr_regiao[no_agr_reg]),
+			                    "Estado de São Paulo"))
+			```
+		lineageTag: d21f4a19-0957-49d7-9b3d-eb5b0d933f7c
+
+	column co_adm_ind
+		dataType: int64
+		formatString: 0
+		lineageTag: e97fa13f-73dd-4ef1-b91d-e82b28cbda40
+		summarizeBy: sum
+		sourceColumn: co_adm_ind
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_tema
+		dataType: string
+		lineageTag: abd67234-10e6-4f36-8fd3-a5a13bc369c9
+		summarizeBy: none
+		sourceColumn: no_tema
+
+		annotation SummarizationSetBy = Automatic
+
+	column ti_grafico
+		dataType: string
+		lineageTag: 9c7b57c9-92ee-4d5f-874c-f246d0f1e90c
+		summarizeBy: none
+		sourceColumn: ti_grafico
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_rotulo
+		dataType: string
+		lineageTag: df32904a-641c-4c32-9457-2017d7c3a8c3
+		summarizeBy: none
+		sourceColumn: no_rotulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_aba
+		dataType: string
+		lineageTag: ddb2530b-276c-49ba-b568-35c6aa923fea
+		summarizeBy: none
+		sourceColumn: no_aba
+
+		annotation SummarizationSetBy = Automatic
+
+	column nt_rodape
+		dataType: string
+		lineageTag: 1146a1f4-113f-400c-8e6f-9ca4f1698a9e
+		summarizeBy: none
+		sourceColumn: nt_rodape
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_titulo-c1b054bb-da3a-4f45-8f9f-623a96dd4825 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_rotulo.xlsx"), null, true),
+				    d_titulo_Sheet = Fonte{[Item="d_titulo",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_titulo_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_adm_ind", Int64.Type}, {"no_tema", type text}, {"ti_grafico", type text}, {"no_rotulo", type text}, {"no_aba", type text}, {"nt_rodape", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OE10_Tur_Esp_Cult"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "10f82728-a5d6-9052-45fb-02e0d0229181"
+  }
+}

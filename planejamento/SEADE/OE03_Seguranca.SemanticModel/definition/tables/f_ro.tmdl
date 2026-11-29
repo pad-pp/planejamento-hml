@@ -1,0 +1,101 @@
+table f_ro
+	lineageTag: 298cd829-510f-46fd-be07-46a0accbb8c0
+
+	measure tx_ro =
+			DIVIDE(SUM(f_ro[n_ro]),
+			                        CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="Total"),
+			                        BLANK())*100000
+		formatString: #,0.00
+		lineageTag: 0fbd4d11-0f57-4688-b5f1-6159dc31354a
+
+	measure tx_ro_sp =
+			DIVIDE(CALCULATE(SUM(f_ro[n_ro]),f_hd[cod_ibge7],ISTEXT(d_agr_RA[no_agr_reg])),
+			                        CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="Total",f_pop_nv[co_ibge7],ISTEXT(d_agr_RA[no_agr_reg])),
+			                        BLANK())*100000
+		formatString: 0.00
+		lineageTag: 2c95799e-988d-4a85-a891-5e7fc1bbabc7
+
+	measure LmInMap_ro = ```
+			
+			 VAR
+			 selec_reg = ISFILTERED(d_agr_RA[no_agr_reg])
+			 RETURN
+			            IF(selec_reg," ",
+			                MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_agr_RA[no_agr_reg]),
+			                                            "Taxa5",
+			                                            [tx_ro]
+			                                        ),
+			                            [Taxa5]>0),
+			                        [Taxa5],
+			                        ASC),
+			                    [Taxa5])
+			            )
+			```
+		formatString: 0.00
+		lineageTag: e5d7f4e8-6ca5-48d1-ab7f-4ea4206be2d6
+
+	measure LmSuMap_ro = ```
+			
+			VAR
+			 selec_reg = ISFILTERED(d_agr_RA[no_agr_reg])
+			 RETURN
+			            IF(selec_reg,[tx_ro],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_agr_RA[no_agr_reg]),
+			                                    "Taxa4",
+			                                    [tx_ro]
+			                                    ),[Taxa4]>0),
+			                        [Taxa4],
+			                        DESC),
+			                [Taxa4])
+			            )
+			
+			```
+		formatString: 0.00
+		lineageTag: 6ee6f519-15af-4446-8cb3-0dfb43561edd
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a4494b5-69ed-4d44-8c73-dd37f065c49d
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 4233872e-6daa-452c-946f-e3858adbe14e
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_ro
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3869bbb8-07ed-4c85-b451-3e55c1f7bc64
+		summarizeBy: sum
+		sourceColumn: n_ro
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_ro-048cc71e-2dbc-401d-9772-b6b129095812 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_03_5_RouboOutr.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"n_ro", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,52 @@
+table f_iqr_mun
+	lineageTag: a2f0bcea-447e-4452-830c-54fa7ec2c8bd
+
+	measure IQR_fin = ```
+			
+			            IF(HASONEFILTER(d_muni_ppa[no_muni]),SUM(f_iqr_mun[vl_IQR]),SUM(f_iqr_ESP[vl_IQR]))
+			```
+		formatString: 0.0
+		lineageTag: 7f01234b-7c87-47ad-b9e6-589b8580c08d
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 103c8c39-ebc5-435c-9249-950e7e1f27fb
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 07e261d5-963a-4230-b79a-0b17e2b24a4d
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_IQR
+		dataType: double
+		lineageTag: d7ae9224-199d-415e-8a38-531f50ab76f8
+		summarizeBy: sum
+		sourceColumn: vl_IQR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_iqr_mun = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_07_3_iqr.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_IQR", type number}}),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Linhas em Branco Removidas", each ([vl_IQR] <> null) and ([cod_ibge7] <> 35))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

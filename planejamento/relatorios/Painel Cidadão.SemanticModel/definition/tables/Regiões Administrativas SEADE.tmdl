@@ -1,0 +1,84 @@
+/// Dados oriundos de http://produtos.seade.gov.br/produtos/divpolitica/index.php?page=tabela&action=load&nivel=70
+table 'Regiões Administrativas SEADE'
+	excludeFromModelRefresh
+	lineageTag: 0033ac54-0072-4380-8baf-7c81f89b605c
+
+	column Município
+		dataType: string
+		lineageTag: a1a01c70-0c1a-4f7d-be3d-49e46b2a8842
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: Município
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Região Administrativa'
+		dataType: string
+		lineageTag: 778ed8cc-9237-4d52-b2cb-9e3fb008ee0d
+		summarizeBy: none
+		sourceColumn: Região Administrativa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Região de Governo'
+		dataType: string
+		lineageTag: f1ccd32d-e738-483d-b94f-79ceae4ddd82
+		summarizeBy: none
+		sourceColumn: Região de Governo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Região Metropolitana'
+		dataType: string
+		lineageTag: c60edc22-6268-4f70-b2bd-2e6f99f3e7e9
+		summarizeBy: none
+		sourceColumn: Região Metropolitana
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código
+		dataType: int64
+		formatString: 0
+		lineageTag: abe70664-c107-46cd-b3b3-56bc43ac0d84
+		summarizeBy: none
+		sourceColumn: Código
+
+		annotation SummarizationSetBy = User
+
+	column Estado
+		dataType: string
+		lineageTag: 30bd1aca-31c4-44f5-b827-1791b2ed9684
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Município Uppercase'
+		dataType: string
+		lineageTag: 0435f1dc-8c48-4e47-87fd-74feeee0c164
+		summarizeBy: none
+		sourceColumn: Nome Município Uppercase
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Regiões Administrativas SEADE-857beeaf-0354-41b5-b9d9-c23cfe7dd62f' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("6wulhtcapyqe5g3tfjv5bptbuq-nsqjr4bfylle3iuxivsibrhwgq.datawarehouse.fabric.microsoft.com", "pad_pp_modelo_semantico"),
+				    df = Fonte{[Schema="dbo",Item="v_regiao_administrativa"]}[Data]
+				in
+				    df
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,381 @@
+table 'Risco Programa'
+	lineageTag: 3a00b1528bbe4438aec50b2842106a50
+
+	column PAt_I_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: cd4d6f5c318945d18ebd6a3feaaa72b8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_I_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_II_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 72e2a9c992e04d18aed141eabbffba36
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_II_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_III_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: cfb41f5cf14b43a580afdef6bce64f2e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_III_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_IV_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: d008e3c10cba4a919df72efd4d8886f8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_IV_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_V_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: dd6ae988daf84933aa443f5c7c70e3e7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_V_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_VI_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7491e7e5fbca4df7a9efee9bc41ca7b0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_VI_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_VII_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 80c4911e92d245dbb3935ae309e6b1a9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_VII_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAt_VIII_Score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 9094416e72ba4d9bb4ce7b33da45ea3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PAt_VIII_Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoerenciaScore
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4c116cdc-5244-43f6-a09a-e329a89d0d91
+		summarizeBy: max
+		isNameInferred
+		sourceColumn: [CoerenciaScore]
+
+		annotation SummarizationSetBy = User
+
+	column TotalScore
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1db59a899c454858b1b0e7ab3765f183
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [TotalScore]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Programa'
+		dataType: int64
+		lineageTag: 2b969cbb-8127-4ccd-817d-a0bfa6105939
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Pontos de Atenção Produto[Código Programa]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ano
+		formatString: 0
+		lineageTag: e5784a3c-51cb-4d1b-852b-6984427e7dc7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Pontos de Atenção Produto[Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Risco'
+		formatString: 0
+		lineageTag: 3765e45f-6f6b-4e7c-a13b-b7b552112123
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código Risco]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DotacaoNoMes
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 834d5b04-ee23-4ad9-9a3f-ab59f6a6034f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DotacaoNoMes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column CoerenciaID
+		formatString: 0
+		lineageTag: 406bc1f2-db51-4b3c-920e-3e7663e12d2a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CoerenciaID]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Risco Programa' = calculated
+		mode: import
+		source =
+				VAR TodosProgramas =
+				    DISTINCT(
+				        UNION(
+				            SUMMARIZE(
+				                'Pontos de Atenção Produto',
+				                'Pontos de Atenção Produto'[Código Programa],
+				                'Pontos de Atenção Produto'[Ano]
+				            ),
+				            SUMMARIZE(
+				                'Pontos de Atenção Programa',
+				                'Pontos de Atenção Programa'[Código Programa],
+				                'Pontos de Atenção Programa'[Ano]
+				            ),
+				            SUMMARIZE(
+				                'Pontos de Atenção Resultado',
+				                'Pontos de Atenção Resultado'[Código Programa],
+				                'Pontos de Atenção Resultado'[Ano]
+				            )
+				        )
+				    )
+				VAR ComPAts =
+				    ADDCOLUMNS(
+				        TodosProgramas,
+				        "DotacaoNoMes",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            RETURN
+				                SUMX(
+				                    FILTER(
+				                        'Pontos de Atenção Programa',
+				                        [Código Programa] = vProg
+				                            && [Ano] = vAno
+				                    ), [DotacaoNoMes]
+				                ),
+				        "PAt_I_Score",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            RETURN
+				                IF(
+				                    COUNTROWS(
+				                        FILTER(
+				                            'Pontos de Atenção Produto',
+				                            [Código Programa] = vProg
+				                                && [Ano] = vAno
+				                                && [Liquidação muito menor que esperado?] = TRUE()
+				                        )
+				                    ) > 0,
+				                    1.0,
+				                    0.0
+				                ),
+				        "PAt_II_Score",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            RETURN
+				                IF(
+				                    COUNTROWS(
+				                        FILTER(
+				                            'Pontos de Atenção Produto',
+				                            [Código Programa] = vProg
+				                                && [Ano] = vAno
+				                                && [Entrega física nula com liquidação > 0?] = TRUE()
+				                        )
+				                    ) > 0,
+				                    1.0,
+				                    0.0
+				                ),
+				        "PAt_III_Score",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            RETURN
+				                IF(
+				                    COUNTROWS(
+				                        FILTER(
+				                            'Pontos de Atenção Produto',
+				                            [Código Programa] = vProg
+				                                && [Ano] = vAno
+				                                && [MEF] < 0.3
+				                        )
+				                    ) > 0,
+				                    0.5,
+				                    0.0
+				                ),
+				        "PAt_IV_Score",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            RETURN
+				                IF(
+				                    COUNTROWS(
+				                        FILTER(
+				                            'Pontos de Atenção Produto',
+				                            [Código Programa] = vProg
+				                                && [Ano] = vAno
+				                                && [MEF] > 1.5
+				                        )
+				                    ) > 0,
+				                    0.5,
+				                    0.0
+				                ),
+				        "PAt_V_Score",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            RETURN
+				                IF(
+				                    COUNTROWS(
+				                        FILTER(
+				                            'Pontos de Atenção Produto',
+				                            [Código Programa] = vProg
+				                                && [Ano] = vAno
+				                                && [Entrega física e Liquidação nulas com dotação > 0?] = TRUE()
+				                        )
+				                    ) > 0,
+				                    0.5,
+				                    0.0
+				                ),
+				        "PAt_VI_Score",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            RETURN
+				                IF(
+				                    COUNTROWS(
+				                        FILTER(
+				                            'Pontos de Atenção Produto',
+				                            [Código Programa] = vProg
+				                                && [Ano] = vAno
+				                                && [Percentual de Entrega Física muito menor que Percentual de Liquidação?] = TRUE()
+				                        )
+				                    ) > 0,
+				                    0.5,
+				                    0.0
+				                ),
+				        "PAt_VII_Score",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            RETURN
+				                IF(
+				                    COUNTROWS(
+				                        FILTER(
+				                            'Pontos de Atenção Produto',
+				                            [Código Programa] = vProg
+				                                && [Ano] = vAno
+				                                && [Percentual de Entrega Física muito maior que Percentual de Liquidação?] = TRUE()
+				                        )
+				                    ) > 0,
+				                    1.0,
+				                    0.0
+				                ),
+				        "PAt_VIII_Score",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            RETURN
+				                IF(
+				                    COUNTROWS(
+				                        FILTER(
+				                            'Pontos de Atenção Resultado',
+				                            [Código Programa] = vProg
+				                                && [Ano] = vAno
+				                                && [IndicadorResultadoRuim] = TRUE()
+				                        )
+				                    ) > 0,
+				                    1.0,
+				                    0.0
+				                ),
+				        "CoerenciaID",
+				            VAR vProg = [Código Programa]
+				            VAR vAno = [Ano]
+				            VAR vPontos = FILTER(
+				                'Pontos de Atenção Programa',
+				                [Código Programa] = vProg && [Ano] = vAno
+				            )
+				            VAR vPontosComScore = ADDCOLUMNS(
+				                vPontos,
+				                "__CoerenciaScore",
+				                    LOOKUPVALUE(
+				                        'Coerência'[CoerenciaScore],
+				                        'Coerência'[ID],
+				                        'Pontos de Atenção Programa'[CoerenciaID]
+				                    )
+				            )
+				            VAR vMaiorRegistro =
+				                TOPN(
+				                    1,
+				                    vPontosComScore,
+				                    [__CoerenciaScore], DESC,
+				                    'Pontos de Atenção Programa'[CoerenciaID], ASC
+				                )
+				            RETURN
+				                MAXX(
+				                    vMaiorRegistro,
+				                    'Pontos de Atenção Programa'[CoerenciaID]
+				                )
+				)
+				VAR ComScoreCoerencia = ADDCOLUMNS(
+				    ComPAts,
+				    "CoerenciaScore",
+				    VAR vCoerenciaID = [CoerenciaID]
+				    RETURN LOOKUPVALUE(
+				        'Coerência'[CoerenciaScore],
+				        'Coerência'[ID],
+				        vCoerenciaID
+				    )
+				)
+				VAR ComScore = ADDCOLUMNS(
+				    ComScoreCoerencia,
+				    "TotalScore",
+				        [PAt_I_Score] + [PAt_II_Score] + [PAt_III_Score] + [PAt_IV_Score]
+				        + [PAt_V_Score] + [PAt_VI_Score] + [PAt_VII_Score] + [PAt_VIII_Score]
+				        + [CoerenciaScore]
+				)
+				RETURN
+				    ADDCOLUMNS(
+				        ComScore,
+				        "Código Risco",
+				            VAR total = [PAt_I_Score] + [PAt_II_Score] + [PAt_III_Score] + [PAt_IV_Score]
+				                + [PAt_V_Score] + [PAt_VI_Score] + [PAt_VII_Score] + [PAt_VIII_Score]
+				                + [CoerenciaScore]
+				            RETURN
+				                SWITCH(TRUE(),
+				                    total >= 8, 4,
+				                    total >= 6.5, 3,
+				                    total >= 2.5, 2,
+				                    total >= 0, 1
+				                )
+				    )
+
+	annotation PBI_Id = 3a00b1528bbe4438aec50b2842106a50
+

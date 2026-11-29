@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OE06_Habitacao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3082a586-9479-a21e-4dae-49a3f03bbafc"
+  }
+}

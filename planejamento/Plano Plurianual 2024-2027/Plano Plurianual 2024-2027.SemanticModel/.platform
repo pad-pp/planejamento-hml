@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Plano Plurianual 2024-2027",
+    "description": "Dados cadastrais de programas, produtos e indicadores do Plano Plurianual 2024-2027 do Estado de São Paulo, além de dados de apuração física dos indicadores e apuração financeira dos produtos."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "76710490-050f-82dc-4abe-509b1e5e282e"
+  }
+}

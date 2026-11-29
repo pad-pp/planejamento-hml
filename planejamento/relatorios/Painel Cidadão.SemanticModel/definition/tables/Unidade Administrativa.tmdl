@@ -1,0 +1,119 @@
+table 'Unidade Administrativa'
+	excludeFromModelRefresh
+	lineageTag: 81ec5ba5-c563-4e15-ae01-9e6e6148fc1d
+
+	column Órgão
+		dataType: string
+		lineageTag: 30d22f53-9fd5-4266-87f4-f01cf15b9161
+		summarizeBy: none
+		sourceColumn: Órgão
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade Gestora'
+		dataType: string
+		lineageTag: de4db102-a5af-4ad8-ba9d-774b85018054
+		summarizeBy: none
+		sourceColumn: Unidade Gestora
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade Administrativa'
+		dataType: string
+		lineageTag: b416bc96-707c-4aae-9d40-5d2a83284ea6
+		summarizeBy: none
+		sourceColumn: Unidade Administrativa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nível
+		dataType: string
+		lineageTag: de03576d-b959-4da8-9baf-6c2be24f7b08
+		summarizeBy: none
+		sourceColumn: Nível
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Administração'
+		dataType: string
+		lineageTag: daab3e61-bdba-41e5-bf09-3fa3790fa419
+		summarizeBy: none
+		sourceColumn: Tipo Administração
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Poder
+		dataType: string
+		lineageTag: a3b29058-e2d3-44ce-b520-928fc6cb4776
+		summarizeBy: none
+		sourceColumn: Poder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: bc8a1f20-ab31-4eb2-ba88-a47ae67baa34
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código UO'
+		dataType: string
+		lineageTag: 79aca47f-454f-4549-bca6-efa841a2770b
+		summarizeBy: none
+		sourceColumn: Código UO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome UO'
+		dataType: string
+		lineageTag: 9e22f4b5-17b0-4e28-aa57-086f2314bc90
+		summarizeBy: none
+		sourceColumn: Nome UO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Município'
+		dataType: string
+		lineageTag: e5689692-98ae-4dd2-af2e-c613e819d988
+		summarizeBy: none
+		sourceColumn: Código Município
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Município'
+		dataType: string
+		lineageTag: 25eb8be8-718f-44a3-87fc-9c39732f7432
+		summarizeBy: none
+		sourceColumn: Nome Município
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Unidade Administrativa-aec70f44-a60a-48ce-a644-d4c9703d9880' = m
+		mode: import
+		source =
+				let
+				    Fonte = Sql.Database("6wulhtcapyqe5g3tfjv5bptbuq-nsqjr4bfylle3iuxivsibrhwgq.datawarehouse.fabric.microsoft.com", "pad_pp_modelo_semantico"),
+				    df = Fonte{[Schema="dbo",Item="v_unidade_administrativa"]}[Data]
+				in
+				    df
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

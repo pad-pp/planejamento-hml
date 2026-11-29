@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OE08_ctx_S_produtivo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f669174c-9bcf-a8ae-4012-20cc3d49b675"
+  }
+}

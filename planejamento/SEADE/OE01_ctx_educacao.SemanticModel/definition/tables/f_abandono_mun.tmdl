@@ -1,0 +1,109 @@
+table f_abandono_mun
+	lineageTag: 2f367296-a38f-4616-b310-4ba2fad5e620
+
+	measure vl_aband_fin = ```
+			
+			    IF(HASONEFILTER(d_muni_ppa[no_muni]),
+			        [vl_aband_map],
+			        [vl_aband_sp])
+			```
+		formatString: 0.0
+		lineageTag: 2f5799a3-ed61-455f-addb-31e68bf03e0b
+
+	measure vl_aband_map = SUM(f_abandono_mun[vl_tx_aband])
+		formatString: 0.0
+		lineageTag: eeb35991-2d40-47a1-92d1-f75828be39a7
+
+	measure LmSuMap_aband =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[vl_aband_map],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Taxa3",
+			                                    [vl_aband_map]
+			                                    ),[Taxa3]>=0),
+			                        [Taxa3],
+			                        DESC),
+			                [Taxa3])
+			            )
+		formatString: 0.0
+		lineageTag: 57b983e3-1227-4b55-bbf0-41d001f08728
+
+	measure LmInMap_aband = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			                                MINX(TOPN(1,
+			                                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                                        "Taxa3",
+			                                                        [vl_aband_map]),
+			                                                [Taxa3]>0
+			                                                ),
+			                                        [Taxa3],
+			                                        ASC),[Taxa3])
+			                )
+			```
+		formatString: 0.0
+		lineageTag: 55cd096d-3df4-4b81-9ca6-937f6cde8052
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 47c4edcd-a83a-499d-97cd-e11f5380da4b
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: c65408d8-4f7e-41e4-963d-25a011c2062c
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_et_ens
+		dataType: int64
+		formatString: 0
+		lineageTag: 241bbdc3-4f2e-47f5-8b71-f8de3172c82b
+		summarizeBy: none
+		sourceColumn: cod_et_ens
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_tx_aband
+		dataType: double
+		lineageTag: 7529a3ce-cff3-4bee-8eea-503689899731
+		summarizeBy: sum
+		sourceColumn: vl_tx_aband
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_abandono_mun = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_01_3_abandono.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"tx1000", type number}, {"tx5000", type number}, {"tx9000", type number}, {"tx1200", type number}}),
+				    #"Colunas Não Dinâmicas" = Table.UnpivotOtherColumns(#"Tipo Alterado", {"cod_ibge7", "ano_ref"}, "Atributo", "Valor"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Não Dinâmicas",{{"Valor", "vl_tx_aband"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas","tx","",Replacer.ReplaceText,{"Atributo"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Valor Substituído",{{"Atributo", Int64.Type}}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado1",{{"Atributo", "cod_et_ens"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas1", each ([cod_ibge7] <> 35))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

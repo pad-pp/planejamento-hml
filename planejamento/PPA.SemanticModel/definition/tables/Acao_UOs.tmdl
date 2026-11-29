@@ -1,0 +1,35 @@
+table Acao_UOs
+	lineageTag: 01bc85e1-7524-4cf0-a8a2-faf08488a9ab
+	sourceLineageTag: [dbo].[Acao_UOs]
+
+	column Código_Ação
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 975e7514-c5d7-4f35-a42a-ae0c6647ea8e
+		sourceLineageTag: Código_Ação
+		summarizeBy: sum
+		sourceColumn: Código_Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_UO
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 76cd1d0b-61f5-4663-a158-66a6e8b600ed
+		sourceLineageTag: Código_UO
+		summarizeBy: sum
+		sourceColumn: Código_UO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Acao_UOs-3da9e687-21be-4179-ae0d-f994387b7992 = entity
+		mode: directLake
+		source
+			entityName: Acao_UOs
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

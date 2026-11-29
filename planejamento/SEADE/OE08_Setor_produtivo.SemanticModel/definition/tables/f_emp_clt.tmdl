@@ -1,0 +1,214 @@
+table f_emp_clt
+	lineageTag: 6c44a00b-1b7b-4bb5-b2ab-9f2639c4f8b4
+
+	measure emprg_clt = SUM(f_emp_clt[n_emp_clt])
+		formatString: #,0
+		lineageTag: 27ae42af-ad72-44cf-b535-8c0ea02a04ed
+
+	measure emprg_clt_sp = CALCULATE(SUM(f_emp_clt[n_emp_clt]),ISTEXT(d_agr_regiao[no_agr_reg]), ISTEXT(d_muni_ppa[no_muni]))
+		formatString: #,0
+		lineageTag: af7591f6-b71a-46e8-96fa-dde08540eb5a
+
+	measure LmInMap_clt = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "total3",
+			                                    [emprg_clt]
+			                        ),[total3]>0),
+			                        [total3],
+			                        ASC),
+			                [total3])
+			            )
+			```
+		formatString: #,0
+		lineageTag: 8ca383ba-7912-4174-b493-8e2b161ee8ca
+
+	measure LmSuMap_clt =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[emprg_clt],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "total3",
+			                                    [emprg_clt]
+			                                    ),[total3]>0),
+			                        [total3],
+			                    DESC),
+			                [total3])
+			            )
+		formatString: #,0
+		lineageTag: 17e1842d-3d53-446a-ad68-2f350711f83b
+
+	measure Fx_emp_clt = ```
+			
+			VAR selec_rg = HASONEFILTER(d_agr_regiao[no_agr_reg])
+			VAR regiao_sel = SELECTEDVALUE(d_agr_regiao[no_agr_reg])
+			RETURN
+			IF(selec_rg,IF(regiao_sel<>BLANK(),
+			                    IF([emprg_clt]<100,1,
+			                        IF(AND([emprg_clt]>=100,[emprg_clt]<500),2,
+			                            IF(AND([emprg_clt]>=500,[emprg_clt]<1000),3,
+			                                IF(AND([emprg_clt]>=1000,[emprg_clt]<2000),4,
+			                                    IF(AND([emprg_clt]>=2000,[emprg_clt]<5000),5,
+			                                        IF(AND([emprg_clt]>=5000,[emprg_clt]<10000),6,
+			                                            IF(AND([emprg_clt]>=10000,[emprg_clt]<200000),7,
+			                                                IF([emprg_clt]>=200000,8,
+			                                                    BLANK()
+			                                                )
+			                                            )
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )       
+			                    ),
+			                    IF([emprg_clt]=0,BLANK(),
+			                        IF([emprg_clt]<100,1,
+			                            IF(AND([emprg_clt]>=100,[emprg_clt]<500),2,
+			                                IF(AND([emprg_clt]>=500,[emprg_clt]<1000),3,
+			                                    IF(AND([emprg_clt]>=1000,[emprg_clt]<2000),4,
+			                                        IF(AND([emprg_clt]>=2000,[emprg_clt]<5000),5,
+			                                            IF(AND([emprg_clt]>=5000,[emprg_clt]<10000),6,
+			                                                IF(AND([emprg_clt]>=10000,[emprg_clt]<200000),7,
+			                                                    IF([emprg_clt]>=200000,8,
+			                                                        BLANK()
+			                                                    )
+			                                                )
+			                                            )
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )       
+			                    )
+			                ),
+			            IF([emprg_clt]<100,1,
+			                IF(AND([emprg_clt]>=100,[emprg_clt]<500),2,
+			                    IF(AND([emprg_clt]>=500,[emprg_clt]<1000),3,
+			                        IF(AND([emprg_clt]>=1000,[emprg_clt]<2000),4,
+			                            IF(AND([emprg_clt]>=2000,[emprg_clt]<5000),5,
+			                                IF(AND([emprg_clt]>=5000,[emprg_clt]<10000),6,
+			                                    IF(AND([emprg_clt]>=10000,[emprg_clt]<200000),7,
+			                                        IF([emprg_clt]>=200000,8,
+			                                            BLANK()
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+			                )       
+			            )                
+			)
+			```
+		formatString: 0
+		lineageTag: bace5ad5-32a8-4fdd-9f57-fa993634a2b8
+
+	measure Fx_leg_emp_clt = ```
+			
+			SWITCH([Fx_emp_clt], 
+			        1,"Até 99",
+			        2,"De 100 a 499",
+			        3,"De 500 a 999",
+			        4,"De 1.000 a 1.999",
+			        5,"De 2.000 a 4.999",
+			        6,"De 5.000 a 99.999",
+			        7,"De 100.000 a 199.999",
+			        8,"200.000 ou mais"
+			    )
+			```
+		lineageTag: 43399051-9a6d-4fe2-8fbf-c47a22e3ae10
+
+	measure LmInMap_fxClt = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Valor3",
+			                                    [emprg_clt],
+			                                    "Fx3",
+			                                    [Fx_leg_emp_clt]
+			                                    ),[Valor3]>=0
+			                                ),
+			                        [Valor3],
+			                        ASC),
+			                [Fx3])
+			            )
+			```
+		lineageTag: f5bf1a76-42d1-4e97-a658-9826ca8d6f84
+
+	measure LmSuMap_fxClt =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[Fx_leg_emp_clt],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Valor3",
+			                                    [emprg_clt],
+			                                    "Fx3",
+			                                    [Fx_leg_emp_clt]
+			                                    ),[Valor3]>=0),
+			                        [Valor3],
+			                        DESC),
+			                [Fx3])
+			            )
+		lineageTag: 5a1e5413-99cc-4017-8360-53d8dc7af294
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a65ccb1-15d0-42de-b516-dce56c78cb87
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: c2e7034b-ae7c-49c7-8b68-9e916bb47202
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_emp_clt
+		dataType: int64
+		formatString: 0
+		lineageTag: 649318e6-edcb-4b33-9e2e-83fb9195e08c
+		summarizeBy: sum
+		sourceColumn: n_emp_clt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_emp_clt = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_08_3_emp_clt.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge6", Int64.Type}, {"ano_ref", Int64.Type}, {"n_emp_clt", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

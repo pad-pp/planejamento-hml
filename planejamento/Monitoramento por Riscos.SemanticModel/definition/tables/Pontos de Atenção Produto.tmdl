@@ -1,0 +1,369 @@
+table 'Pontos de Atenção Produto'
+	lineageTag: 220e8879-daa0-46ad-ad2f-86220bf526f6
+
+	column 'Liquidação muito menor que esperado?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 78667835-d271-42f0-b88c-840cdf89f4b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Liquidação muito menor que esperado?]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entrega física nula com liquidação > 0?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 02719af5-5a4d-4d39-98ef-23c77c2d53da
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Entrega física nula com liquidação > 0?]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entrega física e Liquidação nulas com dotação > 0?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1be0beb2-0bef-441a-99a0-e9d3630f5148
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Entrega física e Liquidação nulas com dotação > 0?]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percentual de Entrega Física muito maior que Percentual de Liquidação?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1f7dbbd7-7675-4b0c-825d-7e2ef0de60ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Percentual de Entrega Física muito maior que Percentual de Liquidação?]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Percentual de Entrega Física muito menor que Percentual de Liquidação?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ba722b6a-73de-4d44-935b-2499b3fc9407
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Percentual de Entrega Física muito menor que Percentual de Liquidação?]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValorApuradoAcumAno
+		lineageTag: a68b667b-918f-434c-a0c5-02e545de18b6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [ValorApuradoAcumAno]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LiquidacaoAcumAno
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 6a14bad7-5aae-494f-91c4-04346efaf0a3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [LiquidacaoAcumAno]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column LiquidacaoEsperadaAcumAno
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: fae60e54-e8fa-4cee-8bf7-e9fbf6cef432
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [LiquidacaoEsperadaAcumAno]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column DotacaoNoMes
+		lineageTag: a1f9148b-6d1b-44d3-a794-d73e56703d07
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DotacaoNoMes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PercentualLiquidacaoAcumAno
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 6e35a52e-9204-4f7d-8b87-06667331a39a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PercentualLiquidacaoAcumAno]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEF
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e6839bc1-d433-4d8c-9ac7-57ee3251836e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MEF]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PercentualLiquidacaoEspAno
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e0cb8276-cbd5-4e7b-9354-f9ae9bbad67b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PercentualLiquidacaoEspAno]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesUltimaApuracao
+		formatString: General Date
+		lineageTag: 50bbc86d-de4d-4311-b94f-5ee2eaa8b318
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesUltimaApuracao]
+
+		variation Variation
+			isDefault
+			relationship: 0ff1038d-8a3d-4fdb-b88c-ea0b274771b1
+			defaultHierarchy: LocalDateTable_f906a516-5c64-4225-997b-316139f0b6b7.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesUltimaApuracaoAcao
+		formatString: General Date
+		lineageTag: 3aec8007-f1ad-475f-88e7-fd90db743e82
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesUltimaApuracaoAcao]
+
+		variation Variation
+			isDefault
+			relationship: 8d8fa8dc-f540-4eee-9122-ede2200434ad
+			defaultHierarchy: LocalDateTable_079d99c1-7ac2-4ae6-81ed-e0125eecc9e1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Programa'
+		formatString: 0
+		lineageTag: 74d92ae4-df3f-407b-ac3a-2c670b6fffe9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Produto Programa[Código Programa]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Produto'
+		formatString: 0
+		lineageTag: 3c1d580e-2f67-4e30-b2f5-22f0de77db9d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Produto Programa[Código Produto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: 1f82028b-c0d5-48b5-ba19-f5ffe4499d50
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Produto Programa[Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MEF fora do esperado?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 53df3a27-4f1b-434a-a256-a742ce7afae6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MEF fora do esperado?]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pontos de Atenção Produto' = calculated
+		mode: import
+		source = ```
+				
+				VAR ProdutoAnoUltimaApuracao =
+				    ADDCOLUMNS(
+				        'Produto Programa',
+				        "MesUltimaApuracao",
+				            VAR CodPrograma = [Código Programa]
+				            VAR _ano = [Ano]
+				            VAR CodProduto = [Código Produto]
+				            RETURN
+				                MAXX(
+				                    FILTER(
+				                        'Apuração Físico-Financeira',
+				                        [Código Programa] = CodPrograma
+				                            && [Ano Apuração] = _ano
+				                            && [Código Produto] = CodProduto
+				                            && [Tipo Indicador] = "Orçamentário"
+				                            && [É Última Apuração Física do Ano?]
+				                    ),
+				                    [Mês Apuração]
+				                ),
+				        "MesUltimaApuracaoAcao",
+				            VAR CodProduto = [Código Produto]
+				            VAR _ano = [Ano]
+				            RETURN
+				                MAXX(
+				                    FILTER(
+				                        'Ação Apuração',
+				                        [Código Produto] = CodProduto
+				                            && YEAR([Mês Apuração]) = _ano
+				                            && [É Última Apuração do Ano?]
+				                    ),
+				                    [Mês Apuração]
+				                )
+				    )
+				VAR ProdutoAnoFisico = ADDCOLUMNS(
+				    ProdutoAnoUltimaApuracao,
+				    "ValorApuradoAcumAno",
+				        VAR CodPrograma = [Código Programa]
+				        VAR _ano = [Ano]
+				        VAR CodProduto = [Código Produto]
+				        VAR MesUltimoFisico = [MesUltimaApuracao]
+				        RETURN
+				            CALCULATE(
+				                SUM('Apuração Físico-Financeira'[Valor Apurado Acumulado no Ano]),
+				                FILTER(
+				                    'Apuração Físico-Financeira',
+				                    [Código Programa] = CodPrograma
+				                        && [Ano Apuração] = _ano
+				                        && [Código Produto] = CodProduto
+				                        && [Mês Apuração] = MesUltimoFisico
+				                )
+				            ),
+				    "MEF",
+				        VAR CodPrograma = [Código Programa]
+				        VAR _ano = [Ano]
+				        VAR CodProduto = [Código Produto]
+				        VAR MesUltimoFisico = [MesUltimaApuracao]
+				        RETURN
+				            IF(
+				                ISBLANK(CodProduto) || ISBLANK(MesUltimoFisico),
+				                BLANK(),
+				                CALCULATE(
+				                    AVERAGE('Apuração Físico-Financeira'[Percentual de Cumprimento da Meta do Ano]),
+				                    FILTER(
+				                        'Apuração Físico-Financeira',
+				                        [Código Programa] = CodPrograma
+				                            && [Ano Apuração] = _ano
+				                            && [Código Produto] = CodProduto
+				                            && [Mês Apuração] = MesUltimoFisico
+				                    )
+				                )
+				            )
+				    )
+				VAR ProdutoAnoFinanceiro =
+				    ADDCOLUMNS(
+				        ProdutoAnoFisico,
+				        "LiquidacaoAcumAno",
+				        VAR CodProduto = [Código Produto]
+				        VAR MesUltimoFin = [MesUltimaApuracao]
+				        VAR MesUltimoAcao = [MesUltimaApuracaoAcao]
+				        RETURN
+				            COALESCE(
+				                CALCULATE(
+				                    SUM('Apuração Físico-Financeira'[Liquidação Acumulada no Ano]),
+				                    FILTER(
+				                        'Apuração Físico-Financeira',
+				                        [Código Produto] = CodProduto && [Mês Apuração] = MesUltimoFin && [Tipo Indicador] = "Orçamentário"
+				                    )
+				                ),
+				                CALCULATE(
+				                    SUM('Ação Apuração'[Liquidação Acumulada no Ano]),
+				                    FILTER(
+				                        'Ação Apuração',
+				                        [Código Produto] = CodProduto && [Mês Apuração] = MesUltimoAcao
+				                    )
+				                )
+				            ),
+				        "LiquidacaoEsperadaAcumAno",
+				        VAR CodProduto = [Código Produto]
+				        VAR MesUltimoFin = [MesUltimaApuracao]
+				        VAR MesUltimoAcao = [MesUltimaApuracaoAcao]
+				        RETURN
+				            COALESCE(
+				                CALCULATE(
+				                    SUM('Apuração Físico-Financeira'[Liquidação Esperada no Ano]),
+				                    FILTER(
+				                        'Apuração Físico-Financeira',
+				                        [Código Produto] = CodProduto && [Mês Apuração] = MesUltimoFin && [Tipo Indicador] = "Orçamentário"
+				                    )
+				                ),
+				                CALCULATE(
+				                    SUM('Ação Apuração'[Liquidação Esperada no Ano]),
+				                    FILTER(
+				                        'Ação Apuração',
+				                        [Código Produto] = CodProduto && [Mês Apuração] = MesUltimoAcao
+				                    )
+				                )
+				            ),
+				        "DotacaoNoMes",
+				        VAR CodProduto = [Código Produto]
+				        VAR MesUltimoFin = [MesUltimaApuracao]
+				        VAR MesUltimoAcao = [MesUltimaApuracaoAcao]
+				        RETURN
+				            COALESCE(
+				                CALCULATE(
+				                    SUM('Apuração Físico-Financeira'[Dotação no Mês]),
+				                    FILTER(
+				                        'Apuração Físico-Financeira',
+				                        [Código Produto] = CodProduto && [Mês Apuração] = MesUltimoFin && [Tipo Indicador] = "Orçamentário"
+				                    )
+				                ),
+				                CALCULATE(
+				                    SUM('Ação Apuração'[Dotação no Mês]),
+				                    FILTER(
+				                        'Ação Apuração',
+				                        [Código Produto] = CodProduto && [Mês Apuração] = MesUltimoAcao
+				                    )
+				                )
+				            )
+				    )
+				VAR ProdutoPercentualLiquidacao = 
+				    ADDCOLUMNS(
+				        ProdutoAnoFinanceiro,
+				        "PercentualLiquidacaoAcumAno",
+				        DIVIDE([LiquidacaoAcumAno], [DotacaoNoMes]),
+				        "PercentualLiquidacaoEspAno",
+				        DIVIDE([LiquidacaoAcumAno], [LiquidacaoEsperadaAcumAno])
+				    )
+				RETURN ADDCOLUMNS(
+				    ProdutoPercentualLiquidacao,
+				    "MEF fora do esperado?",
+				        VAR _mef = [MEF]
+				        RETURN ISBLANK(_mef) || _mef < 0.5 || _mef > 1.5,
+				    "Liquidação muito menor que esperado?",
+				        VAR percLiqEsperada = [PercentualLiquidacaoEspAno]
+				        VAR liqEsperada = [LiquidacaoEsperadaAcumAno]
+				        RETURN
+				            IF(
+				                ISBLANK(liqEsperada) || liqEsperada = 0,
+				                FALSE(),
+				                percLiqEsperada < 0.3
+				            ),
+				    "Entrega física nula com liquidação > 0?",
+				        VAR entregaFisica = [ValorApuradoAcumAno]
+				        VAR liquidacao = [LiquidacaoAcumAno]
+				        RETURN (ISBLANK(entregaFisica) || entregaFisica = 0) && liquidacao > 0,
+				    "Entrega física e Liquidação nulas com dotação > 0?",
+				        VAR entregaFisica = [ValorApuradoAcumAno]
+				        VAR liquidacao = [LiquidacaoAcumAno]
+				        VAR dotacao = [DotacaoNoMes]
+				        RETURN (ISBLANK(entregaFisica) || entregaFisica = 0) &&
+				            (ISBLANK(liquidacao) || liquidacao = 0) && dotacao > 0,
+				    "Percentual de Entrega Física muito maior que Percentual de Liquidação?",
+				        VAR pctCumprimento = [MEF]
+				        VAR pctLiquidacao = [PercentualLiquidacaoAcumAno]
+				        RETURN pctCumprimento > pctLiquidacao * 1.5,
+				    "Percentual de Entrega Física muito menor que Percentual de Liquidação?",
+				        VAR pctCumprimento = [MEF]
+				        VAR pctLiquidacao = [PercentualLiquidacaoAcumAno]
+				        RETURN pctCumprimento < pctLiquidacao * 0.5
+				)
+				```
+
+	annotation PBI_Id = 48c0e115544e40eba10a475b0929cba4
+

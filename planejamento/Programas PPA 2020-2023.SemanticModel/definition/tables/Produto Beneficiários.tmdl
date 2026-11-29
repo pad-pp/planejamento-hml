@@ -1,0 +1,35 @@
+table 'Produto Beneficiários'
+	lineageTag: 3f222cd0-436c-4b92-a888-8e0c26d49c39
+
+	column 'Código Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fdc1cf5-0875-4cce-9c8f-eea45e40ab30
+		summarizeBy: none
+		sourceColumn: Código Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Beneficiário
+		dataType: string
+		lineageTag: de7c263f-a634-4d7d-a7c4-2214f4bdc654
+		summarizeBy: none
+		sourceColumn: Beneficiário
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Produto Beneficiários-4f7672cc-f6af-4b80-872e-bd967a659886' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos%20Compartilhados/DPPP/PowerBI/Indicadores%20Programas%20PPA%202020-2023/Dados/beneficiarios.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"", Int64.Type}, {"Código Produto", Int64.Type}, {"Beneficiário", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{""})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

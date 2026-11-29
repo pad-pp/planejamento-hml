@@ -1,0 +1,242 @@
+table 'Ação Apuração'
+	lineageTag: 5e8b9214-e682-4615-b081-d4673bee5fa3
+	sourceLineageTag: db37de7c-d674-4567-8058-01b5ee569bab
+
+	column 'Mês Apuração'
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: 78928857-7bb6-4df8-bc59-6ceaec802e11
+		sourceLineageTag: d3437e65-ef09-4b55-9a32-56d9203792ba
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Mês Apuração
+
+		annotation SummarizationSetBy = User
+
+	column 'Dotação Inicial do Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 8f907bcf-a6aa-454d-a53c-db9774e582ce
+		sourceLineageTag: 1b370905-a8a5-4cd9-a749-03d7db48f125
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Dotação Inicial do Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Dotação no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: e7dcee46-93fa-4436-a6d8-119e88a727a2
+		sourceLineageTag: 90842f21-8c47-4733-8e92-c75bd33e01eb
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Dotação no Mês
+
+		annotation SummarizationSetBy = User
+
+	column 'Dotação Inicial Acumulada no PPA'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 948aff88-52ed-4e64-86ca-039c90afdeda
+		sourceLineageTag: 33a417f6-3aca-473c-abb4-7ad83c9aa68e
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Dotação Inicial Acumulada no PPA
+
+		annotation SummarizationSetBy = User
+
+	column 'Dotação Acumulada no PPA'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: d09367da-0e63-45f1-a101-a817fe2c1c62
+		sourceLineageTag: 39728c96-1c0a-4f13-95ea-a00f8cfb5fbf
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Dotação Acumulada no PPA
+
+		annotation SummarizationSetBy = User
+
+	column 'Liquidação no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: cfd0531d-ea9c-4494-8e19-8e18de3cf66c
+		sourceLineageTag: f4c13f98-3e5c-4c33-a3b7-d1791d08d2c7
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Liquidação no Mês
+
+		annotation SummarizationSetBy = User
+
+	column 'Liquidação Acumulada no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 4cce7e60-b882-4aa4-96fe-e153f23210af
+		sourceLineageTag: 28c75a41-2d31-4742-9363-92c3fd7f8729
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Liquidação Acumulada no Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Liquidação Acumulada no PPA'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 27a2a613-fb32-4de6-b085-47daa8c92de5
+		sourceLineageTag: 514a7031-9a9f-4092-ace7-689a77584483
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Liquidação Acumulada no PPA
+
+		annotation SummarizationSetBy = User
+
+	column 'Liquidação Esperada no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 5cd5cbfd-7850-4aa2-885b-ee3b7676954c
+		sourceLineageTag: 4b39d911-4d52-436f-95f4-3db49c4dc336
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Liquidação Esperada no Mês
+
+		annotation SummarizationSetBy = User
+
+	column 'Liquidação Esperada no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 61498ef7-2793-4d0d-b35a-3a4971737380
+		sourceLineageTag: e6d69e70-0340-4d3a-9e8e-399bd70da24e
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Liquidação Esperada no Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Liquidação Esperada no PPA'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: e05f63d7-54a0-4d34-a97f-f2539159c8f0
+		sourceLineageTag: 72a95b42-9f54-4f64-9993-822e21b86195
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Liquidação Esperada no PPA
+
+		annotation SummarizationSetBy = User
+
+	column 'Custo Anual Unitário Inicial Esperado no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 5e38e93d-194d-41bf-873c-0b96ca6408e2
+		sourceLineageTag: d4813214-43b3-4a85-950b-33b94dc45688
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Custo Anual Unitário Inicial Esperado no Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Custo Anual Unitário Esperado no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 2ce6946c-ed1b-4683-9881-3601b7cf2581
+		sourceLineageTag: 7921a1a1-b02e-4603-a8c4-41284f4bbd68
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Custo Anual Unitário Esperado no Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Custo Anual Unitário Apurado no Ano'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 48f0b616-b3a0-4b9d-a843-f98b664ec52a
+		sourceLineageTag: 162f1b46-d9cf-4e44-934a-b318f9e8345a
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Custo Anual Unitário Apurado no Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Liquidado no Ano / Dotação Atualizada (em %)'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ac2bf0b9-27c3-4cf8-8687-178a59da4917
+		sourceLineageTag: e10d5f77-5ff8-48d2-97b7-839a26de97d3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Liquidado no Ano / Dotação Atualizada (em %)
+
+		annotation SummarizationSetBy = User
+
+	column 'É Última Apuração do Ano?'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 68d227ed-42f3-42cf-86a0-3231b3354c8f
+		sourceLineageTag: fced2cbe-8f70-4f59-9b11-29d40e4e4fe2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: É Última Apuração do Ano?
+
+		annotation SummarizationSetBy = User
+
+	column 'ID Apuração'
+		dataType: string
+		lineageTag: dac1faed-6045-4a54-8562-c1eb5cd07701
+		sourceLineageTag: 79e1aaf4-19af-4db2-8567-5b6fc7370a22
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ID Apuração
+
+		annotation SummarizationSetBy = User
+
+	column 'Código Ação'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b8ebf81-beca-44cd-93e0-6f8ac1e4df61
+		sourceLineageTag: c1f3d138-fc71-47fd-8784-594219967d4a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Código Ação
+
+		annotation SummarizationSetBy = User
+
+	column 'Dotação Disponível no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 66498a54-aae2-485d-8ce3-b1e01e97f923
+		sourceLineageTag: fa1a6ff3-026d-4f87-ba63-c1b02ea1c24f
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Dotação Disponível no Mês
+
+		annotation SummarizationSetBy = User
+
+	column 'Dotação Disponível Acumulada no PPA'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: bf9d7e03-69d1-48f8-a5ab-b4f90f398c25
+		sourceLineageTag: 807cde46-8bee-4fc5-ad13-26b193d20e8c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Dotação Disponível Acumulada no PPA
+
+		annotation SummarizationSetBy = User
+
+	column 'Contingenciado no Mês'
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 59aed6bb-949f-42c2-bcce-effb9aecde5f
+		sourceLineageTag: 7d4024f8-6d6f-4d87-af34-4efdf6c3c3cd
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Contingenciado no Mês
+
+		annotation SummarizationSetBy = User
+
+	partition 'Ação Apuração' = entity
+		mode: directQuery
+		source
+			entityName: Ação Apuração
+			expressionSource: 'DirectQuery para AS – Plano Plurianual 2024-2027'
+
+	annotation PBI_ResultType = Exception
+

@@ -1,0 +1,24 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo_2024.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 02fafc12-5a2d-4fa3-affe-1d4c4d145740
+	fromColumn: f_cred_acum.ano_ref
+	toColumn: d_periodo_2024.ano_ref
+
+relationship AutoDetected_a36a10cc-e0cf-42e0-ae67-bb22651eaa8b
+	fromColumn: f_conform_2024.ano_ref
+	toColumn: d_periodo_2024.ano_ref
+
+relationship AutoDetected_a41be40e-a509-45c2-850e-5ec53c7b3efd
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: f_dispensaGIA.ano_ref
+	toColumn: d_periodo_2024.ano_ref
+

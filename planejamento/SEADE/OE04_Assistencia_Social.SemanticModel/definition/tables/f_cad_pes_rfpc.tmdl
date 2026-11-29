@@ -1,0 +1,114 @@
+table f_cad_pes_rfpc
+	lineageTag: dfe42e01-6a81-4cda-a2a5-ed81bcc071bb
+
+	measure tot_cadunico = SUM(f_cad_pes_rfpc[n_cadunico])
+		formatString: #,0
+		lineageTag: af29fbf0-2645-4dbd-a5ee-eb84e3982dc6
+
+	measure tot_pes_<0_5sm = SUM(f_cad_pes_rfpc[n_cad<0_5sm])
+		formatString: #,0
+		lineageTag: 501e20b4-b723-42dc-b1a9-df836d031c20
+
+	measure %pess_cad_<0_5sm = DIVIDE([tot_pes_<0_5sm],[tot_cadunico],BLANK())*100
+		formatString: 0.0
+		lineageTag: b57e1cbd-a036-40d7-bede-f63dbd123c00
+
+	measure %pess_cad_<0_5_ESP =
+			
+			VAR pes_0_5sm_sp = CALCULATE(SUM(f_cad_pes_rfpc[n_cad<0_5sm]),ISTEXT(d_muni_ppa[no_muni]),ISTEXT(d_agr_regiao[no_agr_reg]))
+			VAR pes_cadun_sp = CALCULATE(SUM(f_cad_pes_rfpc[n_cadunico]),ISTEXT(d_muni_ppa[no_muni]),ISTEXT(d_agr_regiao[no_agr_reg]))
+			RETURN
+			                    DIVIDE(pes_0_5sm_sp,pes_cadun_sp,BLANK())*100
+		formatString: 0.0
+		lineageTag: 77c1795b-246e-4aac-b718-74d16f420376
+
+	measure LmInMap_cadun = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			                MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                            "Perc2",
+			                                            [%pess_cad_<0_5sm]
+			                                        ),
+			                            [Perc2]>0),
+			                        [Perc2],
+			                        ASC),
+			                    [Perc2])
+			            )
+			```
+		formatString: 0.0
+		lineageTag: aec6ec39-b25d-4898-9636-552de887ff52
+
+	measure LmSuMap_cadun = ```
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[%pess_cad_<0_5sm],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Perc2",
+			                                    [%pess_cad_<0_5sm]
+			                                    ),[Perc2]>0),
+			                        [Perc2],
+			                        DESC),
+			                [Perc2])
+			            )
+			
+			```
+		formatString: 0.0
+		lineageTag: 64303fc6-ba30-461d-a49e-bb2677213b22
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: fce1234d-d9fa-4298-ab17-8dbfa1a5f569
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 102c45d7-3e6c-441c-a1db-192b318a0feb
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_cadunico
+		dataType: int64
+		formatString: 0
+		lineageTag: f5f95c38-2338-4655-8da8-7cdd85899780
+		summarizeBy: sum
+		sourceColumn: n_cadunico
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_cad<0_5sm
+		dataType: int64
+		formatString: 0
+		lineageTag: d6adb34e-ee36-49af-a30a-8f3bab82cd37
+		summarizeBy: sum
+		sourceColumn: n_cad<0_5sm
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_cad_pes_rfpc = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_04_2_cadUnico.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge6", Int64.Type}, {"ano_ref", Int64.Type}, {"n_cadunico", Int64.Type}, {"n_cad<0_5sm", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

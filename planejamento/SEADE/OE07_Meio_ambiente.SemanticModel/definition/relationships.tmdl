@@ -1,0 +1,46 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 627398f3-662f-4a8b-93fb-a56a76eb9412
+	fromColumn: f_res_recicl.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 44bc79fe-4334-4e4c-b119-931a4eb5d059
+	fromColumn: f_res_recicl.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+
+relationship bca8fe79-dff5-4e81-971a-d1f9ab7441ac
+	fromColumn: f_in046_mun.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 31bb379b-a5eb-4367-9977-06df4756b3c1
+	fromColumn: f_in046_mun.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+
+relationship 8f646437-6261-4896-99fb-71515d80b8f1
+	fromColumn: f_in046_sp.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 6dfce8f4-bad6-4805-89ea-0bfeed28ef3c
+	fromColumn: f_cob_veg.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 7d15d609-8f24-4977-bfb0-719c54ebe2ec
+	fromColumn: f_cob_veg.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 0aec6d92-ff0c-461d-a97c-c5da04c7738f
+	fromColumn: f_iqa.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 0759b916-8ceb-4fc3-be3d-457351532bca
+	fromColumn: f_cob_veg_sp.ano_ref
+	toColumn: d_periodo.ano_ref
+

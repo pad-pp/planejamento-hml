@@ -1,0 +1,59 @@
+table 'PAt Detalhamento'
+	lineageTag: 31f9163c-cdd1-4af8-9897-9405433e68ba
+
+	column 'PAt Detalhamento'
+		lineageTag: 6ee4f347-6008-4a67-9b2e-1734a6af44a1
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'PAt Detalhamento Pedido'
+
+		relatedColumnDetails
+			groupByColumn: 'PAt Detalhamento Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PAt Detalhamento Campos'
+		isHidden
+		lineageTag: 9b278ea7-9086-45cb-9f55-d9e3853bfa15
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'PAt Detalhamento Pedido'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PAt Detalhamento Pedido'
+		isHidden
+		formatString: 0
+		lineageTag: 2ce493fd-461f-4318-b32c-92b72d86500c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PAt Detalhamento' = calculated
+		mode: import
+		source =
+				{
+				    ("Código e Nome Programa", NAMEOF('Programa'[Código e Nome Programa]), 0),
+				    ("Órgão Responsável", NAMEOF('Programa'[Órgão Responsável]), 1),
+				    ("Código e Nome Produto", NAMEOF('Produto'[Código e Nome Produto]), 2),
+				    ("Código e Nome Indicador", NAMEOF('Indicador'[Código e Nome Indicador]), 3),
+				    ("Categoria Indicador", NAMEOF('Indicador'[Categoria Indicador]), 4),
+				    ("Tipo de Indicador", NAMEOF('Indicador'[Tipo de Indicador]), 5),
+				    ("Índice de Coerência no Ano", NAMEOF('Pontos de Atenção Programa'[Índice de Coerência no Ano]), 6),
+				    ("PercentualCumprimentoMetaAno", NAMEOF('Pontos de Atenção Produto'[MEF]), 7),
+				    ("PercentualLiquidacaoAcumAno", NAMEOF('Pontos de Atenção Produto'[PercentualLiquidacaoAcumAno]), 8),
+				    ("LiquidacaoAcumAno", NAMEOF('Pontos de Atenção Produto'[LiquidacaoAcumAno]), 9),
+				    ("DotacaoNoMes", NAMEOF('Pontos de Atenção Produto'[DotacaoNoMes]), 10),
+				    ("PercentualCumprimentoMetaAno", NAMEOF('Pontos de Atenção Indicador'[PercentualCumprimentoMetaAno]), 11),
+				    ("Detalhe indicadores ruins", NAMEOF('Pontos de Atenção Resultado'[PercentualCumprimentoMeta]), 12)
+				}
+
+	annotation PBI_Id = 4e87f8761a204ddf90a015b235531a49
+

@@ -1,0 +1,138 @@
+table 'Pontos de Atenção Resultado'
+	lineageTag: bb612eb4-3fc0-4083-abf3-bdc3606e8c6c
+
+	column 'Código Programa'
+		dataType: int64
+		lineageTag: 6bdbc756-f232-4106-9301-e6f697512dbe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código Programa]
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PercentualCumprimentoMeta
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e1549e76-bd63-476d-840c-560a993689c6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PercentualCumprimentoMeta]
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndicadorResultadoRuim
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 808ce9a3-a9e6-4f62-a79b-8be889a28819
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IndicadorResultadoRuim]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Indicador'
+		formatString: 0
+		lineageTag: 4338e780-19f4-4633-b4e0-5515353690f6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código Indicador]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: c5d85cda-1aa6-4ec1-bea4-f7e4436887d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Programa' = LOOKUPVALUE(Programa[Código e Nome Programa], Programa[Código Programa], [Código Programa])
+		lineageTag: d43f6b33-d245-4fe1-83fc-0f4794d1d151
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Órgão Responsável' = LOOKUPVALUE(Programa[Órgão Responsável], Programa[Código Programa], [Código Programa])
+		lineageTag: e52d2203-e803-46af-b22d-51db235f9596
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pontos de Atenção Resultado' = calculated
+		mode: import
+		source = ```
+				
+				VAR TodosProgramasAnos = GENERATEALL(DISTINCT('Programa'[Código Programa]), DISTINCT('Anos'[Ano]))
+				VAR BaseIndicadoresResultado =
+				    FILTER(
+				        ADDCOLUMNS('Indicador Apuração', 
+				            "Categoria Indicador", 
+				            VAR CodInd = [Código Indicador]
+				            RETURN LOOKUPVALUE(Indicador[Categoria Indicador], Indicador[Código Indicador], CodInd),
+				            "Código Programa",
+				            VAR CodInd = [Código Indicador]
+				            RETURN LOOKUPVALUE(Indicador[Código Programa], Indicador[Código Indicador], CodInd)
+				        ),
+				        [Categoria Indicador] = "Resultado"
+				            && [Indicador Descontinuado?] = FALSE
+				            && [Última Apuração Esperada] = [Mês Apuração]
+				    )
+				VAR ProgramaIndicadorAno =
+				    ADDCOLUMNS(
+				        BaseIndicadoresResultado,
+				        "MesUltimaApuracao",
+				            VAR CodigoPrograma = [Código Programa]
+				            VAR Ano = [Ano Apuração]
+				            VAR CodigoIndicador = [Código Indicador]
+				            RETURN
+				                CALCULATE(
+				                    MAX('Indicador Apuração'[Mês Apuração]),
+				                    FILTER(
+				                        ALL('Indicador Apuração'),
+				                        [Código Programa] = CodigoPrograma
+				                            && YEAR([Mês Apuração]) = Ano
+				                            && [Código Indicador] = CodigoIndicador
+				                            && [Categoria Indicador] = "Resultado"
+				                            && [Indicador Descontinuado?] = FALSE
+				                            && [Última Apuração Esperada] = [Mês Apuração]
+				                    )
+				                ),
+				        "PercentualCumprimentoMeta",
+				            VAR CodigoPrograma = [Código Programa]
+				            VAR Ano = [Ano Apuração]
+				            VAR CodigoIndicador = [Código Indicador]
+				            VAR FiltroIndicador = FILTER(
+				                ALL('Indicador Apuração'),
+				                [Código Programa] = CodigoPrograma
+				                    && YEAR([Mês Apuração]) = Ano
+				                    && [Código Indicador] = CodigoIndicador
+				                    && [Categoria Indicador] = "Resultado"
+				                    && [Indicador Descontinuado?] = FALSE
+				                    && [Última Apuração Esperada] = [Mês Apuração]
+				            )
+				            VAR MesUltimo =
+				                CALCULATE(
+				                    MAX('Indicador Apuração'[Mês Apuração]),
+				                    FiltroIndicador
+				                )
+				            RETURN
+				                CALCULATE(
+				                    MAX('Indicador Apuração'[Percentual de Cumprimento da Meta do Ano]),
+				                    FiltroIndicador,
+				                    'Indicador Apuração'[Mês Apuração] = MesUltimo
+				                )
+				    )
+				RETURN ADDCOLUMNS(
+				    SELECTCOLUMNS(ProgramaIndicadorAno, 
+				        "Código Programa", [Código Programa], "Código Indicador", [Código Indicador], "Ano", [Ano Apuração],
+				        "PercentualCumprimentoMeta", [PercentualCumprimentoMeta]
+				    ),
+				    "IndicadorResultadoRuim",
+				    NOT ISBLANK([PercentualCumprimentoMeta]) && [PercentualCumprimentoMeta] < 0.5
+				)
+				```
+
+	annotation PBI_Id = d2d0658ae8774f8c857b5679027ad994
+

@@ -1,0 +1,44 @@
+table ODS
+	lineageTag: f1e3b753-d554-4c71-9d64-cb86f75d5bb9
+	sourceLineageTag: [dbo].[ODS]
+
+	column Código_ODS
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 73becc35-6693-4581-9b70-b2854bb9ff84
+		sourceLineageTag: Código_ODS
+		summarizeBy: sum
+		sourceColumn: Código_ODS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Imagem
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 5405d9f5-0285-4ca3-8ec1-3b989b3663e6
+		sourceLineageTag: Imagem
+		summarizeBy: none
+		sourceColumn: Imagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 7d1e0b1d-ccd9-4ab0-8999-077f6e8beb8a
+		sourceLineageTag: URL
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ODS-edeb55d8-1785-46a4-8d1e-f52ce5d1d0f5 = entity
+		mode: directLake
+		source
+			entityName: ODS
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

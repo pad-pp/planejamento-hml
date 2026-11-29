@@ -1,0 +1,101 @@
+table f_fonte_rend
+	lineageTag: 002889c3-c606-4d80-a57b-e420f0f2f6ee
+
+	measure soma_fonte_renda = SUM(f_fonte_rend[n_pes])
+		formatString: #,0
+		lineageTag: b7cd0fa5-95f0-4216-a8f0-edb6d4692225
+
+	measure Distr%_fonte = DIVIDE([soma_fonte_renda],[tot_fonte_renda],BLANK())*100
+		formatString: 0.0
+		lineageTag: 1909f041-43ce-405e-b8e3-902f3d51f1ec
+
+	measure vl_%_distr_SP = CALCULATE(DIVIDE([soma_fonte_renda],[tot_fonte_renda],BLANK())*100,ISTEXT(d_reg_ibge[no_agr_reg]))
+		formatString: 0.0
+		lineageTag: a93c3a16-fdb9-430a-b0fd-6e57921fd0cd
+
+	measure mapa3_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "perc3",[Distr%_fonte]),
+			                        [perc3])
+			                )
+		formatString: 0.0
+		lineageTag: f4b6be0f-5149-4e18-8cdf-c59b27cb5d6c
+
+	measure mapa3_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[Distr%_fonte],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "perc3",[Distr%_fonte]),
+			                        [perc3],
+			                        0),
+			                [perc3])
+			    )
+		formatString: 0.0
+		lineageTag: 551c0f88-9ce1-4682-b6b0-654220cd5348
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cf34611-6e12-45ea-b9a0-131b81b67fe4
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_regiao
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e7240c6-cf16-4748-b8a9-699cbead2211
+		summarizeBy: none
+		sourceColumn: cod_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_fonte
+		dataType: int64
+		formatString: 0
+		lineageTag: ca82c4e6-24e9-4da9-8ed0-62ad5540ffc7
+		summarizeBy: none
+		sourceColumn: cod_fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column desc_fonte
+		dataType: string
+		lineageTag: 6297e7ea-b162-40a2-8db4-114299033fc1
+		summarizeBy: none
+		sourceColumn: desc_fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pes
+		dataType: double
+		lineageTag: 7605043f-7ea7-4514-a1a6-5f0593408a8b
+		summarizeBy: sum
+		sourceColumn: n_pes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_fonte_rend = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_04_3_fontes_rd.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"cod_regiao", Int64.Type}, {"cod_fonte", Int64.Type}, {"desc_fonte", type text}, {"n_pes", type number}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([desc_fonte] <> "Total")),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Linhas Filtradas","Renda Trabalho","Renda do trabalho",Replacer.ReplaceText,{"desc_fonte"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","outras fontes","Outras fontes",Replacer.ReplaceText,{"desc_fonte"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","Benefícios"," Benefícios de programas de transferência de renda",Replacer.ReplaceText,{"desc_fonte"})
+				in
+				    #"Valor Substituído2"
+
+	annotation PBI_ResultType = Table
+

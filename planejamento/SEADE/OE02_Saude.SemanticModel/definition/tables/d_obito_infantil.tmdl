@@ -1,0 +1,64 @@
+table d_obito_infantil
+	lineageTag: d4fe6fb4-3926-4b04-bc6e-80534efd1749
+
+	column co_cat_inf
+		dataType: int64
+		formatString: 0
+		lineageTag: 84989eee-ae50-453a-9e60-0e0204a318f9
+		summarizeBy: none
+		sourceColumn: co_cat_inf
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_cat_inf
+		dataType: string
+		lineageTag: 2af8e7d8-72b5-4034-b71e-ce3a17cb78c0
+		summarizeBy: none
+		sourceColumn: no_cat_inf
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_mtdd_i
+		dataType: string
+		lineageTag: 2bbc5a7f-13e0-4328-8531-07f596a7b6fb
+		summarizeBy: none
+		sourceColumn: no_mtdd_i
+		sortByColumn: or_mttd_i1
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_mttd_i1
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b8c8086-de67-412b-8854-22263b5d6ad1
+		summarizeBy: none
+		sourceColumn: or_mttd_i1
+
+		annotation SummarizationSetBy = Automatic
+
+	column aux_sel_mt
+		dataType: int64
+		formatString: 0
+		lineageTag: 21ae7870-f769-4a05-9b83-6746e85e9eb1
+		summarizeBy: none
+		sourceColumn: aux_sel_mt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_obito_infantil-509e024f-39ea-4b21-8355-fdd25aa392c5 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_rotulo.xlsx"), null, true),
+				    d_mtdd_inf_Sheet = Fonte{[Item="d_mtdd_inf",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_mtdd_inf_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_cat_inf", Int64.Type}, {"no_cat_inf", type text}, {"no_mtdd_i", type text}, {"or_mttd_i1", Int64.Type}, {"aux_sel_mt", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

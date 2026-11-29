@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE07_ctx_meio_amb"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1a4fcdcf-2992-823d-4e6f-21fbe2e8783b"
+  }
+}

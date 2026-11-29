@@ -1,0 +1,137 @@
+table f_matric_est
+	lineageTag: 7edaea0e-e8b0-4c13-9c27-e88481dcd7f7
+
+	measure tot_matr_est = CALCULATE(SUM(f_matric_est[n_matric]),f_matric_est[rede]="estadual")
+		formatString: #,0
+		lineageTag: bcae50a6-bca0-4372-aefe-e77095b6a705
+
+	measure tot_matr_pub = CALCULATE(SUM(f_matric_est[n_matric]),f_matric_est[rede]="publica")
+		formatString: #,0
+		lineageTag: a954a987-0da1-42ee-8bc9-661b3d833036
+
+	measure perc_matr_est = DIVIDE([tot_matr_est],[tot_matr_pub],BLANK())*100
+		formatString: 0.0
+		lineageTag: 839f28c9-357d-4c61-83b7-a2bd4ff0f9e2
+
+	measure perc_matr_est_SP =
+			
+			VAR matr_est_SP = CALCULATE(SUM(f_matric_est[n_matric]),f_matric_est[rede]="estadual",ISTEXT(d_agr_regiao[no_agr_reg]), ISTEXT(d_muni_ppa[no_muni]))
+			VAR matr_pub_SP = CALCULATE(SUM(f_matric_est[n_matric]),f_matric_est[rede]="publica",ISTEXT(d_agr_regiao[no_agr_reg]), ISTEXT(d_muni_ppa[no_muni]))
+			RETURN
+			DIVIDE(matr_est_SP,matr_pub_SP,BLANK())*100
+		formatString: 0.0
+		lineageTag: 989c641c-4757-44d2-bd17-af2e022cf717
+
+	measure LmSuMap_%matr =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[perc_matr_est],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc1",
+			                                    [perc_matr_est]
+			                                    ),[perc1]>0),
+			                        [perc1],
+			                    DESC),
+			                [perc1])
+			            )
+		formatString: 0.0
+		lineageTag: 81e2bab1-2340-4572-ba25-dc8d13dde2b4
+
+	measure LmInMap_%matr = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc1",
+			                                    [perc_matr_est]
+			                        ),[perc1]>0),
+			                        [perc1],
+			                        ASC),
+			                [perc1])
+			            )
+			```
+		formatString: 0.0
+		lineageTag: ed849392-f203-4197-987b-ad8272641782
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 4352b1dc-3fec-4270-a32d-d830833f69f8
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d3fce82-9c0d-47cc-bfd9-0c5d3c8cc8eb
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_et_ens
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e92c533-7639-48fb-b510-10f83169de40
+		summarizeBy: none
+		sourceColumn: cod_et_ens
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_matric
+		dataType: int64
+		formatString: 0
+		lineageTag: 17f86231-3486-4456-9a4f-7caf5f4db472
+		summarizeBy: sum
+		sourceColumn: n_matric
+
+		annotation SummarizationSetBy = Automatic
+
+	column rede
+		dataType: string
+		lineageTag: 7de3926a-a9ef-4bde-a8a4-bf08e30e5705
+		summarizeBy: none
+		sourceColumn: rede
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_matric_est = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_01_1_matricula.csv"),[Delimiter=";", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"n_5000_pub", Int64.Type}, {"n_9000_pu", Int64.Type}, {"n_1200_pu", Int64.Type}, {"n_5000_est", Int64.Type}, {"n_9000_est", Int64.Type}, {"n_1200_est", Int64.Type}}),
+				    #"Colunas Não Dinâmicas" = Table.UnpivotOtherColumns(#"Tipo Alterado", {"cod_ibge7", "ano_ref"}, "Atributo", "Valor"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Não Dinâmicas",{{"Valor", "n_matric"}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Colunas Renomeadas", "Atributo", "Atributo - Copiar"),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Coluna Duplicada",{{"Atributo - Copiar", "rede"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas1","n_5000_pub","publica",Replacer.ReplaceText,{"rede"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","n_9000_pu","publica",Replacer.ReplaceText,{"rede"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","n_1200_pu","publica",Replacer.ReplaceText,{"rede"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","n_5000_est","estadual",Replacer.ReplaceText,{"rede"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído3","n_9000_est","estadual",Replacer.ReplaceText,{"rede"}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Valor Substituído4","n_1200_est","estadual",Replacer.ReplaceText,{"rede"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Valor Substituído5",{{"Atributo", "cod_et_ens"}}),
+				    #"Valor Substituído6" = Table.ReplaceValue(#"Colunas Renomeadas2","n_5000_pub","5000",Replacer.ReplaceText,{"cod_et_ens"}),
+				    #"Valor Substituído7" = Table.ReplaceValue(#"Valor Substituído6","n_5000_est","5000",Replacer.ReplaceText,{"cod_et_ens"}),
+				    #"Valor Substituído8" = Table.ReplaceValue(#"Valor Substituído7","n_9000_pu","9000",Replacer.ReplaceText,{"cod_et_ens"}),
+				    #"Valor Substituído9" = Table.ReplaceValue(#"Valor Substituído8","n_9000_est","9000",Replacer.ReplaceText,{"cod_et_ens"}),
+				    #"Valor Substituído10" = Table.ReplaceValue(#"Valor Substituído9","n_1200_pu","1200",Replacer.ReplaceText,{"cod_et_ens"}),
+				    #"Valor Substituído11" = Table.ReplaceValue(#"Valor Substituído10","n_1200_est","1200",Replacer.ReplaceText,{"cod_et_ens"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Valor Substituído11",{{"cod_et_ens", Int64.Type}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_ResultType = Table
+

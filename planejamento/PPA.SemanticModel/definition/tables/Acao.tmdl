@@ -1,0 +1,127 @@
+table Acao
+	lineageTag: 37f45501-38d8-461a-a0e4-29f9f623793e
+	sourceLineageTag: [dbo].[Acao]
+
+	column Código_Ação
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: f1d79e2c-6b07-4076-be7e-c148e6cea2ac
+		sourceLineageTag: Código_Ação
+		summarizeBy: none
+		sourceColumn: Código_Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Órgão
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: d6867fe8-3d74-43e7-bdea-1ef04c960f7e
+		sourceLineageTag: Código_Órgão
+		summarizeBy: sum
+		sourceColumn: Código_Órgão
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Programa
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: b1fcafa1-3ec8-4924-bc2f-219320abe631
+		sourceLineageTag: Código_Programa
+		summarizeBy: sum
+		sourceColumn: Código_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Produto
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7c9ad89b-390c-4104-8d97-b5951dcb3580
+		sourceLineageTag: Código_Produto
+		summarizeBy: none
+		sourceColumn: Código_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Denominação
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 7b548ca9-f7f2-4f4e-b91a-9a2a596df61d
+		sourceLineageTag: Denominação
+		summarizeBy: none
+		sourceColumn: Denominação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Denominação_Sucinta
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 938baf00-e985-4555-a4f3-6a0a7820e34d
+		sourceLineageTag: Denominação_Sucinta
+		summarizeBy: none
+		sourceColumn: Denominação_Sucinta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: fedf900d-2b0d-4598-98e7-b15f3e8558c6
+		sourceLineageTag: Descrição
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finalidade
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 415df58e-9c4d-455b-b696-590ae939ec59
+		sourceLineageTag: Finalidade
+		summarizeBy: none
+		sourceColumn: Finalidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Formas_de_Implementação
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 28da79d4-be2a-4820-b36a-fed3906b759c
+		sourceLineageTag: Formas_de_Implementação
+		summarizeBy: none
+		sourceColumn: Formas_de_Implementação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_de_Ação
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 9ddd364b-8e2e-4b55-874a-0e4e5c9fd6b2
+		sourceLineageTag: Tipo_de_Ação
+		summarizeBy: none
+		sourceColumn: Tipo_de_Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_e_Nome_Ação
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 5b0e8db0-aeea-4758-aa0a-b4f21fd6dd07
+		sourceLineageTag: Código_e_Nome_Ação
+		summarizeBy: none
+		sourceColumn: Código_e_Nome_Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Acao-00fe4fcf-2cc9-40b6-8942-5bdbd35b45be = entity
+		mode: directLake
+		source
+			entityName: Acao
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

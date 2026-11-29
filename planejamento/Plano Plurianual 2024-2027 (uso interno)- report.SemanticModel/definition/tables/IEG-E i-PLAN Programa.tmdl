@@ -1,0 +1,126 @@
+table 'IEG-E i-PLAN Programa'
+	lineageTag: a1e6ec7c-edcb-4da2-aa21-b766dd36de5c
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: dbda78d6-3bd3-4d2e-ba11-9296b1c92c84
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Apuração'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 698a9a40-1424-4300-a0cf-c0680d92493b
+		summarizeBy: none
+		sourceColumn: Mês Apuração
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Média das Taxas de Coerência de Resultados no Ano'
+		dataType: double
+		lineageTag: ab93b586-1a22-4323-ba11-bbb1821026ce
+		summarizeBy: sum
+		sourceColumn: Média das Taxas de Coerência de Resultados no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Média das Taxas de Coerência de Produto no Ano'
+		dataType: double
+		lineageTag: be12e04a-3c3f-49cc-982a-b8c0fa6ffde6
+		summarizeBy: sum
+		sourceColumn: Média das Taxas de Coerência de Produto no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Índice de Coerência no Ano'
+		dataType: double
+		lineageTag: e811ab50-7185-43b1-b663-a66699d8d99b
+		summarizeBy: sum
+		sourceColumn: Índice de Coerência no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Equilíbrio Orçamentário no Ano'
+		dataType: double
+		lineageTag: 9846c92a-a9e0-474b-afd3-8d14cde38245
+		summarizeBy: sum
+		sourceColumn: Equilíbrio Orçamentário no Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dotação Inicial do Ano'
+		dataType: string
+		lineageTag: 69cac815-12fa-441e-9667-6aed2ea72177
+		summarizeBy: none
+		sourceColumn: Dotação Inicial do Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dotação no Mês'
+		dataType: string
+		lineageTag: 64baf23e-f530-4c16-bc24-0eaaa641ec6f
+		summarizeBy: none
+		sourceColumn: Dotação no Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Taxa de Alteração do Planejamento Inicial'
+		dataType: double
+		lineageTag: 2101169d-a864-4b32-a9c1-04e2ccee963b
+		summarizeBy: sum
+		sourceColumn: Taxa de Alteração do Planejamento Inicial
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Indicadores de Resultado com Desempenho Satisfatório?' = ```
+			
+			var indicadores_insatisfatorios = CALCULATETABLE('Indicador Apuração', 
+			    FILTER(Indicador, Indicador[Categoria Indicador] == "Resultado"), 
+			    FILTER(Programa, Programa[Código Programa] == 'IEG-E i-PLAN Programa'[Código Programa]),
+			    FILTER('Indicador Apuração', NOT('Indicador Apuração'[Resultado do Ano Satisfatório?]) &&
+			        'Indicador Apuração'[Mês Apuração] == 'IEG-E i-PLAN Programa'[Mês Apuração]))
+			RETURN ISBLANK(COUNTROWS(indicadores_insatisfatorios))
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7781ae68-dc32-4d5e-8811-6a9499c998a7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Índice de Coerência Válido?' = AND(-1000 <= 'IEG-E i-PLAN Programa'[Índice de Coerência no Ano], 'IEG-E i-PLAN Programa'[Índice de Coerência no Ano] <= 1000)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3c8f0fb3-f035-45c0-94f2-fd0cf47c48ec
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'IEG-E i-PLAN Programa' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos%20Compartilhados/CPMRs/PowerBI/Indicadores%20Programas%20PPA%202024-2027/Dados/ieg_programas.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Replaced Value" = Table.ReplaceValue(#"Promoted Headers","inf","∞",Replacer.ReplaceText,{"Média das Taxas de Coerência de Resultados no Ano", "Média das Taxas de Coerência de Produto no Ano", "Índice de Coerência no Ano", "Equilíbrio Orçamentário no Ano"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"Código Programa", Int64.Type}, {"Mês Apuração", type date}, {"Média das Taxas de Coerência de Resultados no Ano", type number}, {"Média das Taxas de Coerência de Produto no Ano", type number}, {"Índice de Coerência no Ano", type number}, {"Equilíbrio Orçamentário no Ano", type number}, {"Taxa de Alteração do Planejamento Inicial", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

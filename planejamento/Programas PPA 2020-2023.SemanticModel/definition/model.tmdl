@@ -1,0 +1,31 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Arquivo Indicadores","Unidade Orçamentária","Regiões Administrativas SEADE","Políticas Públicas","Programa","Órgão Responsável Programa","Órgão","Produto","Produto ODS","Indicador","Apuração","Produto Beneficiários"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.117.984.0 (23.05)
+
+ref table DateTableTemplate_f7ae24af-6cc4-4f9b-85e6-941cfb444081
+ref table 'Unidade Orçamentária'
+ref table 'Regiões Administrativas SEADE'
+ref table 'Políticas Públicas'
+ref table Programa
+ref table 'Órgão Responsável Programa'
+ref table Órgão
+ref table Produto
+ref table 'Produto ODS'
+ref table Indicador
+ref table Apuração
+ref table LocalDateTable_3504bdca-8c74-46e6-879f-ca9708b702c8
+ref table _Medidas
+ref table 'Produto Beneficiários'
+
+ref cultureInfo pt-BR
+

@@ -1,0 +1,67 @@
+table d_titulo
+	lineageTag: 91207dcd-1e86-4709-9bc3-fa37c6fc666d
+
+	column co_adm_ind
+		dataType: int64
+		formatString: 0
+		lineageTag: 189461e7-f676-4ec2-818d-753ea6331830
+		summarizeBy: sum
+		sourceColumn: co_adm_ind
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_tema
+		dataType: string
+		lineageTag: 51c43040-b7ee-4b03-a28f-72e6812159da
+		summarizeBy: none
+		sourceColumn: no_tema
+
+		annotation SummarizationSetBy = Automatic
+
+	column ti_grafico
+		dataType: string
+		lineageTag: aba59ff3-f381-4ade-8758-9b2180fc16fa
+		summarizeBy: none
+		sourceColumn: ti_grafico
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_rotulo
+		dataType: string
+		lineageTag: 677252ad-a327-4a50-820e-28857ce6d26a
+		summarizeBy: none
+		sourceColumn: no_rotulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_aba
+		dataType: string
+		lineageTag: 408dcf69-4adf-4b58-8332-a7ad3708107c
+		summarizeBy: none
+		sourceColumn: no_aba
+
+		annotation SummarizationSetBy = Automatic
+
+	column nt_rodape
+		dataType: string
+		lineageTag: c7c1ae6f-9ff3-4a88-b0aa-0dc25b96cc29
+		summarizeBy: none
+		sourceColumn: nt_rodape
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_titulo-c2786a83-2dd3-4e60-bcaa-55bc9c65690f = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_rotulo.xlsx"), null, true),
+				    d_titulo_Sheet = Fonte{[Item="d_titulo",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_titulo_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_adm_ind", Int64.Type}, {"no_tema", type text}, {"ti_grafico", type text}, {"no_rotulo", type text}, {"no_aba", type text}, {"nt_rodape", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

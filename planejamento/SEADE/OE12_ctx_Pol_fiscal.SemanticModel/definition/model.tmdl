@@ -1,0 +1,26 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["f_financas","d_agr_regiao","d_muni_ppa","d_periodo","d_titulo","f_pop_nv"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+
+ref table f_financas
+ref table DateTableTemplate_648dce34-aec5-4004-afd6-214a34454c92
+ref table Variáveis
+ref table d_agr_regiao
+ref table d_muni_ppa
+ref table d_periodo
+ref table LocalDateTable_0d6ef657-0442-4763-9ce1-21e1c4b8e151
+ref table d_titulo
+ref table f_pop_nv
+
+ref cultureInfo pt-BR
+

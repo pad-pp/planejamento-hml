@@ -1,0 +1,89 @@
+table f_pos_ocup
+	lineageTag: ffae1245-0a84-4e83-8450-50a76fc147ec
+
+	measure n_ocupados = SUM(f_pos_ocup[n_pessoas])
+		formatString: #,0
+		lineageTag: 34ed1c68-093f-4027-90f3-cad1d1c76133
+
+	measure vl_%_pos_ocup = DIVIDE([n_ocupados],[tot_ocupados],BLANK())*100
+		formatString: 0.0
+		lineageTag: 697078fb-e1b6-421e-93ef-75395e22d20e
+
+	measure vl_%_ocup_SP =
+			
+			CALCULATE(DIVIDE([n_ocupados],[tot_ocupados],BLANK())*100,ISTEXT(d_reg_ibge[no_agr_reg]))
+		formatString: 0.0
+		lineageTag: 65d57213-6a98-409f-b963-0d4869757bf4
+
+	measure mapa2_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_%_pos_ocup],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "perc2",[vl_%_pos_ocup]),
+			                        [perc2],
+			                        0),
+			                [perc2])
+			    )
+		formatString: 0.0
+		lineageTag: b57dfdd8-fd8e-44da-a8f5-635ffa2e6792
+
+	measure mapa2_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_ibge[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_ibge[no_agr_reg]),
+			                        "perc2",[vl_%_pos_ocup]),
+			                        [perc2])
+			                )
+		formatString: 0.0
+		lineageTag: 98b73015-30d2-49a7-b678-0c70485e9e5a
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 291f5c65-e50e-4fc3-b639-732f9d685ba9
+		summarizeBy: none
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: e146eb0d-9dee-47c0-bfdb-458b3d2311d6
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_pos_ocup
+		dataType: string
+		lineageTag: 0dab309c-e0a7-4c29-bfe0-9c83ae880bef
+		summarizeBy: none
+		sourceColumn: cat_pos_ocup
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c9e7013-cb3f-43d2-8add-16ee475fcdab
+		summarizeBy: sum
+		sourceColumn: n_pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_pos_ocup = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_08_2_pos_oc.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"cat_pos_ocup", type text}, {"n_pessoas", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

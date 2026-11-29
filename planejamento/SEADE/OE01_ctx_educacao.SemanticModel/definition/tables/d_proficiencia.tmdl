@@ -1,0 +1,65 @@
+table d_proficiencia
+	lineageTag: 8d6c08a0-7304-46b2-9164-09d79473c2b9
+
+	column co_prof
+		dataType: int64
+		formatString: 0
+		lineageTag: 312a40b5-bef6-4a67-ab84-3394577eece9
+		summarizeBy: none
+		sourceColumn: co_prof
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_prof1
+		dataType: string
+		lineageTag: dce3dd35-4ad2-4218-9953-5a63a8198207
+		summarizeBy: none
+		sourceColumn: no_prof1
+		sortByColumn: or_prof1
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_prof2
+		dataType: string
+		lineageTag: 01a96591-8b1d-45db-9a37-7d3c8587ba45
+		summarizeBy: none
+		sourceColumn: no_prof2
+		sortByColumn: no_prof1
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_prof1
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ac3bf11-5fa4-4b10-8c7d-3b49260aabfe
+		summarizeBy: sum
+		sourceColumn: or_prof1
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_prof2
+		dataType: int64
+		formatString: 0
+		lineageTag: 884ab760-6f89-42ea-9214-0eb78b3e31d7
+		summarizeBy: sum
+		sourceColumn: or_prof2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_proficiencia = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_rotulo.xlsx"), null, true),
+				    d_proficiencia_Sheet = Fonte{[Item="d_proficiencia",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_proficiencia_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_prof", Int64.Type}, {"no_prof1", type text}, {"no_prof2", type text}, {"or_prof1", Int64.Type}, {"or_prof2", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

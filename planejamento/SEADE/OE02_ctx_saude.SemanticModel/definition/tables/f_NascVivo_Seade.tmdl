@@ -1,0 +1,42 @@
+table f_NascVivo_Seade
+	lineageTag: 6753e00c-1245-4165-98c3-e443f0c0f81d
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 776abead-7563-48e0-b1ec-326a81fab0e1
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: b3413674-7467-430b-bf21-17aa0bac9a9f
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_nv_seade
+		dataType: int64
+		formatString: 0
+		lineageTag: fd8730a8-a01e-4d69-8a4d-da7ebb5f5c3f
+		summarizeBy: sum
+		sourceColumn: n_nv_seade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_NascVivo_Seade = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_02_3_NascVivo.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"n_nv_seade", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

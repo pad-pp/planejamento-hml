@@ -1,0 +1,109 @@
+table f_mae20anos
+	lineageTag: 0332552f-fa9d-444a-a832-fd37256ee7d7
+
+	measure n_nv_seade = SUM(f_NascVivo_Seade[n_nv_seade])
+		formatString: #,0
+		lineageTag: 65d4ccda-39bd-47d6-9191-d4e7f4d927f8
+
+	measure n_nv_mae20a = ```
+			CALCULATE(SUM(f_mae20anos[n_nasc_vv]),f_mae20anos[cat_nv_mae]="menor20anos") 
+			```
+		formatString: #,0
+		lineageTag: 6017aa8f-6976-4514-896d-409b17ceee3b
+
+	measure vl_%_nv_m20a = DIVIDE([n_nv_mae20a],[n_nv_seade],0)*100
+		formatString: 0.0
+		lineageTag: 964ba561-61ea-4567-b1f9-1a09228d86ff
+
+	measure vl_%_nv_m20a_sp = CALCULATE(DIVIDE([n_nv_mae20a],[n_nv_seade],BLANK())*100,ISTEXT(d_agr_regiao[no_agr_reg]), ISTEXT(d_muni_ppa[no_muni]))
+		formatString: 0.0
+		lineageTag: 26d45e5f-38c7-4bd8-a0e9-c61f88d0b114
+
+	measure LmInMap_4 = ```
+			
+			 VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 VAR minimo = MINX(TOPN(
+			                        1,
+			                        ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc4",
+			                                    [vl_%_nv_m20a]
+			                        ),
+			                        [perc4],
+			                        ASC),
+			                [perc4])
+			 RETURN
+			            IF(selec_muni," ",
+			                IF(minimo>0,minimo,0)
+			            )
+			```
+		formatString: 0.0
+		lineageTag: ac2690c7-b07f-4609-8531-e4fec4240485
+
+	measure LmSuMap_4 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[vl_%_nv_m20a],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc4",
+			                                    [vl_%_nv_m20a]
+			                                    ),[perc4]>0),
+			                        [perc4],
+			                    DESC),
+			                [perc4])
+			            )
+		lineageTag: 028c70a1-563b-49a6-8fb1-4c2d86dd1aee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 513ea24b-2b50-46f4-a3f4-552984cd102f
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_nv_mae
+		dataType: string
+		lineageTag: 95415fe5-3b30-43e2-8d8c-c511b66f9aa3
+		summarizeBy: none
+		sourceColumn: cat_nv_mae
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: c1977e3f-4c88-44a1-aa13-c5a249ead5b0
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_nasc_vv
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f5014b6-19ca-4e17-adde-656b98727704
+		summarizeBy: sum
+		sourceColumn: n_nasc_vv
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_mae20anos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_02_4_mae20anos.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"cat_nv_mae", type text}, {"ano_ref", Int64.Type}, {"n_nasc_vv", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

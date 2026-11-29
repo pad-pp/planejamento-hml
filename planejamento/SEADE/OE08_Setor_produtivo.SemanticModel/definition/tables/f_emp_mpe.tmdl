@@ -1,0 +1,213 @@
+table f_emp_mpe
+	lineageTag: 4e3ecd1a-394c-4b7c-8167-cafbe1a1538c
+
+	measure emprg_mpe = SUM(f_emp_mpe[n_emp_mpe])
+		formatString: #,0
+		lineageTag: be2a5804-e413-4334-9074-9a5b2a0cfdf4
+
+	measure emprg_mpe_sp = CALCULATE(SUM(f_emp_mpe[n_emp_mpe]),ISTEXT(d_agr_regiao[no_agr_reg]), ISTEXT(d_muni_ppa[no_muni]))
+		formatString: #,0
+		lineageTag: 77e9ff21-4a49-453e-8639-20d717874aec
+
+	measure LmInMap_mpe = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "total2",
+			                                    [emprg_mpe]
+			                        ),[total2]>0),
+			                        [total2],
+			                        ASC),
+			                [total2])
+			            )
+			```
+		formatString: #,0
+		lineageTag: 45cea9ba-d027-4201-9be7-de423b2ecd9a
+
+	measure LmSuMap_mpe =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[emprg_mpe],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "total2",
+			                                    [emprg_mpe]
+			                                    ),[total2]>0),
+			                        [total2],
+			                    DESC),
+			                [total2])
+			            )
+		formatString: #,0
+		lineageTag: afa7af06-2e5a-4359-bf2f-a5c1b07ef835
+
+	measure Fx_emp_mpe = ```
+			
+			VAR selec_rg = HASONEFILTER(d_agr_regiao[no_agr_reg])
+			VAR regiao_sel = SELECTEDVALUE(d_agr_regiao[no_agr_reg])
+			RETURN
+			IF(selec_rg,IF(regiao_sel<>BLANK(),
+			                    IF([emprg_mpe]<100,1,
+			                        IF(AND([emprg_mpe]>=100,[emprg_mpe]<500),2,
+			                            IF(AND([emprg_mpe]>=500,[emprg_mpe]<1000),3,
+			                                IF(AND([emprg_mpe]>=1000,[emprg_mpe]<2000),4,
+			                                    IF(AND([emprg_mpe]>=2000,[emprg_mpe]<5000),5,
+			                                        IF(AND([emprg_mpe]>=5000,[emprg_mpe]<10000),6,
+			                                            IF(AND([emprg_mpe]>=10000,[emprg_mpe]<200000),7,
+			                                                IF([emprg_mpe]>=200000,8,
+			                                                    BLANK()
+			                                                )
+			                                            )
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )       
+			                    ),
+			                    IF([emprg_mpe]=0,BLANK(),
+			                        IF([emprg_mpe]<100,1,
+			                            IF(AND([emprg_mpe]>=100,[emprg_mpe]<500),2,
+			                                IF(AND([emprg_mpe]>=500,[emprg_mpe]<1000),3,
+			                                    IF(AND([emprg_mpe]>=1000,[emprg_mpe]<2000),4,
+			                                        IF(AND([emprg_mpe]>=2000,[emprg_mpe]<5000),5,
+			                                            IF(AND([emprg_mpe]>=5000,[emprg_mpe]<10000),6,
+			                                                IF(AND([emprg_mpe]>=10000,[emprg_mpe]<200000),7,
+			                                                    IF([emprg_mpe]>=200000,8,
+			                                                        BLANK()
+			                                                    )
+			                                                )
+			                                            )
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )       
+			                    )
+			                ),
+			            IF([emprg_mpe]<100,1,
+			                IF(AND([emprg_mpe]>=100,[emprg_mpe]<500),2,
+			                    IF(AND([emprg_mpe]>=500,[emprg_mpe]<1000),3,
+			                        IF(AND([emprg_mpe]>=1000,[emprg_mpe]<2000),4,
+			                            IF(AND([emprg_mpe]>=2000,[emprg_mpe]<5000),5,
+			                                IF(AND([emprg_mpe]>=5000,[emprg_mpe]<10000),6,
+			                                    IF(AND([emprg_mpe]>=10000,[emprg_mpe]<200000),7,
+			                                        IF([emprg_mpe]>=200000,8,
+			                                            BLANK()
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+			                )       
+			            )                
+			)
+			```
+		formatString: 0
+		lineageTag: e88ea592-2e3f-40d3-9f3f-fbae43519b1f
+
+	measure Fx_leg_emp_mpe = ```
+			
+			SWITCH([Fx_emp_mpe], 
+			        1,"Até 99",
+			        2,"De 100 a 499",
+			        3,"De 500 a 999",
+			        4,"De 1.000 a 1.999",
+			        5,"De 2.000 a 4.999",
+			        6,"De 5.000 a 99.999",
+			        7,"De 100.000 a 199.999",
+			        8,"200.000 ou mais"
+			    )
+			```
+		lineageTag: 1033f9c7-d4fb-4c1d-8510-7a1584cab5cc
+
+	measure LmInMap_fxMpe = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Valor2",
+			                                    [emprg_mpe],
+			                                    "Fx2",
+			                                    [Fx_leg_emp_mpe]
+			                                    ),[Valor2]>=0
+			                                ),
+			                        [Valor2],
+			                        ASC),
+			                [Fx2])
+			            )
+			```
+		lineageTag: 3416131d-7f09-452f-8863-6710be5bd597
+
+	measure LmSuMap_fxMpe =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[Fx_leg_emp_mpe],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Valor2",
+			                                    [emprg_mpe],
+			                                    "Fx2",
+			                                    [Fx_leg_emp_mpe]
+			                                    ),[Valor2]>=0),
+			                        [Valor2],
+			                        DESC),
+			                [Fx2])
+			            )
+		lineageTag: a39a1971-b246-4d78-9b90-83578c4082a6
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 21d63cea-5004-4ea1-a374-28c2ee96d015
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: ce62932d-6498-4b88-80c7-8fd5aecdd378
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_emp_mpe
+		dataType: int64
+		formatString: #,0
+		lineageTag: 56b7f780-c72c-46d2-a101-5e6932a4c887
+		summarizeBy: sum
+		sourceColumn: n_emp_mpe
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_emp_mpe = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_08_2_emp_mpe.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"n_emp_mpe", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

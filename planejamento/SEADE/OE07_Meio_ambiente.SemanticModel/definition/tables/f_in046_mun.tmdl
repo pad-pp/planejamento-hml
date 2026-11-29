@@ -1,0 +1,200 @@
+table f_in046_mun
+	lineageTag: c5d06471-fcad-4bf7-94b9-af389c1c8569
+
+	measure vl_in046_map = SUM(f_in046_mun[IN046])
+		formatString: 0.0
+		lineageTag: 1fd3c732-88e5-466e-9e43-7f2f16daac3c
+
+	measure vl_in046 =
+			
+			VAR selec_muni = HASONEFILTER(d_muni_ppa[no_muni])
+			RETURN
+			            IF(selec_muni,[vl_in046_map],
+			                          SUM(f_in046_sp[IN046])
+			            )
+		formatString: 0.0
+		lineageTag: 24e628fa-ca7e-403a-a454-e6f6c737357a
+
+	measure n_muni = COUNT(f_in046_mun[IN046])
+		formatString: 0
+		lineageTag: b61f26b0-5d09-4c73-a8e9-b576e43419f1
+
+	measure esg_trat =
+			
+			VAR
+			selec_mun = HASONEFILTER(d_muni_ppa[no_muni])
+			RETURN
+			IF(selec_mun,SUM(f_in046_mun[ES006])+SUM(f_in046_mun[ES015]),
+			            [esg_trat_sp])
+		formatString: #,0.0
+		lineageTag: 4d5790e1-b020-49a4-aa8c-6682ff946297
+
+	measure agu_cons =
+			
+			VAR
+			selec_mun = HASONEFILTER(d_muni_ppa[no_muni])
+			RETURN
+			IF(selec_mun,SUM(f_in046_mun[AG010])-SUM(f_in046_mun[AG019]),
+			            [agu_cons_sp])
+		formatString: #,0.0
+		lineageTag: 05088ff9-e7fd-4348-bdd4-09b8e36fa10a
+
+	measure LmInMap_in046 =
+			
+			VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			VAR vl_menor = MINX(TOPN(
+			                        1,
+			                        ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                            "ind2",
+			                                            [vl_in046_map]
+			                                        ),
+			                        [ind2],
+			                        ASC),
+			                    [ind2])
+			RETURN
+			            IF(selec_muni," ",
+			                    IF(AND(COUNT(f_in046_mun[IN046])>0,vl_menor=0),"Igual a 0",
+			                        IF(AND(vl_menor>0,vl_menor<60),"De 0,1 a 59,9",
+			                            IF(AND(vl_menor>=60,vl_menor<85),"De 60 a 84,9",
+			                                IF(AND(vl_menor>=85,vl_menor<100),"De 85 a 99,9",
+			                                    IF(vl_menor>=100,"Igual a 100",
+			                                        BLANK()
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+			            )
+		lineageTag: 9ef2033f-a11a-4dca-98a3-56fac7721308
+
+	measure LmSuMap_in046 =
+			
+			VAR reg_selec = HASONEFILTER(d_muni_ppa[no_muni])
+			VAR lim_sup = IF(reg_selec,[vl_in046_map],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                        "vl_maior",[vl_in046_map]),
+			                        [vl_maior],
+			                        DESC),
+			                [vl_maior])
+			    )
+			RETURN
+			            IF(reg_selec,
+			                    IF(AND(COUNT(f_in046_mun[IN046])>0,lim_sup=0),"Igual a 0",
+			                        IF(AND(lim_sup>0,lim_sup<60),"De 0,1 a 59,9",
+			                            IF(AND(lim_sup>=60,lim_sup<85),"De 60 a 84,9",
+			                                IF(AND(lim_sup>=85,lim_sup<100),"De 85 a 99,9",
+			                                    IF(lim_sup>=100,"Igual a 100",BLANK()))))),
+			                    IF(AND(COUNT(f_in046_mun[IN046])>0,lim_sup=0),"Igual a 0",
+			                        IF(AND(lim_sup>0,lim_sup<60),"De 0,1 a 59,9",
+			                            IF(AND(lim_sup>=60,lim_sup<85),"De 60 a 84,9",
+			                                IF(AND(lim_sup>=85,lim_sup<100),"De 85 a 99,9",
+			                                    IF(lim_sup>=100,"Igual a 100",
+			                                        BLANK()))))))
+		lineageTag: 001c8391-cfce-4272-8443-3bb5ab8d2236
+
+	measure Fx_in046 = ```
+			
+			            IF(AND(COUNT(f_in046_mun[IN046])>0,[vl_in046_map]=0),1,
+			                IF(AND([vl_in046_map]>0,[vl_in046_map]<60),2,
+			                    IF(AND([vl_in046_map]>=60,[vl_in046_map]<85),3,
+			                        IF(AND([vl_in046_map]>=85,[vl_in046_map]<100),4,
+			                            IF([vl_in046_map]>=100,5,
+			                                BLANK()
+			                            )
+			                        )
+			                    )
+			                )
+			            )
+			```
+		formatString: 0
+		lineageTag: ec50168d-3015-4b33-b0a5-9b16f4bb8319
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d92b8fd-862a-4f32-a998-576512d68df6
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: dd2e28f8-c1ec-495f-9309-217f93157db9
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_servico
+		dataType: string
+		lineageTag: 0f85733d-6865-469c-a5d0-63623206e6d0
+		summarizeBy: none
+		sourceColumn: tipo_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column AG010
+		dataType: double
+		lineageTag: 52f6174b-3af1-4f7d-bc4f-cf57fad251d4
+		summarizeBy: sum
+		sourceColumn: AG010
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AG019
+		dataType: double
+		lineageTag: 5073b7bf-759f-48ae-a697-e99b693ccf25
+		summarizeBy: sum
+		sourceColumn: AG019
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ES006
+		dataType: double
+		lineageTag: 81096ea4-61ec-4a04-8fb2-4e16cea7a305
+		summarizeBy: sum
+		sourceColumn: ES006
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ES015
+		dataType: int64
+		formatString: 0
+		lineageTag: f079c837-f823-43c4-9c75-19822f2b9c68
+		summarizeBy: sum
+		sourceColumn: ES015
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN046
+		dataType: double
+		lineageTag: d3924639-42f7-4632-81b8-cb37e7112bbf
+		summarizeBy: sum
+		sourceColumn: IN046
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_in046_mun = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_07_2_SNISin046_mn.csv"),[Delimiter=";", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Código do Município", Int64.Type}, {"Ano de Referência", Int64.Type}, {"Tipo de serviço", type text}, {"AG010 - Volume de água consumido", type number}, {"AG019 - Volume de água tratada exportado", type number}, {"ES006 - Volume de esgotos tratado", type number}, {"ES015 - Volume de esgoto bruto exportado tratado nas instalações do importador", Int64.Type}, {"IN046 - Índice de esgoto tratado referido à água consumida", type number}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"Código do Município", "cod_ibge6"}, {"Ano de Referência", "ano_ref"}, {"Tipo de serviço", "tipo_servico"}, {"AG010 - Volume de água consumido", "AG010"}, {"AG019 - Volume de água tratada exportado", "AG019"}, {"ES006 - Volume de esgotos tratado", "ES006"}, {"ES015 - Volume de esgoto bruto exportado tratado nas instalações do importador", "ES015"}, {"IN046 - Índice de esgoto tratado referido à água consumida", "IN046"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

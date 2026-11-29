@@ -1,0 +1,74 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 056b5bb1-6c31-4672-9b71-3feee218aca2
+	fromColumn: f_obito_infantil_Seade.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 97143353-a119-4c6c-a6c0-6a7127f26dcc
+	fromColumn: f_obito_infantil_Seade.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship fa52d91d-06ea-45a4-ae56-6ea0eabc24b9
+	fromColumn: f_obito_infantil_Seade.no_cat_inf
+	toColumn: d_obito_infantil.no_cat_inf
+
+relationship AutoDetected_b101ab29-80db-4a7d-a786-788aa9f455f8
+	fromColumn: f_pop_nv.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_d5666f91-1665-44c5-a113-4b65cccc6921
+	fromColumn: f_pop_nv.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship AutoDetected_3c14207f-59a7-4d5f-b5cb-e337c0ab942a
+	fromColumn: f_esperanca_vida.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_98f917d7-380d-4912-a054-6cb709e1de53
+	fromColumn: f_obito_dcnt.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_63539b5d-50dc-41e0-bc9d-42af73a74273
+	fromColumn: f_obito_dcnt.co_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+
+relationship AutoDetected_f98aafc3-e3b3-4640-8931-3e83a26ea925
+	fromColumn: f_esperanca_vida.co_sexo
+	toColumn: d_sexo.co_sexo
+
+relationship 0fa02b97-9cfd-46b1-a406-4e1bdaae6c47
+	fromColumn: f_esperanca_vida.co_regiao2
+	toColumn: d_reg_IBGE.co_agr_reg
+
+relationship AutoDetected_a0ac06f3-5f80-4ef4-8992-9c111d5c1b85
+	fromColumn: f_esperanca_vida_SP.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_d0dc7742-63a4-416b-836a-fb840d392194
+	fromColumn: f_esperanca_vida_SP.co_sexo
+	toColumn: d_sexo.co_sexo
+
+relationship AutoDetected_f2f4cc75-c447-46a2-aaec-e70b8851f863
+	fromColumn: f_nasc_vivo_Seade.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship e7b17533-9732-e57c-b643-face3d8b397a
+	fromColumn: f_nasc_vivo_Seade.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_482d83cb-bd0b-45f6-9b05-22bb42cdf3bb
+	fromColumn: f_obito_materno_n.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_a668575d-a17e-4ee9-8053-26121b378d59
+	fromColumn: f_obito_materno_n.co_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+

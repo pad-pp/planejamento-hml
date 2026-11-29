@@ -1,0 +1,34 @@
+table Produto_Beneficiarios
+	lineageTag: 917c449c-921c-4e8e-a013-2f38d206d925
+	sourceLineageTag: [dbo].[Produto_Beneficiarios]
+
+	column Código_Produto
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7625336b-8f7e-42e2-b493-55bd961293af
+		sourceLineageTag: Código_Produto
+		summarizeBy: none
+		sourceColumn: Código_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Beneficiário
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 7f25ffed-df08-4ca2-98dd-fcb3fcabe299
+		sourceLineageTag: Beneficiário
+		summarizeBy: none
+		sourceColumn: Beneficiário
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Produto_Beneficiarios-d6502520-2add-402b-bd85-db2cb3db2dd0 = entity
+		mode: directLake
+		source
+			entityName: Produto_Beneficiarios
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

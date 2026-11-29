@@ -1,0 +1,374 @@
+table 'Pontos de Atenção Programa'
+	lineageTag: e7996272-9487-4894-a9d1-1c8d56e9b1f3
+
+	column 'Índice de Coerência no Ano'
+		dataType: double
+		isHidden
+		lineageTag: 9ce90090-c1c4-4e8d-9560-bd31c491d034
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Índice de Coerência no Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Código Programa'
+		formatString: 0
+		lineageTag: 8cc99198-0cf1-449d-b462-b059418b86fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Programa[Código Programa]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: c913de23-e4fb-4688-bdb7-ee9a3b897081
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Anos[Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DotacaoNoMes
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 7cefb236-06b3-425f-af15-e9ba8fe1bef5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DotacaoNoMes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'Última Apuração Indicadores'
+		formatString: mmmm" de "yyyy
+		lineageTag: 952a32c9-5090-481c-854a-7f0bdb1f698b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Última Apuração Indicadores]
+
+		variation Variation
+			isDefault
+			relationship: 83b03518-d5bd-4b8a-9a5e-8d39f6a76337
+			defaultHierarchy: LocalDateTable_f0e46c04-cdce-47b1-95aa-fef0f56ee668.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column CoerenciaID
+		formatString: 0
+		lineageTag: 7cd36028-47bb-478f-a656-59df9f2933b2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CoerenciaID]
+
+		annotation SummarizationSetBy = User
+
+	column 'Índice de Coerência Ano Anterior'
+		isHidden
+		lineageTag: febd873c-eabc-4efe-9c65-bfa46109c82b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Índice de Coerência Ano Anterior]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Última Apuração Indicadores do Ano'
+		isHidden
+		formatString: General Date
+		lineageTag: 285e3d99-ca10-4183-87e6-edf0140b5953
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Última Apuração Indicadores do Ano]
+
+		variation Variation
+			isDefault
+			relationship: 1b78daee-95c7-4f60-8ce4-974dbdb06293
+			defaultHierarchy: LocalDateTable_625edeaa-d883-4018-ad32-991f5fbfe3e5.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Última Apuração Indicadores Ano Anterior'
+		isHidden
+		formatString: General Date
+		lineageTag: 7f1981c2-448f-48d1-bba6-566922025b51
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Última Apuração Indicadores Ano Anterior]
+
+		variation Variation
+			isDefault
+			relationship: 263b0474-9efc-4f6d-9ece-781cafe4c7c9
+			defaultHierarchy: LocalDateTable_7aa70c42-3e0f-448a-b2af-37d819ee89a4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Índice de Coerência'
+		lineageTag: ebe39c9f-500e-40d4-8c6b-48d66e4b0002
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Índice de Coerência]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Pontos de Atenção Programa' = calculated
+		mode: import
+		source = ```
+				
+				VAR ProgramaAno = GENERATEALL(DISTINCT('Programa'[Código Programa]), DISTINCT('Anos'[Ano]))
+				VAR ProgramaAnoUltimaApuracao =
+				    // A ideia aqui é buscar o último mês do ano em que todos os indicadores (resultado e produto) tiveram apuração no mesmo mês,
+				    // pois supostamente isso permitiria fazer uma análise mais adequada do quanto as entregas de produto estão influenciando os resultados ou não.
+				    // Na prática, dada a variabilidade de periodicidades (maioria dos indicadores de resultado são semestrais e anuais), corre-se o risco de só calcular o índice em dezembro.
+				    ADDCOLUMNS(
+				        ProgramaAno,
+				        "Última Apuração Indicadores do Ano",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR IndicadoresAtivos =
+				            CALCULATETABLE(
+				                VALUES(Indicador[Código Indicador]),
+				                Indicador[Código Programa] = vProg,
+				                Indicador[Ano inicial] <= vAno,
+					            ISBLANK(Indicador[Ano final]) || Indicador[Ano final] >= vAno
+				            )
+				        VAR IndicadoresNaoDescontinuados = 
+				            FILTER(IndicadoresAtivos,
+				                VAR codIndic = [Código Indicador]
+				                RETURN COUNTROWS(
+				                    FILTER(
+				                        'Indicador Descontinuado', 
+				                        'Indicador Descontinuado'[Código Indicador] = codIndic
+				                        && YEAR('Indicador Descontinuado'[Início]) <= vAno
+				                        && YEAR('Indicador Descontinuado'[Fim]) >= vAno
+				                    )
+				                ) = 0
+				            )
+				        VAR QtdIndicadores = COUNTROWS(IndicadoresNaoDescontinuados)
+				        RETURN IF(
+				                QtdIndicadores = 0,
+				                BLANK(),
+				                MAXX(
+				                    FILTER(
+				                        VALUES('Meses PPA'[Mês]),
+				                        VAR MesAtual = 'Meses PPA'[Mês]
+				                        RETURN
+				                            YEAR(MesAtual) = vAno
+				                                && CALCULATE(
+				                                    DISTINCTCOUNT('Indicador Apuração'[Código Indicador]),
+				                                    'Indicador Apuração'[Código Indicador] IN IndicadoresNaoDescontinuados,
+				                                    'Indicador Apuração'[Mês Apuração] = MesAtual,
+				                                    'Indicador Apuração'[Houve Apuração no Mês?] || 'Indicador Apuração'[Apuração Não Realizada Indevidamente]
+				                                ) = QtdIndicadores
+				                    ),
+				                    'Meses PPA'[Mês]
+				                )
+				            )
+				    )
+				VAR ProgramaAnoComCoerencia = ADDCOLUMNS(
+				    ProgramaAnoUltimaApuracao,
+				    "Índice de Coerência no Ano",
+				    VAR vProg = [Código Programa]
+				    VAR vAno = [Ano]
+				    VAR UltimoMesSincronia = [Última Apuração Indicadores do Ano]
+				    RETURN
+				        IF(
+				            ISBLANK(UltimoMesSincronia),
+				            BLANK(),
+				            MAXX(
+				                FILTER(
+				                    'IEG-E i-PLAN Programa',
+				                    'IEG-E i-PLAN Programa'[Código Programa] = vProg
+				                        && YEAR('IEG-E i-PLAN Programa'[Mês Apuração]) = vAno
+				                        && 'IEG-E i-PLAN Programa'[Mês Apuração] = UltimoMesSincronia
+				                        && 'IEG-E i-PLAN Programa'[Índice de Coerência Válido?] = TRUE()
+				                ),
+				                'IEG-E i-PLAN Programa'[Índice de Coerência no Ano]
+				            )
+				        )
+				    )
+				VAR ProgramaAnoAnteriorComCoerencia = ADDCOLUMNS(
+				    ProgramaAnoComCoerencia,
+				    "Índice de Coerência Ano Anterior",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vIndiceAno = [Índice de Coerência no Ano]
+				        RETURN IF (
+				            NOT ISBLANK(vIndiceAno),
+				            BLANK(),
+				            // busca último ano anterior com índice real
+				            MAXX(
+				                TOPN(1,
+				                    FILTER(
+				                        ProgramaAnoComCoerencia,
+				                        [Código Programa] = vProg
+				                            && [Ano] < vAno
+				                            && NOT ISBLANK([Índice de Coerência no Ano])
+				                    ),
+				                    [Ano], DESC
+				                ),
+				                [Índice de Coerência no Ano]
+				            )
+				        ),
+				    "Última Apuração Indicadores Ano Anterior",
+				        VAR vProg = [Código Programa]
+				        VAR vAno = [Ano]
+				        VAR vIndiceAno = [Índice de Coerência no Ano]
+				        RETURN IF (
+				            NOT ISBLANK(vIndiceAno),
+				            BLANK(),
+				            // busca último ano anterior com índice real
+				            MAXX(
+				                TOPN(1,
+				                    FILTER(
+				                        ProgramaAnoComCoerencia,
+				                        [Código Programa] = vProg
+				                            && [Ano] < vAno
+				                            && NOT ISBLANK([Índice de Coerência no Ano])
+				                    ),
+				                    [Ano], DESC
+				                ),
+				                [Última Apuração Indicadores do Ano]
+				            )
+				        )
+				)
+				VAR CoerenciaAnosUnificada = ADDCOLUMNS(
+				    ProgramaAnoAnteriorComCoerencia,
+				    "Índice de Coerência", COALESCE([Índice de Coerência no Ano], [Índice de Coerência Ano Anterior]),
+				    "Última Apuração Indicadores", COALESCE([Última Apuração Indicadores do Ano], [Última Apuração Indicadores Ano Anterior])
+				)
+				RETURN ADDCOLUMNS(
+				    CoerenciaAnosUnificada,
+				    "CoerenciaID",
+				        // Árvore de decisão de qual é a classificação da coerência:
+				        // 1) Programa de apoio administrativo - escolhe Coerência "Apoio Administrativo"
+				        // 2) Não há indicadores não descontinuados, então nem dá para calcular índice de coerência - escolhe Coerência "Sem Indicadores"
+				        // 3) Se encontrar um índice de coerência pro ano, escolhe o Coerencia[ID] conforme as faixas de valores máximos da tabela
+				        // 4) Se não encontrar índice de coerência no ano, tenta usar um válido do ano anterior - se não encontrou - escolhe Coerência "Pendente"
+				        VAR vIndice = [Índice de Coerência]
+				        VAR vProg = [Código Programa]
+				        VAR vCategoriaProg = LOOKUPVALUE(Programa[Classificação Programa], Programa[Código Programa], vProg)
+				        VAR vAno = [Ano]
+				        // Todas as categorias de indicador existentes na base
+				        VAR TodasCategoriasIndicador = CALCULATETABLE(
+				            VALUES(Indicador[Categoria Indicador]),
+				            NOT ISBLANK(Indicador[Categoria Indicador])
+				        )
+				        VAR IndicadoresAtivos =
+				            CALCULATETABLE(
+				                VALUES(Indicador[Código Indicador]),
+				                Indicador[Código Programa] = vProg,
+				                Indicador[Ano inicial] <= vAno,
+				                ISBLANK(Indicador[Ano final]) || Indicador[Ano final] >= vAno
+				            )
+				        VAR IndicadoresNaoDescontinuados = 
+				            FILTER(
+				                IndicadoresAtivos,
+				                VAR codIndic = [Código Indicador]
+				                RETURN
+				                    COUNTROWS(
+				                        FILTER(
+				                            'Indicador Descontinuado', 
+				                            'Indicador Descontinuado'[Código Indicador] = codIndic
+				                                && YEAR('Indicador Descontinuado'[Início]) <= vAno
+				                                && YEAR('Indicador Descontinuado'[Fim]) >= vAno
+				                        )
+				                    ) = 0
+				            )
+				        // Categorias de indicador efetivamente presentes entre os não descontinuados
+				        VAR CategoriasPresentes =
+				            CALCULATETABLE(
+				                VALUES(Indicador[Categoria Indicador]),
+				                Indicador[Código Indicador] IN IndicadoresNaoDescontinuados
+				            )
+				        VAR HaTodasAsCategoriasIndicadores = COUNTROWS(EXCEPT(TodasCategoriasIndicador, CategoriasPresentes)) = 0
+				
+				        RETURN
+				            IF(
+				                // Prioridade 1: Programas de Apoio Administrativo
+				                vCategoriaProg = "Apoio Administrativo",
+				                MAXX(
+				                        FILTER(
+				                            'Coerência',
+				                            'Coerência'[Classificação Coerência] = "Apoio Administrativo"
+				                        ),
+				                        'Coerência'[ID]
+				                    ),
+				                IF(
+				                    // Prioridade 2: Não há todos os tipos de indicador → "Sem Indicadores"
+				                    NOT HaTodasAsCategoriasIndicadores,
+				                    MAXX(
+				                        FILTER(
+				                            'Coerência',
+				                            'Coerência'[Classificação Coerência] = "Sem Indicadores"
+				                        ),
+				                        'Coerência'[ID]
+				                    ),
+				                    IF(
+				                        // Prioridade 4: se não encontrou índice em nenhum ano, aí marca como pendente mesmo
+				                        ISBLANK(vIndice),
+				                        MAXX(
+				                            FILTER(
+				                                'Coerência',
+				                                'Coerência'[Classificação Coerência] = "Pendente"
+				                            ),
+				                            'Coerência'[ID]
+				                        ),
+				                        // Prioridade 3: se encontrou índice neste ano ou em anterior, aí usa a classificação do mais recente
+				                        VAR vLimite =
+				                            MINX(
+				                                FILTER(
+				                                    'Coerência',
+				                                    NOT ISBLANK('Coerência'[Índice de Coerência Máximo])
+				                                        &&
+				                                    vIndice <= 'Coerência'[Índice de Coerência Máximo]
+				                                ),
+				                                'Coerência'[Índice de Coerência Máximo]
+				                            )
+				                        RETURN MAXX(
+				                            FILTER(
+				                                'Coerência',
+				                                'Coerência'[Índice de Coerência Máximo] = vLimite
+				                            ),
+				                            'Coerência'[ID]
+				                        )
+				                    )
+				                )
+				            ),
+				    "DotacaoNoMes",
+				        VAR CodigoPrograma = [Código Programa]
+				        VAR Ano = [Ano]
+				        VAR DotProd =
+				            SUMX(
+				                FILTER(
+				                    'Pontos de Atenção Produto',
+				                    [Código Programa] = CodigoPrograma
+				                        && [Ano] = Ano
+				                ),
+				                [DotacaoNoMes]
+				            )
+				        VAR DotAcao =
+				            SUMX(
+				                FILTER(
+				                    'Ação Apuração',
+				                    [Código Programa] = CodigoPrograma
+				                        && YEAR([Mês Apuração]) = Ano
+				                        && [É Última Apuração do Ano?]
+				                ),
+				                [Dotação no Mês]
+				            )
+				        RETURN COALESCE(COALESCE(DotProd, DotAcao), 0)
+				)
+				```
+
+	annotation PBI_Id = 18e3ac30241d4c0796fa19872fdb886d
+

@@ -1,0 +1,54 @@
+table f_idesp_sp
+	lineageTag: bd6a4c97-5659-4609-a3bc-fbbf962cc42f
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: c389341b-3faa-48bc-865f-526113dc0e14
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_regiao
+		dataType: string
+		lineageTag: a8ec479a-1fef-49e2-8594-afd93bdba9b1
+		summarizeBy: none
+		sourceColumn: cat_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge
+		dataType: int64
+		formatString: 0
+		lineageTag: 42570bf3-ce18-4b55-9504-2313d20f4cb9
+		summarizeBy: sum
+		sourceColumn: co_ibge
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_ide_e
+		dataType: double
+		formatString: 0.00
+		lineageTag: c9cfa423-3734-4268-8482-063b7cca7405
+		summarizeBy: sum
+		sourceColumn: vl_ide_e
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_idesp_sp-d51e246f-66d1-4cce-a841-37b6b3c1e135 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_01_1_idesp.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"cat_regiao", type text}, {"co_ibge", Int64.Type}, {"vl_idesp_em", type number}, {"vl_idesp_zero", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([cat_regiao] = "Estado de São Paulo")),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"vl_idesp_zero"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Colunas Removidas", each ([vl_idesp_em] <> 0)),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas1",{{"vl_idesp_em", "vl_ide_e"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+

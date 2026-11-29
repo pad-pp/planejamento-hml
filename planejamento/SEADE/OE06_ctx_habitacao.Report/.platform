@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE06_ctx_habitacao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0ee928d0-6daf-8a4a-474d-b7e04b01f856"
+  }
+}

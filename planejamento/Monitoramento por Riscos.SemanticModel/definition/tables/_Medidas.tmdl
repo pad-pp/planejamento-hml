@@ -1,0 +1,395 @@
+table _Medidas
+	lineageTag: 06382402-aa11-44b4-8b3c-7780415b4c71
+
+	measure 'Produto Filtrado' = IF(SELECTEDVALUE(Produto[Nome Produto], "") == "INDICADORES DE RESULTADO", "", "Produto")
+		lineageTag: 5db9b424-e21a-4997-8fdb-ea4997339107
+
+	measure 'Percentual Mínimo de Execução de Meta Física' = 0.8
+		lineageTag: 528cdcb9-c1c5-4c77-9b22-e4ff9e53367e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Percentual Máximo de Execução de Meta Física' = 1.2
+		lineageTag: 339dd94f-2fbf-4637-bfb2-c0bdfd1f3ef3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtde Programas com Indicador de Resultado com baixo desempenho?' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Resultado',
+			        'Pontos de Atenção Resultado'[IndicadorResultadoRuim] = TRUE()
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: 793c7287-f1d6-4d9f-ba4c-cd0dd9304cc3
+
+	measure 'Qtde Liquidação muito menor que esperado' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Produto',
+			        'Pontos de Atenção Produto'[Liquidação muito menor que esperado?] = TRUE()
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: 14ec7f4a-e746-4cdc-9595-5bca2dd19c2f
+
+	measure 'Qtde Entrega física nula com liquidação > 0' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Produto',
+			        'Pontos de Atenção Produto'[Entrega física nula com liquidação > 0?] = TRUE()
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: a027d5c7-94b8-44dd-b0f4-3cd11a9b8e42
+
+	measure 'Qtde Entrega Físico muito menor que a Meta Proporcional ao Ano' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Indicador',
+			        'Pontos de Atenção Indicador'[Entrega Física muito menor que a Meta Proporcional ao Ano?] = TRUE()
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: 87ab71b0-b62d-49ae-8996-5efaf6f8d132
+
+	measure 'Qtde Entrega Físico muito maior que a Meta Proporcional ao Ano' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Indicador',
+			        'Pontos de Atenção Indicador'[Entrega Física muito maior que a Meta Proporcional ao Ano?] = TRUE()
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: 05da0d75-2756-49b7-b1cf-2e4cdf63876f
+
+	measure 'Qtde Entrega física e Liquidação nulas com dotação > 0' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Produto',
+			        'Pontos de Atenção Produto'[Entrega física e Liquidação nulas com dotação > 0?] = TRUE()
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: db67aa5e-020b-4173-b145-60358673f083
+
+	measure 'Qtde Percentual de Entrega Física muito menor que Percentual de Liquidação' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Produto',
+			        'Pontos de Atenção Produto'[Percentual de Entrega Física muito menor que Percentual de Liquidação?] = TRUE()
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: b1f392ad-e1d6-446a-b2ed-9440485f2f3a
+
+	measure 'Qtde Percentual de Entrega Física muito maior que Percentual de Liquidação' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Produto',
+			        'Pontos de Atenção Produto'[Percentual de Entrega Física muito maior que Percentual de Liquidação?] = TRUE()
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: b71f5595-2d70-4295-aaa0-8f01ade6917a
+
+	measure 'Qtde Programas com Coerência >= 0,2' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Programa',
+			        'Pontos de Atenção Programa'[Índice de Coerência no Ano] >= 0.2
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: 309ec89d-b405-4702-9393-d4ba50bad99e
+
+	measure '% Orçamento em Risco (Crítico + Alto)' = DIVIDE([Orçamento em Risco], SUM('Risco Programa'[DotacaoNoMes]))
+		formatString: 0.0%
+		displayFolder: Riscos PPA
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-222222222222
+
+	measure 'Orçamento em Risco' =
+			CALCULATE(
+			    SUM('Risco Programa'[DotacaoNoMes]),
+			    'Risco Programa'[Código Risco] >= 3
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Riscos PPA
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-444444444444
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Coerência Boa' =
+			SWITCH(SELECTEDVALUE('Risco Programa'[CoerenciaScore]),
+			    4.0, "Incoerente",
+			    1.0, "Baixa Coerência",
+			    0.0, "Coerente"
+			)
+		displayFolder: Riscos Programa
+		lineageTag: b1c2d3e4-f5a6-7890-abcd-555555555555
+
+	measure 'Qtd Pontos de Atenção Programa' = COALESCE(COUNTROWS('PAt Programa'), 0)
+		formatString: 0
+		displayFolder: Riscos Programa
+		lineageTag: b1c2d3e4-f5a6-7890-abcd-666666666666
+
+	measure 'Pontos PAt (Programa)' =
+			VAR vTipo = SELECTEDVALUE('Tipo PAt'[Tipo PAt])
+			RETURN SWITCH(vTipo,
+			    "Incoerência", SUM('Risco Programa'[CoerenciaScore]),
+			    "P I", SUM('Risco Programa'[PAt_I_Score]),
+			    "P II", SUM('Risco Programa'[PAt_II_Score]),
+			    "P III", SUM('Risco Programa'[PAt_III_Score]),
+			    "P IV", SUM('Risco Programa'[PAt_IV_Score]),
+			    "P V", SUM('Risco Programa'[PAt_V_Score]),
+			    "P VI", SUM('Risco Programa'[PAt_VI_Score]),
+			    "P VII", SUM('Risco Programa'[PAt_VII_Score]),
+			    "P VIII", SUM('Risco Programa'[PAt_VIII_Score])
+			)
+		formatString: 0.0
+		displayFolder: Riscos Programa
+		lineageTag: b1c2d3e4-f5a6-7890-abcd-777777777777
+
+	measure 'Pontos PAt (Produto)' =
+			VAR vTipo = SELECTEDVALUE('Tipo PAt'[Tipo PAt])
+			RETURN SWITCH(vTipo,
+			    "MEF", SUM('Risco Produto'[MEF_Score]),
+			    "Info", SUM('Risco Produto'[Perguntas Score]),
+			    "P I", SUM('Risco Produto'[PAt_I_Score]),
+			    "P II", SUM('Risco Produto'[PAt_II_Score]),
+			    "P III", SUM('Risco Produto'[PAt_III_Score]),
+			    "P IV", SUM('Risco Produto'[PAt_IV_Score]),
+			    "P V", SUM('Risco Produto'[PAt_V_Score]),
+			    "P VI", SUM('Risco Produto'[PAt_VI_Score]),
+			    "P VII", SUM('Risco Produto'[PAt_VII_Score])
+			)
+		displayFolder: Riscos Produto
+		lineageTag: b1c2d3e4-f5a6-7890-abcd-888888888888
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Gauge PAt' =
+			VAR vTipo = SELECTEDVALUE('Tipo PAt'[Tipo PAt])
+			VAR _qtd = SWITCH(vTipo,
+			    "Incoerência", [Qtde Programas com Coerência >= 0,2],
+			    "MEF", [Qtde MEF fora do esperado],
+			    "P I", [Qtde Liquidação muito menor que esperado],
+			    "P II", [Qtde Entrega física nula com liquidação > 0],
+			    "P III", [Qtde Entrega Físico muito menor que a Meta Proporcional ao Ano],
+			    "P IV", [Qtde Entrega Físico muito maior que a Meta Proporcional ao Ano],
+			    "P V", [Qtde Entrega física e Liquidação nulas com dotação > 0],
+			    "P VI", [Qtde Percentual de Entrega Física muito menor que Percentual de Liquidação],
+			    "P VII", [Qtde Percentual de Entrega Física muito maior que Percentual de Liquidação],
+			    "P VIII", [Qtde Programas com Indicador de Resultado com baixo desempenho?],
+			    BLANK()
+			)
+			RETURN COALESCE(_qtd, 0)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: a9dd6fbf-f202-471a-ac49-b8bb846d6fdb
+
+	measure 'Max Gauge PAt' =
+			VAR vTipo = SELECTEDVALUE('Tipo PAt'[Tipo PAt])
+			RETURN SWITCH(vTipo,
+			    "Incoerência", COUNTROWS('Pontos de Atenção Programa'),
+			    "MEF", COUNTROWS('Pontos de Atenção Produto'),
+			    "P I", COUNTROWS('Pontos de Atenção Produto'),
+			    "P II", COUNTROWS('Pontos de Atenção Produto'),
+			    "P III", COUNTROWS('Pontos de Atenção Indicador'),
+			    "P IV", COUNTROWS('Pontos de Atenção Indicador'),
+			    "P V", COUNTROWS('Pontos de Atenção Produto'),
+			    "P VI", COUNTROWS('Pontos de Atenção Produto'),
+			    "P VII", COUNTROWS('Pontos de Atenção Produto'),
+			    "P VIII", COUNTROWS('Pontos de Atenção Resultado'),
+			    COUNTROWS('Pontos de Atenção Programa')
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-999999999999
+
+	measure 'Cor Gauge PAt' =
+			
+			VAR _percentual = DIVIDE([Valor Gauge PAt], [Max Gauge PAt])
+			RETURN SWITCH(TRUE(),
+			    ISBLANK(_percentual) || _percentual < 0.33, LOOKUPVALUE('Coerência'[Cor], 'Coerência'[Ordem], 1),
+			    _percentual < 0.66, LOOKUPVALUE('Coerência'[Cor], 'Coerência'[Ordem], 2),
+			    LOOKUPVALUE('Coerência'[Cor], 'Coerência'[Ordem], 3)
+			)
+		displayFolder: Pontos de Atenção
+		lineageTag: 32dee671-dc9d-499b-85cd-bbab4ec84e75
+
+	measure MFE =
+			CALCULATE(
+				SUM('Apuração Físico-Financeira'[Meta do Ano]),
+				FILTER('Apuração Físico-Financeira', [É Última Apuração do Ano?])
+			)
+		displayFolder: Índices Produto
+		lineageTag: 63720e15-ac1d-48eb-8f89-e5aa0cb586aa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ER =
+			CALCULATE(
+				SUM('Apuração Físico-Financeira'[Valor Apurado Acumulado no Ano]),
+				FILTER('Apuração Físico-Financeira', 'Apuração Físico-Financeira'[É Última Apuração do Ano?])
+			)
+		displayFolder: Índices Produto
+		lineageTag: be98a0bd-54c6-4062-9583-705491238182
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Execução Física' = DIVIDE([ER], [MFE])
+		formatString: 0.0%
+		displayFolder: Índices Produto
+		lineageTag: pct-exec-fis-001
+
+	measure LE =
+			SUMX(
+				VALUES('Apuração Físico-Financeira'[Código Produto]),
+				CALCULATE(
+					MAX('Apuração Físico-Financeira'[Liquidação Esperada no Ano]),
+					FILTER('Apuração Físico-Financeira', [É Última Apuração do Ano?])
+				)
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: Índices Produto
+		lineageTag: d429e1d5-1838-481e-ba53-b8c1509be57e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure VL =
+			SUMX(
+				VALUES('Apuração Físico-Financeira'[Código Produto]),
+				CALCULATE(
+					MAX('Apuração Físico-Financeira'[Liquidação Acumulada no Ano]),
+					ALL('Apuração Físico-Financeira')
+				)
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: Índices Produto
+		lineageTag: 87f3519b-8378-4217-9346-0c1d0dbd646d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure VE = [LE] * [% Execução Física]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Índices Produto
+		lineageTag: ve-idx-prod-001
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure VEL = DIVIDE([VE] - [VL], [VL])
+		formatString: 0.0%
+		displayFolder: Índices Produto
+		lineageTag: vel-idx-prod-001
+
+	measure 'MFE Mensal' =
+			CALCULATE(
+			    SUM('Apuração Físico-Financeira'[Meta do Ano]),
+			    ALL('Apuração Físico-Financeira')
+			)
+		formatString: 0
+		displayFolder: Índices Produto
+		lineageTag: mfe-mensal-001
+
+	measure 'ER Mensal' =
+			CALCULATE(
+			    SUM('Apuração Físico-Financeira'[Valor Apurado Acumulado no Ano]),
+			    ALL('Apuração Físico-Financeira')
+			)
+		formatString: 0
+		displayFolder: Índices Produto
+		lineageTag: er-mensal-001
+
+	measure 'LE Mensal' =
+			SUMX(
+				VALUES('Apuração Físico-Financeira'[Código Produto]),
+				CALCULATE(
+				    MAX('Apuração Físico-Financeira'[Liquidação Esperada no Ano]),
+				    ALL('Apuração Físico-Financeira')
+				)
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: Índices Produto
+		lineageTag: c4631d2c-0ff9-41df-bbf4-8294c62a3ecf
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'VL Mensal' =
+			SUMX(
+				VALUES('Apuração Físico-Financeira'[Código Produto]),
+				CALCULATE(
+					MAX('Apuração Físico-Financeira'[Liquidação Acumulada no Ano]),
+					ALL('Apuração Físico-Financeira')
+				)
+			)
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		displayFolder: Índices Produto
+		lineageTag: 22d58704-2c5f-436d-95dc-c07eb0475954
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'VE Mensal' = [LE Mensal] * DIVIDE([ER Mensal], [MFE Mensal])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: Índices Produto
+		lineageTag: ve-mensal-001
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Ciclo Plurianual' =
+			
+			VAR AnoInicial =
+			    CALCULATE(
+			        MIN('Meses PPA'[Ano]),
+			        REMOVEFILTERS('Meses PPA')
+			    )
+			RETURN
+			    FORMAT(AnoInicial, "0")
+			        & " - "
+			        & FORMAT(AnoInicial + 3, "0")
+		lineageTag: fadd9838-4c1e-4eff-b190-ed71ede34358
+
+	measure 'Qtde MEF fora do esperado' =
+			COUNTROWS(
+			    FILTER(
+			        'Pontos de Atenção Produto',
+			        'Pontos de Atenção Produto'[MEF fora do esperado?] = TRUE()
+			    )
+			)
+		formatString: 0
+		displayFolder: Pontos de Atenção
+		lineageTag: ba7a87b0-673b-49bb-9e00-8851c49817f6
+
+	measure 'Qtd Pontos de Atenção Produto' = COALESCE(COUNTROWS('PAt Produto'), 0)
+		displayFolder: Riscos Produto
+		lineageTag: 1eef8340-dc10-431c-aee7-0e4a40df8163
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column _Medidas
+		formatString: 0
+		lineageTag: e9ce40fa-e036-4dea-b926-a68965ef3549
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [_Medidas]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas-c8267982-f00d-4b9e-acb9-14bf4138c978 = calculated
+		mode: import
+		source = Row("_Medidas", BLANK())
+
+	annotation PBI_Id = 40120ee0ed734f22824095957c8c8848
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

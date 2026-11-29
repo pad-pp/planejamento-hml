@@ -1,0 +1,335 @@
+{
+  "config": "{\"version\":\"5.52\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY23SU04\",\"type\":2,\"version\":\"5.43\"}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"slowDataSourceSettings\":{\"isCrossHighlightingDisabled\":false,\"isSlicerSelectionsButtonEnabled\":false,\"isFilterSelectionsButtonEnabled\":false,\"isFieldWellButtonEnabled\":false,\"isApplyAllButtonEnabled\":false},\"linguisticSchemaSyncVersion\":2,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true,\"filterPaneHiddenInEditMode\":true,\"useEnhancedTooltips\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}],\"outspacePane\":[{\"properties\":{\"expanded\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY23SU04",
+            "path": "BaseThemes/CY23SU04.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    },
+    {
+      "resourcePackage": {
+        "items": [
+          {
+            "name": "botao2_ODS8873099385201504.png",
+            "path": "botao2_ODS8873099385201504.png",
+            "type": 100
+          },
+          {
+            "name": "icone_ODS1636623385101263684.png",
+            "path": "icone_ODS1636623385101263684.png",
+            "type": 100
+          },
+          {
+            "name": "icone_ODS17021950810837351842.png",
+            "path": "icone_ODS17021950810837351842.png",
+            "type": 100
+          },
+          {
+            "name": "icone_ODS427345552335594103.png",
+            "path": "icone_ODS427345552335594103.png",
+            "type": 100
+          },
+          {
+            "name": "icone_ODS812278207027349275.png",
+            "path": "icone_ODS812278207027349275.png",
+            "type": 100
+          },
+          {
+            "name": "icone_ODS99174791208049262.png",
+            "path": "icone_ODS99174791208049262.png",
+            "type": 100
+          }
+        ],
+        "name": "RegisteredResources",
+        "type": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{\"relationships\":[{\"source\":\"52474821ea8bb356940c\",\"target\":\"1881cf0b3701a01781e2\",\"type\":3},{\"source\":\"1881cf0b3701a01781e2\",\"target\":\"52474821ea8bb356940c\",\"type\":3}],\"visibility\":1}",
+      "displayName": "Página 2",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSectiona7610d3c2ff24a0db178",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"1881cf0b3701a01781e2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":829.44,\"y\":300,\"z\":6000,\"width\":450,\"height\":282,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"d_periodo1.ano_ref\"},{\"queryRef\":\"Sum(f_tic_dom.vl_%_g1)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_periodo\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"f_tic_dom\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"},\"Name\":\"d_periodo1.ano_ref\",\"NativeReferenceName\":\"Ano\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"vl_%_g1\"}},\"Function\":0},\"Name\":\"Sum(f_tic_dom.vl_%_g1)\",\"NativeReferenceName\":\"% população de 16 anos ou mais que utilizou governo eletrônico\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"}}}]},\"columnProperties\":{\"d_periodo1.ano_ref\":{\"displayName\":\"Ano\"},\"Sum(f_tic_dom.vl_%_g1)\":{\"displayName\":\"% população de 16 anos ou mais que utilizou governo eletrônico\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"total\":[{\"properties\":{\"totals\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"columnFormatting\":[{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'maxColor'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'minColor'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'foreground'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.Operações de Crédito\"}},{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B7B5DC'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação do IPTU\"}},{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B7B5DC'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação de ISS\"}},{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B7B5DC'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.Receita Corrente Líquida/Receita Corrente\"}},{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B7B5DC'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.IPTU/Receita Corrente\"}},{\"properties\":{\"styleHeader\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"alignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Center'\"}}}},\"selector\":{\"metadata\":\"d_periodo1.ano_ref\"}},{\"properties\":{\"dataBars\":{\"minValue\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}},\"maxValue\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}},\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#9A98CE'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"totalMatchingOption\":{\"expr\":{\"Literal\":{\"Value\":\"1L\"}}}}},\"selector\":{\"metadata\":\"Sum(f_tic_dom.vl_%_g1)\"}}],\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"182.51738814307754D\"}}}},\"selector\":{\"metadata\":\"f_financas.Receita Corrente Líquida/Receita Corrente\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"125D\"}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação de ISS\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"185.684832148114D\"}}}},\"selector\":{\"metadata\":\"f_financas.Receitas Municipais Correntes Próprias\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"122D\"}}}},\"selector\":{\"metadata\":\"f_financas.Receitas de Capital\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"134D\"}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação do IPTU\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"141D\"}}}},\"selector\":{\"metadata\":\"f_financas.IPTU/Receita Corrente\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"129D\"}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação de ITBI\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"121.10220829889873D\"}}}},\"selector\":{\"metadata\":\"f_financas.Impostos\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"139D\"}}}},\"selector\":{\"metadata\":\"f_financas.Operações de Crédito\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"155D\"}}}},\"selector\":{\"metadata\":\"f_financas_rcl.Receita Corrente Líquida\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"108D\"}}}},\"selector\":{\"metadata\":\"f_financas.Receita Corrente\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"154D\"}}}},\"selector\":{\"metadata\":\"f_financas.Transferências Correntes\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"54D\"}}}},\"selector\":{\"metadata\":\"d_periodo1.ano_ref\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"223.20634831763957D\"}}}},\"selector\":{\"metadata\":\"Sum(f_tic_dom.vl_%_g1)\"}}],\"columnHeaders\":[{\"properties\":{\"autoSizeColumnWidth\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"alignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Right'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"outlineColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#C8C6C4'\"}}}}}}}],\"grid\":[{\"properties\":{\"gridHorizontalColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#E6E6E6'\"}}}}}}}],\"values\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}}}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'None'\"}}}}}],\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[{\"name\":\"Filter9c00e3153dbc24d1c005\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_periodo\"}},\"Property\":\"ano_ref\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_periodo\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"2015L\"}}],[{\"Literal\":{\"Value\":\"2017L\"}}],[{\"Literal\":{\"Value\":\"2019L\"}}],[{\"Literal\":{\"Value\":\"2021L\"}}],[{\"Literal\":{\"Value\":\"2023L\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0,\"objects\":{\"general\":[{\"properties\":{}}]},\"isHiddenInViewMode\":false}]",
+          "height": 282.00,
+          "width": 450.00,
+          "x": 829.44,
+          "y": 300.00,
+          "z": 6000.00
+        },
+        {
+          "config": "{\"name\":\"18e191bbc699c4b34b66\",\"layouts\":[{\"id\":0,\"position\":{\"x\":7.040392879066912,\"y\":119.68667894413751,\"z\":3000,\"width\":1269.2822590546348,\"height\":14.080785758133825,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"shape\",\"drillFilterOtherVisuals\":true,\"objects\":{\"shape\":[{\"properties\":{\"tileShape\":{\"expr\":{\"Literal\":{\"Value\":\"'line'\"}}}}}],\"rotation\":[{\"properties\":{\"shapeAngle\":{\"expr\":{\"Literal\":{\"Value\":\"0L\"}}}}}],\"fill\":[{\"properties\":{\"fillColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#2A5FFF'\"}}}}}},\"selector\":{\"id\":\"default\"}},{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"outline\":[{\"properties\":{\"lineColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#2A5FFF'\"}}}}}},\"selector\":{\"id\":\"default\"}}]}}}",
+          "filters": "[]",
+          "height": 14.08,
+          "width": 1269.28,
+          "x": 7.04,
+          "y": 119.69,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"1fc42f1984fd3fd9de56\",\"layouts\":[{\"id\":0,\"position\":{\"x\":886,\"y\":30,\"z\":0,\"width\":193.5561734603325,\"height\":90,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"actionButton\",\"drillFilterOtherVisuals\":true,\"objects\":{\"icon\":[{\"properties\":{\"shapeType\":{\"expr\":{\"Literal\":{\"Value\":\"'blank'\"}}}},\"selector\":{\"id\":\"default\"}}],\"shape\":[{\"properties\":{\"roundEdge\":{\"expr\":{\"Literal\":{\"Value\":\"3L\"}}}},\"selector\":{\"id\":\"default\"}}],\"text\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Tempo médio de resposta aos pedidos efetuados com base na Lei de Acesso à informação'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#605E5C'\"}}}}},\"horizontalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'center'\"}}}},\"selector\":{\"id\":\"default\"}},{\"properties\":{\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}}},\"selector\":{\"id\":\"hover\"}}],\"fill\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"fillColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}}},\"selector\":{\"id\":\"hover\"}}],\"outline\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"weight\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}},\"selector\":{\"id\":\"default\"}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"' '\"}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"11D\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"general\":[{\"properties\":{\"altText\":{\"expr\":{\"Literal\":{\"Value\":\"'Indice de Desempenho de alunos de escolas públicas estaduais'\"}}}}}],\"subTitle\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'IDEB Ensino Fundamental (Anos finais)'\"}}}}}],\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'PageNavigation'\"}}},\"navigationSection\":{\"expr\":{\"Literal\":{\"Value\":\"'ReportSectionf376f63fe8ed9b3db12d'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 193.56,
+          "x": 886.00,
+          "y": 30.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"201fbbddde878ee832e3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1159.8029556650247,\"y\":156.0591133004926,\"z\":13000,\"width\":62.95566502463054,\"height\":62.95566502463054,\"tabOrder\":13000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS1636623385101263684.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"showDefaultTooltip\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS16 PAZ, JUSTIÇA E INSTITUIÇÕES EFICAZES'\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=16'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 62.96,
+          "width": 62.96,
+          "x": 1159.80,
+          "y": 156.06,
+          "z": 13000.00
+        },
+        {
+          "config": "{\"name\":\"4b21696f8e9809877703\",\"layouts\":[{\"id\":0,\"position\":{\"x\":4.634926023366997,\"y\":30.127019151885484,\"z\":7000,\"width\":232.90503267419163,\"height\":96.1747149848652,\"tabOrder\":7000}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Gestão pública ágil para um governo digital, transparente, ético, técnico e focado em excelência dos serviços\",\"textStyle\":{\"fontFamily\":\"Segoe UI Light\",\"fontSize\":\"14.6667px\",\"color\":\"#444444\"}}]}]}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 96.17,
+          "width": 232.91,
+          "x": 4.63,
+          "y": 30.13,
+          "z": 7000.00
+        },
+        {
+          "config": "{\"name\":\"52474821ea8bb356940c\",\"layouts\":[{\"id\":0,\"position\":{\"x\":19,\"y\":248,\"z\":5000,\"width\":705,\"height\":342,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"d_periodo1.ano_ref\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(f_tic_dom.vl_%_g1)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_periodo\",\"Type\":0},{\"Name\":\"f1\",\"Entity\":\"f_tic_dom\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"},\"Name\":\"d_periodo1.ano_ref\",\"NativeReferenceName\":\"Ano\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f1\"}},\"Property\":\"vl_%_g1\"}},\"Function\":0},\"Name\":\"Sum(f_tic_dom.vl_%_g1)\",\"NativeReferenceName\":\"Valor\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"}}}]},\"columnProperties\":{\"d_periodo1.ano_ref\":{\"displayName\":\"Ano\"},\"Sum(f_tic_dom.vl_%_g1)\":{\"displayName\":\"Valor\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"valueAxis\":[{\"properties\":{\"showAxisTitle\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"8D\"}}},\"labelColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}},\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}},\"labelPrecision\":{\"expr\":{\"Literal\":{\"Value\":\"0L\"}}}}}],\"categoryAxis\":[{\"properties\":{\"axisType\":{\"expr\":{\"Literal\":{\"Value\":\"'Categorical'\"}}},\"showAxisTitle\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"labelPosition\":{\"expr\":{\"Literal\":{\"Value\":\"'Above'\"}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"y2Axis\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"dataPoint\":[{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#6F6CB9'\"}}}}}},\"selector\":{\"metadata\":\"Sum(f_tic_dom.vl_%_g1)\"}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}},\"text\":{\"expr\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_titulo\"}},\"Property\":\"ti_grafico\"}},\"Function\":3}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}],\"subTitle\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Estado de São Paulo'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"11D\"}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}]}}}",
+          "filters": "[{\"name\":\"Filtercea6a0ef1a6ef2686f69\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_titulo\"}},\"Property\":\"co_adm_ind\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_titulo\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"co_adm_ind\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"1049L\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1,\"objects\":{\"general\":[{\"properties\":{\"requireSingleSelect\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}},{\"name\":\"Filterfbbc6dd71e300a0445eb\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_periodo\"}},\"Property\":\"ano_ref\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_periodo\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"2015L\"}}],[{\"Literal\":{\"Value\":\"2017L\"}}],[{\"Literal\":{\"Value\":\"2019L\"}}],[{\"Literal\":{\"Value\":\"2021L\"}}],[{\"Literal\":{\"Value\":\"2023L\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0,\"objects\":{\"general\":[{\"properties\":{}}]},\"isHiddenInViewMode\":false}]",
+          "height": 342.00,
+          "width": 705.00,
+          "x": 19.00,
+          "y": 248.00,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"5f38559daca46312c628\",\"layouts\":[{\"id\":0,\"position\":{\"x\":992.2167487684729,\"y\":155.17241379310346,\"z\":11000,\"width\":63.84236453201971,\"height\":63.84236453201971,\"tabOrder\":11000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS427345552335594103.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=4'\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS4 EDUCAÇÃO DE QUALIDADE'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 63.84,
+          "width": 63.84,
+          "x": 992.22,
+          "y": 155.17,
+          "z": 11000.00
+        },
+        {
+          "config": "{\"name\":\"65f87b1532f6009fcbac\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1048.9655172413793,\"y\":156.0591133004926,\"z\":9000,\"width\":62.95566502463054,\"height\":62.95566502463054,\"tabOrder\":9000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS812278207027349275.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=8'\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS8 TRABALHO DECENTE E CRESCIMENTO ECONÔMICO'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 62.96,
+          "width": 62.96,
+          "x": 1048.97,
+          "y": 156.06,
+          "z": 9000.00
+        },
+        {
+          "config": "{\"name\":\"71c1124c4bedfd5ef640\",\"layouts\":[{\"id\":0,\"position\":{\"x\":7,\"y\":690,\"z\":4000,\"width\":1271,\"height\":30,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"d_titulo.nt_rodape\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_titulo\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"nt_rodape\"},\"Name\":\"d_titulo.nt_rodape\",\"NativeReferenceName\":\"nt_rodape\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"categoryLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"cardTitle\":[{\"properties\":{\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"card\":[{\"properties\":{\"barShow\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[{\"name\":\"Filter6d04104d100a279141fb\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_titulo\"}},\"Property\":\"co_adm_ind\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_titulo\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"co_adm_ind\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"1049L\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1,\"objects\":{\"general\":[{\"properties\":{\"requireSingleSelect\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}]",
+          "height": 30.00,
+          "width": 1271.00,
+          "x": 7.00,
+          "y": 690.00,
+          "z": 4000.00
+        },
+        {
+          "config": "{\"name\":\"73f333371f94a14e8236\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1103.9408866995075,\"y\":156.0591133004926,\"z\":12000,\"width\":62.95566502463054,\"height\":62.95566502463054,\"tabOrder\":12000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS99174791208049262.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=9'\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS9 INDÚSTRIA, INOVAÇÃO E INFRAESTRUTURA'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 62.96,
+          "width": 62.96,
+          "x": 1103.94,
+          "y": 156.06,
+          "z": 12000.00
+        },
+        {
+          "config": "{\"name\":\"8c769e787862d601ced7\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1106.1126871835386,\"y\":128.45812235908116,\"z\":2000,\"width\":173.5655546378425,\"height\":37.2626614476724,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"botao2_ODS8873099385201504.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS relacionados'\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 37.26,
+          "width": 173.57,
+          "x": 1106.11,
+          "y": 128.46,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"a0859075f099e1735502\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1216,\"y\":156.2533427163969,\"width\":63,\"height\":63,\"z\":10000,\"tabOrder\":10000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS17021950810837351842.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=17'\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS17 PARCERIAS E MEIOS DE IMPLEMENTAÇÃO'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 63.00,
+          "width": 63.00,
+          "x": 1216.00,
+          "y": 156.25,
+          "z": 10000.00
+        },
+        {
+          "config": "{\"name\":\"b80fca91ce403c98c7b3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":4.634926023366997,\"y\":2.3174630116834987,\"z\":8000,\"width\":241.01615321508388,\"height\":50.984186257036974,\"tabOrder\":8000}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Objetivo Estratégico 11\",\"textStyle\":{\"fontFamily\":\"Segoe (Bold)\",\"fontSize\":\"12pt\",\"color\":\"#2a5fff\"}}]}]}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 50.98,
+          "width": 241.02,
+          "x": 4.63,
+          "y": 2.32,
+          "z": 8000.00
+        },
+        {
+          "config": "{\"name\":\"ee74416ace0ce93f534b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1081,\"y\":30,\"z\":1000,\"width\":193.5561734603325,\"height\":90,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"actionButton\",\"drillFilterOtherVisuals\":true,\"objects\":{\"icon\":[{\"properties\":{\"shapeType\":{\"expr\":{\"Literal\":{\"Value\":\"'blank'\"}}}},\"selector\":{\"id\":\"default\"}}],\"shape\":[{\"properties\":{\"roundEdge\":{\"expr\":{\"Literal\":{\"Value\":\"3L\"}}}},\"selector\":{\"id\":\"default\"}}],\"text\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Percentual da população de 16 anos ou mais que utilizou governo eletrônico'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}},\"horizontalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'center'\"}}}},\"selector\":{\"id\":\"default\"}},{\"properties\":{\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}},\"selector\":{\"id\":\"hover\"}}],\"fill\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"fillColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}}},\"selector\":{\"id\":\"hover\"}},{\"properties\":{\"fillColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}}},\"selector\":{\"id\":\"default\"}}],\"outline\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"weight\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}},\"selector\":{\"id\":\"default\"}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"' '\"}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"11D\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"general\":[{\"properties\":{\"altText\":{\"expr\":{\"Literal\":{\"Value\":\"'Indice de Desempenho de alunos de escolas públicas estaduais'\"}}}}}],\"subTitle\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Acesso'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 193.56,
+          "x": 1081.00,
+          "y": 30.00,
+          "z": 1000.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{\"relationships\":[{\"source\":\"80b4dc2eba508d4cccc0\",\"target\":\"f8969490236976a11d5e\",\"type\":3},{\"source\":\"f8969490236976a11d5e\",\"target\":\"80b4dc2eba508d4cccc0\",\"type\":3}],\"visibility\":0}",
+      "displayName": "Página 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSectionf376f63fe8ed9b3db12d",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"04ddeb0838360b5d3522\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1106.1126871835386,\"y\":128.45812235908116,\"z\":3000,\"width\":173.5655546378425,\"height\":37.2626614476724,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"botao2_ODS8873099385201504.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS relacionados'\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 37.26,
+          "width": 173.57,
+          "x": 1106.11,
+          "y": 128.46,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"07e0dae2268057a5e541\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1048.9655172413793,\"y\":156.0591133004926,\"z\":9000,\"width\":62.95566502463054,\"height\":62.95566502463054,\"tabOrder\":9000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS812278207027349275.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=8'\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS8 TRABALHO DECENTE E CRESCIMENTO ECONÔMICO'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 62.96,
+          "width": 62.96,
+          "x": 1048.97,
+          "y": 156.06,
+          "z": 9000.00
+        },
+        {
+          "config": "{\"name\":\"109ed5d8d65f23f0827b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1081,\"y\":30,\"z\":1000,\"width\":193.5561734603325,\"height\":90,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"actionButton\",\"drillFilterOtherVisuals\":true,\"objects\":{\"icon\":[{\"properties\":{\"shapeType\":{\"expr\":{\"Literal\":{\"Value\":\"'blank'\"}}}},\"selector\":{\"id\":\"default\"}}],\"shape\":[{\"properties\":{\"roundEdge\":{\"expr\":{\"Literal\":{\"Value\":\"3L\"}}}},\"selector\":{\"id\":\"default\"}}],\"text\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Percentual da população de 16 anos ou mais que utilizou governo eletrônico'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#605E5C'\"}}}}},\"horizontalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'center'\"}}}},\"selector\":{\"id\":\"default\"}},{\"properties\":{\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}},\"selector\":{\"id\":\"hover\"}}],\"fill\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"fillColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}}},\"selector\":{\"id\":\"hover\"}}],\"outline\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"weight\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}},\"selector\":{\"id\":\"default\"}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"' '\"}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"11D\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"general\":[{\"properties\":{\"altText\":{\"expr\":{\"Literal\":{\"Value\":\"'Indice de Desempenho de alunos de escolas públicas estaduais'\"}}}}}],\"subTitle\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Acesso'\"}}}}}],\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'PageNavigation'\"}}},\"navigationSection\":{\"expr\":{\"Literal\":{\"Value\":\"'ReportSectiona7610d3c2ff24a0db178'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 193.56,
+          "x": 1081.00,
+          "y": 30.00,
+          "z": 1000.00
+        },
+        {
+          "config": "{\"name\":\"27f18e9c31f0d9436412\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1103.9408866995075,\"y\":156.0591133004926,\"z\":12000,\"width\":62.95566502463054,\"height\":62.95566502463054,\"tabOrder\":12000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS99174791208049262.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=9'\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS9 INDÚSTRIA, INOVAÇÃO E INFRAESTRUTURA'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 62.96,
+          "width": 62.96,
+          "x": 1103.94,
+          "y": 156.06,
+          "z": 12000.00
+        },
+        {
+          "config": "{\"name\":\"45c6a4b99f947dd511ce\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1159.8029556650247,\"y\":156.0591133004926,\"z\":13000,\"width\":62.95566502463054,\"height\":62.95566502463054,\"tabOrder\":13000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS1636623385101263684.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"showDefaultTooltip\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS16 PAZ, JUSTIÇA E INSTITUIÇÕES EFICAZES'\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=16'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 62.96,
+          "width": 62.96,
+          "x": 1159.80,
+          "y": 156.06,
+          "z": 13000.00
+        },
+        {
+          "config": "{\"name\":\"4aa1fe4a49910d87c856\",\"layouts\":[{\"id\":0,\"position\":{\"x\":4.634926023366997,\"y\":2.3174630116834987,\"z\":6000,\"width\":241.01615321508388,\"height\":50.984186257036974,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Objetivo Estratégico 11\",\"textStyle\":{\"fontFamily\":\"Segoe (Bold)\",\"fontSize\":\"12pt\",\"color\":\"#2a5fff\"}}]}]}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 50.98,
+          "width": 241.02,
+          "x": 4.63,
+          "y": 2.32,
+          "z": 6000.00
+        },
+        {
+          "config": "{\"name\":\"80b4dc2eba508d4cccc0\",\"layouts\":[{\"id\":0,\"position\":{\"x\":19,\"y\":248,\"z\":7000,\"width\":705,\"height\":342,\"tabOrder\":7000}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"d_periodo1.ano_ref\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(f_tempo.vl_tempo_md)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_periodo\",\"Type\":0},{\"Name\":\"f\",\"Entity\":\"f_tempo\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"},\"Name\":\"d_periodo1.ano_ref\",\"NativeReferenceName\":\"Ano\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"vl_tempo_md\"}},\"Function\":0},\"Name\":\"Sum(f_tempo.vl_tempo_md)\",\"NativeReferenceName\":\"Valor\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"}}}]},\"columnProperties\":{\"d_periodo1.ano_ref\":{\"displayName\":\"Ano\"},\"Sum(f_tempo.vl_tempo_md)\":{\"displayName\":\"Valor\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"valueAxis\":[{\"properties\":{\"showAxisTitle\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"8D\"}}},\"labelColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}},\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}},\"labelPrecision\":{\"expr\":{\"Literal\":{\"Value\":\"0L\"}}}}}],\"categoryAxis\":[{\"properties\":{\"axisType\":{\"expr\":{\"Literal\":{\"Value\":\"'Categorical'\"}}},\"showAxisTitle\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"labelPosition\":{\"expr\":{\"Literal\":{\"Value\":\"'Above'\"}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"y2Axis\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"dataPoint\":[{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#6F6CB9'\"}}}}}},\"selector\":{\"metadata\":\"Sum(f_tempo.vl_tempo_md)\"}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}},\"text\":{\"expr\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_titulo\"}},\"Property\":\"ti_grafico\"}},\"Function\":3}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"12D\"}}}}}],\"subTitle\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Estado de São Paulo'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"11D\"}}}}}]}}}",
+          "filters": "[{\"name\":\"Filtercea6a0ef1a6ef2686f69\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_titulo\"}},\"Property\":\"co_adm_ind\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_titulo\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"co_adm_ind\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"1048L\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1,\"objects\":{\"general\":[{\"properties\":{\"requireSingleSelect\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}},{\"name\":\"Filter9b93ef30891497a2e640\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_periodo\"}},\"Property\":\"ano_ref\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_periodo\",\"Type\":0}],\"Where\":[{\"Condition\":{\"Not\":{\"Expression\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"2007L\"}}],[{\"Literal\":{\"Value\":\"2008L\"}}],[{\"Literal\":{\"Value\":\"2009L\"}}],[{\"Literal\":{\"Value\":\"2010L\"}}],[{\"Literal\":{\"Value\":\"2011L\"}}],[{\"Literal\":{\"Value\":\"2012L\"}}]]}}}}}]},\"type\":\"Categorical\",\"howCreated\":0,\"objects\":{\"general\":[{\"properties\":{\"isInvertedSelectionMode\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"isHiddenInViewMode\":false}]",
+          "height": 342.00,
+          "width": 705.00,
+          "x": 19.00,
+          "y": 248.00,
+          "z": 7000.00
+        },
+        {
+          "config": "{\"name\":\"8829ed8ddc9e355ba4d7\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1216,\"y\":156.2533427163969,\"width\":63,\"height\":63,\"z\":10000,\"tabOrder\":10000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS17021950810837351842.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=17'\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS17 PARCERIAS E MEIOS DE IMPLEMENTAÇÃO'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 63.00,
+          "width": 63.00,
+          "x": 1216.00,
+          "y": 156.25,
+          "z": 10000.00
+        },
+        {
+          "config": "{\"name\":\"899839b4edbb7194ab1d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":992.2167487684729,\"y\":155.17241379310346,\"z\":11000,\"width\":63.84236453201971,\"height\":63.84236453201971,\"tabOrder\":11000}}],\"singleVisual\":{\"visualType\":\"image\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"icone_ODS427345552335594103.png\"}}}}}]},\"vcObjects\":{\"visualLink\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"type\":{\"expr\":{\"Literal\":{\"Value\":\"'WebUrl'\"}}},\"webUrl\":{\"expr\":{\"Literal\":{\"Value\":\"'https://odsbrasil.gov.br/objetivo/objetivo?n=4'\"}}},\"tooltip\":{\"expr\":{\"Literal\":{\"Value\":\"'ODS4 EDUCAÇÃO DE QUALIDADE'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 63.84,
+          "width": 63.84,
+          "x": 992.22,
+          "y": 155.17,
+          "z": 11000.00
+        },
+        {
+          "config": "{\"name\":\"982a5db6f05acd733fbe\",\"layouts\":[{\"id\":0,\"position\":{\"x\":7,\"y\":690,\"z\":4000,\"width\":1271,\"height\":30,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"d_titulo.nt_rodape\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_titulo\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"nt_rodape\"},\"Name\":\"d_titulo.nt_rodape\",\"NativeReferenceName\":\"nt_rodape\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"categoryLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"cardTitle\":[{\"properties\":{\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"card\":[{\"properties\":{\"barShow\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[{\"name\":\"Filter6d04104d100a279141fb\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_titulo\"}},\"Property\":\"co_adm_ind\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_titulo\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"co_adm_ind\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"1048L\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1,\"objects\":{\"general\":[{\"properties\":{\"requireSingleSelect\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}]",
+          "height": 30.00,
+          "width": 1271.00,
+          "x": 7.00,
+          "y": 690.00,
+          "z": 4000.00
+        },
+        {
+          "config": "{\"name\":\"a19e80d6b00ccc2ec891\",\"layouts\":[{\"id\":0,\"position\":{\"x\":7.040392879066912,\"y\":119.68667894413751,\"z\":2000,\"width\":1269.2822590546348,\"height\":14.080785758133825,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"shape\",\"drillFilterOtherVisuals\":true,\"objects\":{\"shape\":[{\"properties\":{\"tileShape\":{\"expr\":{\"Literal\":{\"Value\":\"'line'\"}}}}}],\"rotation\":[{\"properties\":{\"shapeAngle\":{\"expr\":{\"Literal\":{\"Value\":\"0L\"}}}}}],\"fill\":[{\"properties\":{\"fillColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#2A5FFF'\"}}}}}},\"selector\":{\"id\":\"default\"}},{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"outline\":[{\"properties\":{\"lineColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#2A5FFF'\"}}}}}},\"selector\":{\"id\":\"default\"}}]}}}",
+          "filters": "[]",
+          "height": 14.08,
+          "width": 1269.28,
+          "x": 7.04,
+          "y": 119.69,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"eb721a648ad088b595ff\",\"layouts\":[{\"id\":0,\"position\":{\"x\":886,\"y\":30,\"z\":0,\"width\":193.5561734603325,\"height\":90,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"actionButton\",\"drillFilterOtherVisuals\":true,\"objects\":{\"icon\":[{\"properties\":{\"shapeType\":{\"expr\":{\"Literal\":{\"Value\":\"'blank'\"}}}},\"selector\":{\"id\":\"default\"}}],\"shape\":[{\"properties\":{\"roundEdge\":{\"expr\":{\"Literal\":{\"Value\":\"3L\"}}}},\"selector\":{\"id\":\"default\"}}],\"text\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Tempo médio de resposta aos pedidos efetuados com base na Lei de Acesso à Informação'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":0}}}}},\"horizontalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'center'\"}}}},\"selector\":{\"id\":\"default\"}},{\"properties\":{\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}}},\"selector\":{\"id\":\"hover\"}}],\"fill\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"fillColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}}},\"selector\":{\"id\":\"hover\"}},{\"properties\":{\"fillColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":1,\"Percent\":0}}}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}}},\"selector\":{\"id\":\"default\"}}],\"outline\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}},{\"properties\":{\"weight\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}},\"selector\":{\"id\":\"default\"}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"' '\"}}},\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"11D\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}}}}],\"general\":[{\"properties\":{\"altText\":{\"expr\":{\"Literal\":{\"Value\":\"'Indice de Desempenho de alunos de escolas públicas estaduais'\"}}}}}],\"subTitle\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'IDEB Ensino Fundamental (Anos finais)'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 90.00,
+          "width": 193.56,
+          "x": 886.00,
+          "y": 30.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"f8969490236976a11d5e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":829,\"y\":300,\"z\":8000,\"width\":450,\"height\":300,\"tabOrder\":8000}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"d_periodo1.ano_ref\"},{\"queryRef\":\"Sum(f_tempo.vl_tempo_md)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_periodo\",\"Type\":0},{\"Name\":\"f1\",\"Entity\":\"f_tempo\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"},\"Name\":\"d_periodo1.ano_ref\",\"NativeReferenceName\":\"Ano\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f1\"}},\"Property\":\"vl_tempo_md\"}},\"Function\":0},\"Name\":\"Sum(f_tempo.vl_tempo_md)\",\"NativeReferenceName\":\"Tempo médio de resposta aos pedidos efetuados em base na Lei de Acesso à Informação\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"}}}]},\"columnProperties\":{\"d_periodo1.ano_ref\":{\"displayName\":\"Ano\"},\"Sum(f_tempo.vl_tempo_md)\":{\"displayName\":\"Tempo médio de resposta aos pedidos efetuados em base na Lei de Acesso à Informação\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"total\":[{\"properties\":{\"totals\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"columnFormatting\":[{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'maxColor'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'minColor'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'foreground'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.Operações de Crédito\"}},{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B7B5DC'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação do IPTU\"}},{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B7B5DC'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação de ISS\"}},{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B7B5DC'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.Receita Corrente Líquida/Receita Corrente\"}},{\"properties\":{\"dataBars\":{\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B7B5DC'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"f_financas.IPTU/Receita Corrente\"}},{\"properties\":{\"styleHeader\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"alignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Center'\"}}}},\"selector\":{\"metadata\":\"d_periodo1.ano_ref\"}},{\"properties\":{\"dataBars\":{\"minValue\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}},\"positiveColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#B7B5DC'\"}}}}},\"negativeColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#DEEFFF'\"}}}}},\"axisColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#252423'\"}}}}},\"reverseDirection\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"hideText\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},\"selector\":{\"metadata\":\"Sum(f_tempo.vl_tempo_md)\"}}],\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"182.51738814307754D\"}}}},\"selector\":{\"metadata\":\"f_financas.Receita Corrente Líquida/Receita Corrente\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"125D\"}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação de ISS\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"185.684832148114D\"}}}},\"selector\":{\"metadata\":\"f_financas.Receitas Municipais Correntes Próprias\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"122D\"}}}},\"selector\":{\"metadata\":\"f_financas.Receitas de Capital\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"134D\"}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação do IPTU\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"141D\"}}}},\"selector\":{\"metadata\":\"f_financas.IPTU/Receita Corrente\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"129D\"}}}},\"selector\":{\"metadata\":\"f_financas.Arrecadação de ITBI\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"121.10220829889873D\"}}}},\"selector\":{\"metadata\":\"f_financas.Impostos\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"139D\"}}}},\"selector\":{\"metadata\":\"f_financas.Operações de Crédito\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"155D\"}}}},\"selector\":{\"metadata\":\"f_financas_rcl.Receita Corrente Líquida\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"108D\"}}}},\"selector\":{\"metadata\":\"f_financas.Receita Corrente\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"154D\"}}}},\"selector\":{\"metadata\":\"f_financas.Transferências Correntes\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"54D\"}}}},\"selector\":{\"metadata\":\"d_periodo1.ano_ref\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"304.2469777937896D\"}}}},\"selector\":{\"metadata\":\"Sum(f_tempo.vl_tempo_md)\"}}],\"columnHeaders\":[{\"properties\":{\"autoSizeColumnWidth\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"alignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Right'\"}}},\"fontColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#58595B'\"}}}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}},\"outlineColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#C8C6C4'\"}}}}}}}],\"grid\":[{\"properties\":{\"gridHorizontalColor\":{\"solid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#E6E6E6'\"}}}}}}}],\"values\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"10D\"}}}}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'None'\"}}}}}],\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[{\"name\":\"Filter9c00e3153dbc24d1c005\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"d_periodo\"}},\"Property\":\"ano_ref\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"d_periodo\",\"Type\":0}],\"Where\":[{\"Condition\":{\"Not\":{\"Expression\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"ano_ref\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"2007L\"}}],[{\"Literal\":{\"Value\":\"2008L\"}}],[{\"Literal\":{\"Value\":\"2009L\"}}],[{\"Literal\":{\"Value\":\"2010L\"}}],[{\"Literal\":{\"Value\":\"2011L\"}}],[{\"Literal\":{\"Value\":\"null\"}}],[{\"Literal\":{\"Value\":\"2012L\"}}]]}}}}}]},\"type\":\"Categorical\",\"howCreated\":0,\"objects\":{\"general\":[{\"properties\":{\"isInvertedSelectionMode\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"isHiddenInViewMode\":false}]",
+          "height": 300.00,
+          "width": 450.00,
+          "x": 829.00,
+          "y": 300.00,
+          "z": 8000.00
+        },
+        {
+          "config": "{\"name\":\"fa0154da0344305b6e7d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":4.634926023366997,\"y\":30.127019151885484,\"z\":5000,\"width\":232.90503267419163,\"height\":96.1747149848652,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Gestão pública ágil para um governo digital, transparente, ético, técnico e focado em excelência dos serviços\",\"textStyle\":{\"fontFamily\":\"Segoe UI Light\",\"fontSize\":\"14.6667px\",\"color\":\"#444444\"}}]}]}}]},\"vcObjects\":{\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 96.17,
+          "width": 232.91,
+          "x": 4.63,
+          "y": 30.13,
+          "z": 5000.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

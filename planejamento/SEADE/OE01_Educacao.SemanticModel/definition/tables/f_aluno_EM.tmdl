@@ -1,0 +1,121 @@
+table f_aluno_EM
+	lineageTag: aa454b25-eee1-4d86-8eb1-0d9d3db253fc
+
+	measure perc_al_tec =
+			
+			VAR tot_al_em = SUM(f_aluno_EM[qt_al_EM])
+			VAR tot_al_tec = SUM(f_aluno_EM[qt_al_tecn])
+			RETURN
+			DIVIDE(tot_al_tec,tot_al_em,BLANK())*100
+		formatString: 0.0
+		lineageTag: f0418a4c-3477-439e-b46e-e034ab626ca9
+
+	measure soma_al_em = SUM(f_aluno_EM[qt_al_EM])
+		formatString: #,0
+		lineageTag: 1b7e6a10-9939-4cd7-9892-694b5db0e877
+
+	measure soma_al_tec = SUM(f_aluno_EM[qt_al_tecn])
+		formatString: #,0
+		lineageTag: bc831bd2-9408-42eb-a20f-296e43a8dbf1
+
+	measure perc_al_tec_SP =
+			
+			VAR tot_al_em = CALCULATE(SUM(f_aluno_EM[qt_al_EM]),
+			                            ISTEXT(d_muni_ppa[no_muni]),
+			                            ISTEXT(d_agr_regiao[no_agr_reg]))
+			VAR tot_al_tec = CALCULATE(SUM(f_aluno_EM[qt_al_tecn]),
+			                            ISTEXT(d_muni_ppa[no_muni]),
+			                            ISTEXT(d_agr_regiao[no_agr_reg]))
+			RETURN
+			DIVIDE(tot_al_tec,tot_al_em,BLANK())*100
+		formatString: 0.0
+		lineageTag: 58208520-00ab-4b38-9e62-db075a662df1
+
+	measure LimInfMapOE1_4 = ```
+			
+			 VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 VAR selec_reg = ISFILTERED(d_agr_regiao[no_agr_reg])
+			 RETURN
+			            IF(selec_muni," ",
+			                                IF(selec_reg,
+			                                            MINX(TOPN(
+			                                                    1,
+			                                                    FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                                                    "vl_OE1_4",
+			                                                                    [perc_al_tec]
+			                                                                    ),
+			                                                            [vl_OE1_4] >= 0
+			                                                        ),
+			                                                    [vl_OE1_4],
+			                                                    1),
+			                                                [vl_OE1_4]),
+			                                            0)
+			)
+			```
+		formatString: 0.0
+		lineageTag: 753e6671-9e59-4a3d-85ba-698cd2b31692
+
+	measure LimSupMapOE1_4 = ```
+			
+			             MAXX(TOPN(
+			                    1,
+			                    ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "vl_OE1_4",
+			                                    [perc_al_tec]
+			                                ),
+			                    [vl_OE1_4],
+			                    0),
+			                [vl_OE1_4]
+			                )
+			```
+		formatString: 0.0
+		lineageTag: dc9dac55-a472-484f-8a7e-14472c633aa3
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d466bb8-87eb-471a-846d-5654e701d6e2
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f45d7bc-51f6-4778-88ec-66f90ea42b13
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_al_EM
+		dataType: int64
+		formatString: 0
+		lineageTag: 10698a80-a4aa-4119-9b85-f80e15acaed0
+		summarizeBy: sum
+		sourceColumn: qt_al_EM
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_al_tecn
+		dataType: int64
+		formatString: 0
+		lineageTag: f8e18c84-d4bb-487b-8050-745d33f0e0f1
+		summarizeBy: sum
+		sourceColumn: qt_al_tecn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_aluno_EM-6da92b8e-3275-40e0-8567-5ea0a2616294 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_01_4_AlunoTecno.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_ibge7", Int64.Type}, {"qt_al_EM", Int64.Type}, {"qt_al_tecn", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

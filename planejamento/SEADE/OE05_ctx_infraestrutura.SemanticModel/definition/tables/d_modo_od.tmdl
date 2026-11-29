@@ -1,0 +1,62 @@
+table d_modo_od
+	lineageTag: c01480db-13bc-4ed6-8288-5e103aa5f359
+
+	column co_modo
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a5d0d5f-29e8-4184-8332-ef12f3e1dc08
+		summarizeBy: none
+		sourceColumn: co_modo
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_modo
+		dataType: string
+		lineageTag: 221ef9fd-d963-4efd-8960-76fb214fb905
+		summarizeBy: none
+		sourceColumn: no_modo
+		sortByColumn: or1_modo
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column no2_modo
+		dataType: string
+		lineageTag: 99ef6915-e9df-4e64-9172-2876c5f47c10
+		summarizeBy: none
+		sourceColumn: no2_modo
+
+		annotation SummarizationSetBy = Automatic
+
+	column or1_modo
+		dataType: int64
+		formatString: 0
+		lineageTag: abafce89-7358-4616-b79d-0dbf4ec8c20c
+		summarizeBy: none
+		sourceColumn: or1_modo
+
+		annotation SummarizationSetBy = Automatic
+
+	column or2_modo
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dd48826-1a45-4975-be81-0096c19ee566
+		summarizeBy: none
+		sourceColumn: or2_modo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_modo_od = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_rotulo.xlsx"), null, true),
+				    d_modo_od_Sheet = Fonte{[Item="d_modo_od",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_modo_od_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_modo", Int64.Type}, {"no_modo", type text}, {"no2_modo", type text}, {"or1_modo", Int64.Type}, {"or2_modo", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

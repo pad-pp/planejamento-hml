@@ -1,0 +1,74 @@
+table f_prisional_n
+	lineageTag: 6c0c9ba5-b3a9-425d-9f1c-81bba1a0e81c
+
+	measure n_laborterapia = SUM(f_prisional_n[n_labo])
+		formatString: #,0
+		lineageTag: ee8baa1b-8f94-41ec-a3fe-87f7e86dd9c4
+
+	measure n_prisional = SUM(f_prisional_n[n_pris])
+		formatString: #,0
+		lineageTag: 05525fbc-e365-480e-ab19-f4554436ef29
+
+	measure vl_%_laborterapia = DIVIDE([n_laborterapia],[n_prisional],BLANK())*100
+		formatString: 0.0
+		lineageTag: d5606678-7dd5-46d2-a3c8-45a35e2ac5a7
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 98bf0ded-60ad-430d-8d57-6462fb77a9be
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 1517d54b-9673-41b4-ab4f-c9c016b45366
+		summarizeBy: sum
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_sexo
+		dataType: int64
+		formatString: 0
+		lineageTag: e3bfc659-39aa-4ba3-ad35-79dafbe22619
+		summarizeBy: none
+		sourceColumn: co_sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pris
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fbd1bcd-721e-48f5-8df8-1691b2fa9672
+		summarizeBy: sum
+		sourceColumn: n_pris
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_labo
+		dataType: int64
+		formatString: 0
+		lineageTag: 0929c346-1ef9-476f-a1b0-2105f9827d54
+		summarizeBy: sum
+		sourceColumn: n_labo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_prisional_n = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_03_4_laborterapia_n.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_reg", Int64.Type}, {"co_sexo", Int64.Type}, {"n_pris", Int64.Type}, {"n_labo", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,145 @@
+table Órgão
+	lineageTag: e2ceca4b-910f-4a89-b0a0-b3c6b0f112f3
+
+	column 'Código Órgão'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9015e74a-b7f8-48ba-b6a4-9f63ef1c6a96
+		summarizeBy: none
+		sourceColumn: Código Órgão
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Órgão'
+		dataType: string
+		lineageTag: 8aeabcc6-0a54-4176-a951-f02c2f633b7a
+		summarizeBy: none
+		sourceColumn: Nome Órgão
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Poder
+		dataType: string
+		lineageTag: 13baff1b-5b8a-4a65-84f8-bab1456a6363
+		summarizeBy: none
+		sourceColumn: Poder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Órgão' = CONCATENATE(RIGHT("00000" & 'Órgão'[Código Órgão], 5), CONCATENATE(" - ", 'Órgão'[Nome Órgão]))
+		lineageTag: e31daf2d-84de-4c72-bbdc-b10c21afa55e
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Órgão Simplificado'
+		dataType: string
+		lineageTag: 916e2e7c-8a84-4730-a306-1bfbcd9c6491
+		summarizeBy: none
+		sourceColumn: Nome Órgão Simplificado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sigla
+		dataType: string
+		lineageTag: 3879ae9e-5578-46bf-8a02-9f69776dbd64
+		summarizeBy: none
+		sourceColumn: Sigla
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Órgão-c2fdfb7e-51a8-4c9d-b87c-7f3f0e053d5f = m
+		mode: import
+		source = ```
+				let
+				    Source = Csv.Document(Web.Contents("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos%20Compartilhados/CPMRs/PowerBI/Indicadores%20Programas%20PPA%202024-2027/Dados/orgaos.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Código", Int64.Type}, {"Nome", type text}, {"Poder", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Código", "Código Órgão"}, {"Nome", "Nome Órgão"}, {"Nome Simplificado", "Nome Órgão Simplificado"}}),
+				    #"Remove Órgãos de uso exclusivo do Orçamento" = Table.SelectRows(#"Renamed Columns", each ([Código Órgão] <> 21000 and [Código Órgão] <> 99000)),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Remove Órgãos de uso exclusivo do Orçamento","DESENVOLVIMENTO","DESENV.",Replacer.ReplaceText,{"Nome Órgão Simplificado"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","ADMINISTRAÇÃO","ADM.",Replacer.ReplaceText,{"Nome Órgão Simplificado"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1"," DO ESTADO","",Replacer.ReplaceText,{"Nome Órgão Simplificado"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","INFRAESTRUTURA","INFRA.",Replacer.ReplaceText,{"Nome Órgão Simplificado"}),
+				
+				
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído3","ECONOMIA E INDÚSTRIA","ECON. E IND.",Replacer.ReplaceText,{"Nome Órgão Simplificado"}),
+				
+				    // Adição da coluna de siglas
+				
+				
+				    #"Adicionar Sigla" = Table.AddColumn(#"Valor Substituído4", "Sigla", each 
+				        let orgao = [Nome Órgão Simplificado] in
+				        if orgao = "GABINETE DO GOVERNADOR" then "GG" else
+				        if orgao = "CASA CIVIL" then "CC" else
+				        if orgao = "COMUNICAÇÃO" then "SECOM" else
+				        if orgao = "CULTURA, ECON. E IND. CRIATIVAS" then "SCEIC" else
+				        if orgao = "AGRICULTURA E ABASTECIMENTO" then "SAA" else
+				        if orgao = "ENERGIA" then "SEMIL" else
+				        if orgao = "ENERGIA E MINERAÇÃO" then "SEMIL" else
+				        if orgao = "POLÍTICAS PARA A MULHER" then "SPM" else
+				        if orgao = "JUSTIÇA E CIDADANIA" then "SJC" else
+				        if orgao = "SEGURANÇA PÚBLICA" then "SSP" else
+				        if orgao = "FAZENDA E PLANEJAMENTO" then "SFP" else
+				        if orgao = "TURISMO" then "ST" else
+				        if orgao = "TURISMO E VIAGENS" then "ST" else
+				        if orgao = "DESENV. URBANO E HABITAÇÃO" then "SDHU" else
+				        if orgao = "HABITAÇÃO" then "SDHU" else
+				        if orgao = "MEIO AMBIENTE, INFRA. E LOGÍSTICA" then "SEMIL" else
+				        if orgao = "DESENV. ECONÔMICO" then "SDE" else
+				        if orgao = "DESENV. SOCIAL" then "SEDS" else
+				        if orgao = "PROMOCAO SOCIAL" then "SPS" else
+				        if orgao = "TRANSPORTES METROPOLITANOS" then "STM" else
+				        if orgao = "ADM. PENITENCIÁRIA" then "SAP" else
+				        if orgao = "PARCERIAS EM INVESTIMENTOS" then "SPI" else
+				        if orgao = "PROCURADORIA GERAL" then "PGE" else
+				        if orgao = "ESPORTES" then "SESP" else
+				        if orgao = "EDUCAÇÃO" then "SEDUC" else
+				        if orgao = "ENSINO SUPERIOR" then "SEDUC" else
+				        if orgao = "SAÚDE" then "SES" else
+				        if orgao = "GESTÃO PÚBLICA" then "SGGD" else
+				        if orgao = "RELAÇÕES INSTITUCIONAIS" then "SGRI" else
+				        if orgao = "GOVERNO E RELAÇÕES INSTITUCIONAIS" then "SGRI" else
+				        if orgao = "DIREITOS DA PESSOA COM DEFICIÊNCIA" then "SDPCD" else
+				        if orgao = "CIÊNCIA, TECNOLOGIA E INOVAÇÃO" then "SCTI" else
+				        if orgao = "NEGÓCIOS INTERNACIONAIS" then "SENI" else
+				        if orgao = "GESTÃO E GOVERNO DIGITAL" then "SGGD" else
+				        if orgao = "CONTROLADORIA GERAL" then "CGE" else
+				        if orgao = "ASSEMBLEIA LEGISLATIVA" then "ALESP" else
+				        if orgao = "TRIBUNAL DE CONTAS" then "TCE" else
+				        if orgao = "TRIBUNAL DE JUSTIÇA" then "TJ" else
+				        if orgao = "PRIMEIRO TRIBUNAL DE ALÇADA CIVIL" then "TAC" else
+				        if orgao = "SEGUNDO TRIBUNAL DE ALÇADA CIVIL" then "TAC" else
+				        if orgao = "TRIBUNAL DE ALÇADA CRIMINAL" then "TACrim" else
+				        if orgao = "TRIBUNAL DE JUSTIÇA MILITAR" then "TJM" else
+				        if orgao = "SEC.ADM.MODERNIZAÇÃO DO SERVIÇO PÚBLICO" then "SMSP" else
+				        if orgao = "INTERIOR" then "SI" else
+				        if orgao = "EMPREGO E RELAÇÕES DO TRABALHO" then "SERT" else
+				        if orgao = "MINISTÉRIO PÚBLICO" then "MP" else
+				        if orgao = "ABASTECIMENTO" then "SAA" else
+				        if orgao = "INDUSTRIA E DO COMERCIO" then "SIC" else
+				        if orgao = "SEC.DE ASSUNTOS FUNDIARIOS" then "SEFAZ" else
+				        if orgao = "DEFENSORIA PÚBLICA" then "DPESP" else null
+				    )
+				in
+				    #"Adicionar Sigla"
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

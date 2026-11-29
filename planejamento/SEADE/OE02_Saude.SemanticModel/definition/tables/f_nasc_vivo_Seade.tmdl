@@ -1,0 +1,49 @@
+table f_nasc_vivo_Seade
+	lineageTag: da650c85-d5f3-4561-af63-48acb3c94a56
+
+	measure tot_nasc_vv_s = SUM(f_nasc_vivo_Seade[n_nv_seade])
+		formatString: #,0
+		lineageTag: ee913d3d-9890-4a84-b1ae-a7ab53f38ac4
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: a0d630fd-59a1-4aed-8d65-14c1916f5351
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: b2a55cc5-b94a-4275-91e5-bcf0efd0fdaa
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_nv_seade
+		dataType: int64
+		formatString: 0
+		lineageTag: 01147cad-6944-4553-945d-9093f5b6b8c6
+		summarizeBy: sum
+		sourceColumn: n_nv_seade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_nasc_vivo_Seade = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_02_3_NascVivo.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"n_nv_seade", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([ano_ref] = 2012 or [ano_ref] = 2013 or [ano_ref] = 2014 or [ano_ref] = 2015 or [ano_ref] = 2016 or [ano_ref] = 2017 or [ano_ref] = 2018 or [ano_ref] = 2019 or [ano_ref] = 2020 or [ano_ref] = 2021 or [ano_ref] = 2022 or [ano_ref] = 2023))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

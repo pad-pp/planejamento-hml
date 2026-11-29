@@ -1,0 +1,156 @@
+table 'PAt Programa'
+	lineageTag: e87b7944-55ca-4f62-88f7-a28b2ed435f9
+
+	column Ano
+		formatString: 0
+		lineageTag: 9ea14102-3526-437f-aa9c-2ac4e569fe6f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Programa'
+		lineageTag: 74a06461-ba4a-4e4c-b373-4baf8ba1273b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código Programa]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tipo PAt'
+		lineageTag: 9dfac93a-6345-41fa-bb02-018fdf31e5db
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo PAt]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pontos
+		lineageTag: 66a1a9bf-b69a-4fdc-a70c-57ab7561cff9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pontos]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ordem
+		formatString: 0
+		lineageTag: 913ed4b0-0e21-4012-a3d2-76534f022632
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PAt Programa' = calculated
+		mode: import
+		source =
+				UNION(
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Programa',
+				            "Ano", 'Risco Programa'[Ano],
+				            "Código Programa", 'Risco Programa'[Código Programa],
+				            "Tipo PAt", "Incoerência",
+				            "Pontos", 'Risco Programa'[CoerenciaScore],
+				            "Ordem", 1
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Programa',
+				            "Ano", 'Risco Programa'[Ano],
+				            "Código Programa", 'Risco Programa'[Código Programa],
+				            "Tipo PAt", "P I",
+				            "Pontos", 'Risco Programa'[PAt_I_Score],
+				            "Ordem", 2
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Programa',
+				            "Ano", 'Risco Programa'[Ano],
+				            "Código Programa", 'Risco Programa'[Código Programa],
+				            "Tipo PAt", "P II",
+				            "Pontos", 'Risco Programa'[PAt_II_Score],
+				            "Ordem", 3
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Programa',
+				            "Ano", 'Risco Programa'[Ano],
+				            "Código Programa", 'Risco Programa'[Código Programa],
+				            "Tipo PAt", "P III",
+				            "Pontos", 'Risco Programa'[PAt_III_Score],
+				            "Ordem", 4
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Programa',
+				            "Ano", 'Risco Programa'[Ano],
+				            "Código Programa", 'Risco Programa'[Código Programa],
+				            "Tipo PAt", "P IV",
+				            "Pontos", 'Risco Programa'[PAt_IV_Score],
+				            "Ordem", 5
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Programa',
+				            "Ano", 'Risco Programa'[Ano],
+				            "Código Programa", 'Risco Programa'[Código Programa],
+				            "Tipo PAt", "P V",
+				            "Pontos", 'Risco Programa'[PAt_V_Score],
+				            "Ordem", 6
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Programa',
+				            "Ano", 'Risco Programa'[Ano],
+				            "Código Programa", 'Risco Programa'[Código Programa],
+				            "Tipo PAt", "P VI",
+				            "Pontos", 'Risco Programa'[PAt_VI_Score],
+				            "Ordem", 7
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Programa',
+				            "Ano", 'Risco Programa'[Ano],
+				            "Código Programa", 'Risco Programa'[Código Programa],
+				            "Tipo PAt", "P VII",
+				            "Pontos", 'Risco Programa'[PAt_VII_Score],
+				            "Ordem", 8
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Programa',
+				            "Ano", 'Risco Programa'[Ano],
+				            "Código Programa", 'Risco Programa'[Código Programa],
+				            "Tipo PAt", "P VIII",
+				            "Pontos", 'Risco Programa'[PAt_VIII_Score],
+				            "Ordem", 9
+				        ),
+				        [Pontos] > 0
+				    )
+				)
+
+	annotation PBI_ResultType = Table
+

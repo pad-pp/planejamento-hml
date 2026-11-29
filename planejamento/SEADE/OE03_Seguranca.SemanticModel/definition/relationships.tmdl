@@ -1,0 +1,60 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 6b50ff7b-6ff8-47f2-8474-e3e6c243f66d
+	fromColumn: f_hd.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 5ac89b2a-2334-43cd-91fc-c0ecd435ccd3
+	fromColumn: f_hd.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 591b999e-31c0-4d42-985e-67c5cb0e7473
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: d_agr_RA.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 5c721f3c-02b0-4b5a-b38e-f8a9cb5a9a81
+	fromColumn: f_fe.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship a5e06d11-f9e3-47c2-9f89-40bf5d47f40c
+	fromColumn: f_fe.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 094fb05a-f519-4927-8dd5-def84906008d
+	fromColumn: f_rc.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 98671723-a6dd-4ff1-bd25-a547163a1ea6
+	fromColumn: f_rc.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 5dbbc849-ee13-4357-8e2b-70db6218ea98
+	fromColumn: f_ro.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship ec91ec27-ecbe-4f2f-a75c-53864a37b438
+	fromColumn: f_ro.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship AutoDetected_b11b1833-57a4-4e5f-9216-94cd67a45970
+	fromColumn: f_pop_nv.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship AutoDetected_20a8252d-1ffb-438f-8209-8b4b30067c05
+	fromColumn: f_pop_nv.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship AutoDetected_68d9acf9-628a-4e01-b96d-c2109472c67c
+	fromColumn: f_OcupSPenit.ano_ref
+	toColumn: d_periodo.ano_ref
+

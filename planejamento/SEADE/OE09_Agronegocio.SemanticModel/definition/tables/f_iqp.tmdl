@@ -1,0 +1,42 @@
+table f_iqp
+	lineageTag: 5e4cdc69-0007-46ae-b0e7-5ca7e573b16f
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 730b695a-bdf2-41db-9b54-df5c351232ab
+		summarizeBy: sum
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: bd66437a-bd8d-41e7-ae59-a5bb5f9b0d1b
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_iqp
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1e11b2dc-87c5-42af-bc21-c0d890988429
+		summarizeBy: sum
+		sourceColumn: vl_iqp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_iqp-c575bbe4-b5a7-4000-838a-826e5da84fe4 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_09_1_iqp.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_iqp", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

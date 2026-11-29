@@ -1,0 +1,105 @@
+table d_muni_ppa
+	lineageTag: e28c0ff9-0b13-415d-9584-f36b965d75df
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 9212e985-2efb-4c3d-ba00-9afc95d746d9
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: cef684aa-86ef-479b-98f3-eac4c421105c
+		summarizeBy: sum
+		sourceColumn: co_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_muni
+		dataType: string
+		lineageTag: dd056759-cca4-42ff-a2ba-5aca1ded4546
+		summarizeBy: none
+		sourceColumn: no_muni
+
+		annotation SummarizationSetBy = Automatic
+
+	column gid_ra
+		dataType: int64
+		formatString: 0
+		lineageTag: 25b9e066-12e6-41ad-ad7e-223ee39c2ac3
+		summarizeBy: sum
+		sourceColumn: gid_ra
+
+		annotation SummarizationSetBy = Automatic
+
+	column gid_rg
+		dataType: int64
+		formatString: 0
+		lineageTag: ab6f10ac-cfad-4f53-b9af-a52b178ebb79
+		summarizeBy: sum
+		sourceColumn: gid_rg
+
+		annotation SummarizationSetBy = Automatic
+
+	column gid_rm
+		dataType: int64
+		formatString: 0
+		lineageTag: 49443082-1580-4771-aa9f-0c1bfb10ff9d
+		summarizeBy: sum
+		sourceColumn: gid_rm
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_porte
+		dataType: int64
+		formatString: 0
+		lineageTag: c41075db-eacc-4d58-8519-892df6dd932d
+		summarizeBy: sum
+		sourceColumn: co_porte
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_regiao2
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cab44e1-e2a6-440b-9ee0-62ba2a583500
+		summarizeBy: sum
+		sourceColumn: co_regiao2
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_extra1
+		dataType: int64
+		formatString: 0
+		lineageTag: 109c0c62-4150-40e2-8b48-22da6d45ac50
+		summarizeBy: sum
+		sourceColumn: co_extra1
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_extra1
+		dataType: int64
+		formatString: 0
+		lineageTag: d7a3fa52-5a25-4abf-b13c-e4ab12877ba1
+		summarizeBy: sum
+		sourceColumn: or_extra1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_muni_ppa-1eeb4f51-e60c-4747-bdcc-c317be940a37 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_muni_ppa_Sheet = Fonte{[Item="d_muni_ppa",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_muni_ppa_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"co_ibge6", Int64.Type}, {"no_muni", type text}, {"gid_ra", Int64.Type}, {"gid_rg", Int64.Type}, {"gid_rm", Int64.Type}, {"co_porte", Int64.Type}, {"co_regiao2", Int64.Type}, {"co_extra1", Int64.Type}, {"or_extra1", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

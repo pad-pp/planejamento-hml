@@ -1,0 +1,106 @@
+table Produto
+	lineageTag: d46ae231-41cb-4c55-a6da-bf0b233c474f
+	sourceLineageTag: cd73bc7f-20cc-4713-8af4-05ca9275db8b
+
+	column 'Código Produto'
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: ac50d1ef-a8e7-42ab-ad5e-82183e134a03
+		sourceLineageTag: de41b74f-3510-4cc0-9b17-8989a0bccbd6
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Código Produto
+
+		annotation SummarizationSetBy = User
+
+	column 'Nome Produto'
+		dataType: string
+		lineageTag: 56bafd74-d738-4d88-bffe-51fcda59e85b
+		sourceLineageTag: 3211a671-4b10-4ac8-8c0e-ec1838c1747e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Nome Produto
+
+		annotation SummarizationSetBy = User
+
+	column 'Código e Nome Produto'
+		dataType: string
+		lineageTag: 0e751294-af69-4cee-a40d-a7e88824ae5a
+		sourceLineageTag: ade6bf3b-41d7-4516-9984-82195c2691e0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Código e Nome Produto
+
+		annotation SummarizationSetBy = User
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e979cd9-1767-4337-85e0-2e9adc8c7680
+		sourceLineageTag: cca62eda-6f2c-45f1-b4b0-18f6d6809e24
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = User
+
+	column 'Programa e Produto para Busca Textual'
+		dataType: string
+		lineageTag: c78663ac-6500-4e91-a465-2f52cdf0c7b8
+		sourceLineageTag: d49c0594-8130-463b-9aab-592e8a93b765
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Programa e Produto para Busca Textual
+
+		annotation SummarizationSetBy = User
+
+	column 'Descrição Produto'
+		dataType: string
+		lineageTag: 6fdd2a71-c835-4d20-94b9-4a59a7d17424
+		sourceLineageTag: 8719f96f-1ff9-4b75-bc99-cfc3887b2a6c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Descrição Produto
+
+		annotation SummarizationSetBy = User
+
+	column 'Produto Prioritário'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dcd50bbf-3866-4591-a4f7-21a8d14bc7a2
+		sourceLineageTag: 2af48768-03df-4b29-8804-ec0ae5e3e58c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Produto Prioritário
+
+		annotation SummarizationSetBy = User
+
+	column 'Meta Prioritária'
+		dataType: string
+		lineageTag: c8afbdff-3bdf-4582-9e8c-72c3ac845a67
+		sourceLineageTag: db1f03af-9374-496e-9c84-d22b02e39d68
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Meta Prioritária
+
+		annotation SummarizationSetBy = User
+
+	column 'Classificação Produto'
+		dataType: string
+		lineageTag: 5ab24839-bb21-4682-a3b0-b00fdd26851a
+		sourceLineageTag: 06b0f081-1d3a-4047-b85c-960b57907871
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Classificação Produto
+
+		annotation SummarizationSetBy = User
+
+	partition Produto = entity
+		mode: directQuery
+		source
+			entityName: Produto
+			expressionSource: 'DirectQuery para AS – Plano Plurianual 2024-2027'
+
+	annotation PBI_ResultType = Exception
+

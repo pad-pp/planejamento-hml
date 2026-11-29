@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE12_Politica_fiscal"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "977af884-ffd4-b49d-44c0-05cb32f3cd20"
+  }
+}

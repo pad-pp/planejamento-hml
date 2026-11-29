@@ -1,0 +1,87 @@
+table f_doc_adeq_mn
+	lineageTag: 3339ad36-4242-493c-a191-a51a3becf7a9
+
+	measure ind_afd =
+			
+			VAR selec_muni = HASONEFILTER(d_muni_ppa[no_muni])
+			RETURN
+			IF(selec_muni,SUM(f_doc_adeq_mn[vl_afd]),SUM(f_doc_adeq_sp[vl_afd_sp]))
+		formatString: 0.0
+		lineageTag: 920b7aa9-f5dc-493b-a466-437975ed164e
+
+	measure LimInfMap_OE1_2 = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),"Valor2",
+			                                            MIN(f_doc_adeq_mn[vl_afd])
+			                                        ),
+			                                [Valor2]>=0),
+			                        [Valor2],
+			                        1),
+			                [Valor2])
+			            )
+			
+			```
+		formatString: 0.0
+		lineageTag: fd246f96-df95-4d8a-bb33-2d486206da9b
+
+	measure LimSupMap_OE1_2 = ```
+			
+			            MAXX(TOPN(
+			                        1,
+			                        ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),"Valor2",
+			                                    MAX(f_doc_adeq_mn[vl_afd]
+			                                        )
+			                                    ),
+			                        [Valor2],
+			                        0),
+			                [Valor2])
+			
+			```
+		formatString: 0.0
+		lineageTag: 35ad2d7f-8c5a-4958-a56f-33f64daa2409
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 09d3d850-7d6b-4709-83fc-52d53c408a13
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 25e32231-6eb1-4f9c-967c-742333c2dfea
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_afd
+		dataType: double
+		formatString: 0.0
+		lineageTag: 22235ac5-2d2e-4b38-8e17-a5f5ad4fcb3b
+		summarizeBy: sum
+		sourceColumn: vl_afd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_doc_adeq_mn-59569291-fbc8-4874-8caa-c7407726daed = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_01_2_DocenAdeq_mn.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_ibge7", Int64.Type}, {"vl_afd", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

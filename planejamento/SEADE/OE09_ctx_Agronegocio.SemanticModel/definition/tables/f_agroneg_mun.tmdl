@@ -1,0 +1,102 @@
+table f_agroneg_mun
+	lineageTag: b76e6c03-d1cc-4919-bc34-50c048f8231c
+
+	measure tot_area = SUM(f_agroneg_mun[vl_area])
+		formatString: #,0
+		lineageTag: 7385bca8-46f5-4e0d-b27d-b9278ba016d4
+
+	measure vl%_area = DIVIDE([tot_area],[tot_area_sp],BLANK())*100
+		formatString: 0.00
+		lineageTag: dd0dd7f2-8283-4663-bb4e-c8ab09e2fce0
+
+	measure LmInMap_gen = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "partic",
+			                                    ROUND([vl%_area],2)
+			                        ),[partic]>0),
+			                        [partic],
+			                        ASC),
+			                [partic])
+			            )
+			```
+		formatString: 0
+		lineageTag: 9bb598b8-2576-4144-aaa5-c11377f64866
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure LmSuMap_gen =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[vl%_area],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "partic",
+			                                    [vl%_area]
+			                                    ),[partic]>0),
+			                        [partic],
+			                    DESC),
+			                [partic])
+			            )
+		formatString: 0.00
+		lineageTag: 6933f0d9-dc77-4e6d-a6fe-245c331a495b
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 2caf9651-97c2-48be-8dc8-8c03372528fe
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 9591744d-aa9a-47f6-9b8c-e14c2fd1436e
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_cultura
+		dataType: string
+		lineageTag: d52033bc-4edb-4f99-8a8d-3cb7fa9cb220
+		summarizeBy: none
+		sourceColumn: co_cultura
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_area
+		dataType: int64
+		formatString: 0
+		lineageTag: 15a30e28-1047-4c82-9ddc-71f16ec30ed1
+		summarizeBy: sum
+		sourceColumn: vl_area
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_agroneg_mun = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_09_agroneg.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"co_cultura", type text}, {"vl_area", Int64.Type}}),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Linhas em Branco Removidas", each ([vl_area] <> null) and ([cod_ibge7] <> 35)),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"vl_area", Int64.Type}})
+				in
+				    #"Tipo Alterado1"
+
+	annotation PBI_ResultType = Table
+

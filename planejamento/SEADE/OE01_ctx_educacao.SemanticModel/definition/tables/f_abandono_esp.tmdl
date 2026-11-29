@@ -1,0 +1,62 @@
+table f_abandono_esp
+	lineageTag: 2481d959-1ec1-46de-be60-ee5eb3059513
+
+	measure vl_aband_sp = SUM(f_abandono_esp[vl_tx_aband])
+		formatString: 0.0
+		lineageTag: 1976f81a-f32b-42d5-837c-a264d579f87c
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: b9fcc893-0de3-49dd-b609-826e4878a2bd
+		summarizeBy: sum
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e5e6a17-3234-4936-94b7-3938ed053649
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_et_ens
+		dataType: int64
+		formatString: 0
+		lineageTag: 99d9c864-fbe2-44a3-9747-5b93f5d77e00
+		summarizeBy: none
+		sourceColumn: cod_et_ens
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_tx_aband
+		dataType: double
+		lineageTag: 07929801-fd95-420e-8c7a-2f491502646f
+		summarizeBy: sum
+		sourceColumn: vl_tx_aband
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_abandono_esp = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_01_3_abandono.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"tx1000", type number}, {"tx5000", type number}, {"tx9000", type number}, {"tx1200", type number}}),
+				    #"Colunas Não Dinâmicas" = Table.UnpivotOtherColumns(#"Tipo Alterado", {"cod_ibge7", "ano_ref"}, "Atributo", "Valor"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Não Dinâmicas",{{"Valor", "vl_tx_aband"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas","tx","",Replacer.ReplaceText,{"Atributo"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Valor Substituído",{{"Atributo", Int64.Type}}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Tipo Alterado1",{{"Atributo", "cod_et_ens"}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Colunas Renomeadas1", each ([cod_ibge7] = 35))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

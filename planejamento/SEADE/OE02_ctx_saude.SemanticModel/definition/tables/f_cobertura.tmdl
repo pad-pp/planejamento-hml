@@ -1,0 +1,156 @@
+table f_cobertura
+	lineageTag: 0b083869-61c5-4996-8df9-558faf01e471
+
+	measure tot_cesf = CALCULATE(SUM(f_cobertura[n_pessoas]),f_cobertura[cat_cobertura]="cesf")
+		formatString: #,0
+		lineageTag: 558ee63a-b0d5-4be0-9f4f-10e9d2499658
+
+	measure tot_pop_estim = CALCULATE(SUM(f_cobertura[n_pessoas]),f_cobertura[cat_cobertura]="pop_estim")
+		formatString: #,0
+		lineageTag: 24c41dac-f5bb-49c8-a985-c26853ff2871
+
+	measure vl_%cesf = DIVIDE([tot_cesf],[tot_pop_estim],BLANK())*100
+		formatString: 0.0
+		lineageTag: 0b52961c-8cd2-49c6-9e23-c6feae501bbd
+
+	measure vl_%cesf_sp = CALCULATE(DIVIDE([tot_cesf],[tot_pop_estim],BLANK())*100,ISTEXT(d_agr_regiao[no_agr_reg]), ISTEXT(d_muni_ppa[no_muni]))
+		formatString: 0.0
+		lineageTag: a9875d2a-cc82-4f97-8b75-d5447d3bc5fc
+
+	measure LmInMap_2 = ```
+			
+			 VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 VAR minimo = MINX(TOPN(
+			                        1,
+			                        ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc2",
+			                                    [vl_%cesf]
+			                        ),
+			                        [perc2],
+			                        ASC),
+			                [perc2])
+			 RETURN
+			            IF(selec_muni," ",
+			                IF(minimo>0,minimo,0)
+			            )
+			```
+		formatString: 0.0
+		lineageTag: 198dd159-e1e6-4d69-9e1b-92a5dce29664
+
+	measure LmSuMap_2 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[vl_%cesf],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc2",
+			                                    [vl_%cesf]
+			                                    ),[perc2]>0),
+			                        [perc2],
+			                    DESC),
+			                [perc2])
+			            )
+		formatString: 0.0
+		lineageTag: 3d5995f1-8888-452d-a909-371ddef9e7cb
+
+	measure tot_cab = CALCULATE(SUM(f_cobertura[n_pessoas]),f_cobertura[cat_cobertura]="cab")
+		formatString: #,0
+		lineageTag: 920164a0-322c-4f97-9a50-e6cf18de78d2
+
+	measure vl_%cab = DIVIDE([tot_cab],[tot_pop_estim],BLANK())*100
+		formatString: 0.0
+		lineageTag: 3983a161-34c7-4a9f-a88f-1394c6ff7a35
+
+	measure vl_%cab_sp = CALCULATE(DIVIDE([tot_cab],[tot_pop_estim],BLANK())*100,ISTEXT(d_agr_regiao[no_agr_reg]), ISTEXT(d_muni_ppa[no_muni]))
+		formatString: 0.0
+		lineageTag: 32d58485-f341-4b8d-8cb6-9be350965a50
+
+	measure LmInMap_1 = ```
+			
+			 VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 VAR minimo = MINX(TOPN(
+			                        1,
+			                        ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc1",
+			                                    [vl_%cab]
+			                        ),
+			                        [perc1],
+			                        ASC),
+			                [perc1])
+			 RETURN
+			            IF(selec_muni," ",
+			                IF(minimo>0,minimo,0)
+			            )
+			```
+		formatString: 0.0
+		lineageTag: 2549a395-ed10-4344-9d7d-3e88ae59d456
+
+	measure LmSuMap_1 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[vl_%cab],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc1",
+			                                    [vl_%cab]
+			                                    ),[perc1]>0),
+			                        [perc1],
+			                    DESC),
+			                [perc1])
+			            )
+		formatString: 0.0
+		lineageTag: d24990b1-aec2-4c55-a7f0-afa453e8d41e
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a441473-89a8-4a2b-94d3-9c524aa4270e
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_cobertura
+		dataType: string
+		lineageTag: 85996001-fabd-4c93-b681-b5186549b3a2
+		summarizeBy: none
+		sourceColumn: cat_cobertura
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 682290b6-e419-4f73-91cf-cfa461addfd9
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: bfc87c01-1b54-4907-8a2a-08d181bcbefe
+		summarizeBy: sum
+		sourceColumn: n_pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_cobertura = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_02_1e2_cobertura.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge6", Int64.Type}, {"cat_cobertura", type text}, {"ano_ref", Int64.Type}, {"n_pessoas", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

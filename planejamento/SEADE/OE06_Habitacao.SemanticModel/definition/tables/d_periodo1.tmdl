@@ -1,0 +1,93 @@
+table d_periodo1
+	lineageTag: c9b41bf8-4227-492a-8571-98803e2556e8
+
+	column id_data_cp
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4e3da889-d109-4884-84d2-5510b2c393ce
+		summarizeBy: none
+		sourceColumn: id_data_cp
+
+		variation Variation
+			isDefault
+			relationship: 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+			defaultHierarchy: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fdc6466-3485-4e70-9aa5-09bcd54e1f24
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column ind_aux1
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bb94246-5681-478e-84ac-ada23dbed371
+		summarizeBy: sum
+		sourceColumn: ind_aux1
+
+		annotation SummarizationSetBy = Automatic
+
+	column ind_aux2
+		dataType: int64
+		formatString: 0
+		lineageTag: 97280186-c906-4f9f-8b49-a84068b6926a
+		summarizeBy: sum
+		sourceColumn: ind_aux2
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_aux1
+		dataType: string
+		lineageTag: 7f2d8863-00bf-4ee3-86c8-1c9749844f04
+		summarizeBy: none
+		sourceColumn: no_aux1
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_aux2
+		dataType: string
+		lineageTag: 5cf979f0-372f-4993-9f88-021c9e3b1080
+		summarizeBy: none
+		sourceColumn: no_aux2
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_aux1
+		dataType: int64
+		formatString: 0
+		lineageTag: 709e6b44-6364-4d7d-ab7e-fbf8043ddaa1
+		summarizeBy: sum
+		sourceColumn: or_aux1
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_aux2
+		dataType: int64
+		formatString: 0
+		lineageTag: 22848b86-7613-4a5e-9c7f-244b2447a7a5
+		summarizeBy: sum
+		sourceColumn: or_aux2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_periodo1-5e21eda6-14dd-4860-a7bb-c149af6fefcc = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_period.xlsx"), null, true),
+				    d_periodo1_Sheet = Fonte{[Item="d_periodo1",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_periodo1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"id_data_cp", type date}, {"ano_ref", Int64.Type}, {"ind_aux1", Int64.Type}, {"ind_aux2", Int64.Type}, {"no_aux1", type text}, {"no_aux2", type text}, {"or_aux1", Int64.Type}, {"or_aux2", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

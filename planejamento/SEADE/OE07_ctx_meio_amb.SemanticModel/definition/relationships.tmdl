@@ -1,0 +1,76 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 44f3dd65-18b5-4aa6-87eb-7d30dc0eab5b
+	fromColumn: f_iqr_mun.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 2b43f697-4311-4997-ab71-af7e9b1a0587
+	fromColumn: f_iqr_ESP.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 159a3224-eba6-4a0c-bc97-3a70dc0cfcea
+	fromColumn: f_iqr_mun.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship c3591081-73a7-426b-8baf-3649507a356c
+	fromColumn: f_iqr.Enquadr
+	toColumn: d_enquadr.co_enq
+
+relationship a923cbd6-30a3-4e83-9f91-f99512bb0523
+	fromColumn: f_iqr.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 34588817-cd64-4467-9586-392613447d1a
+	fromColumn: f_iqr.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 997999be-7afd-4ae8-9576-59fb3c030387
+	fromColumn: f_energ_renov.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship a4c9a478-b6d0-4075-8a47-8dfd3854e693
+	fromColumn: f_vazao_out.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship e5437e68-4076-4551-bf06-7437326e4bb1
+	fromColumn: f_vazao_out.co_fin_uso
+	toColumn: d_fin_uso.co_fin_uso
+
+relationship 942d6bbf-dda7-4e28-8a10-206e7f53d2cb
+	fromColumn: f_qualidade_ar.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 2210a9e6-94e0-4cd7-b208-569507ba4e5f
+	fromColumn: f_qualidade_ar.no1_quali
+	toColumn: d_quali.no1_quali
+
+relationship b379f34e-61be-4485-ad97-1ab03024839c
+	fromColumn: f_ictem.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship e33c3a56-bf5e-4941-a25a-6a726b9e4569
+	fromColumn: f_ictem.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 1a102aec-1b9b-43f4-ba01-7263d156cb6a
+	fromColumn: f_ictem_mun.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 33c5d099-97bc-49f1-b604-ad249d29f46e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: f_ictem_esp.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship bf0c7690-6c95-49a4-94ad-081f24589df6
+	fromColumn: f_ictem_mun.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+

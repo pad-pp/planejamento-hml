@@ -1,0 +1,328 @@
+table 'Indicador Apuração'
+	lineageTag: 9e4c5d9d-1533-47e2-ab37-c9862cc92436
+	sourceLineageTag: 92be930b-5cd2-4bfc-bdc6-2cd8f2cdfd52
+
+	column 'Código Indicador'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bf2f1b0-c376-440f-88b4-590dee358bfe
+		sourceLineageTag: 5befb152-5f25-41c4-a5ad-c122193499c5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Código Indicador
+
+		annotation SummarizationSetBy = User
+
+	column 'Meta do Ano'
+		dataType: double
+		lineageTag: 4ebcaf37-d5f1-4ca5-852f-dcfdb69cc5b3
+		sourceLineageTag: f1a2b570-1f44-4315-a001-769ae55990ba
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Meta do Ano
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Apurado no Mês'
+		dataType: double
+		lineageTag: 9cfb99fa-ab3c-4170-a484-1635cfe8d33f
+		sourceLineageTag: 027d656e-ab1f-4048-922f-9ad629695648
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Valor Apurado no Mês
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Comentário da Execução'
+		dataType: string
+		lineageTag: 9fbcc980-bdb7-4422-a8f4-f2a9e320cd99
+		sourceLineageTag: 19a5e796-fddc-4438-92e6-355b33eedc1c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Comentário da Execução
+
+		annotation SummarizationSetBy = User
+
+	column 'Análise de Monitoramento'
+		dataType: string
+		lineageTag: 42b3ec5b-cafa-4e2c-88d1-bb8fc5a41da0
+		sourceLineageTag: 66b8be3e-8212-4458-8a9c-37ea213c02cd
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Análise de Monitoramento
+
+		annotation SummarizationSetBy = User
+
+	column 'Mês Apuração'
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: 703b9455-4657-46f1-8991-b70c1566e795
+		sourceLineageTag: 95df6db1-7866-474f-b1e4-8bd570039da0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Mês Apuração
+
+		annotation SummarizationSetBy = User
+
+	column 'Valor Apurado Acumulado no Ano'
+		dataType: double
+		lineageTag: 4ad31d12-e015-4810-ab2a-ef4cca69002f
+		sourceLineageTag: c65170c8-d6fc-4187-a9ef-ed0283f59b6a
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Valor Apurado Acumulado no Ano
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Valor Apurado Acumulado no PPA'
+		dataType: double
+		lineageTag: 73d756e1-c345-4f54-865d-9bfa8f59d7f1
+		sourceLineageTag: 8978ce85-00c6-4124-968c-5a006cd007d2
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Valor Apurado Acumulado no PPA
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Meta Esperada no Ano'
+		dataType: double
+		lineageTag: d2289208-382e-42b4-be11-d52c56ab4c9d
+		sourceLineageTag: b314a991-ab29-4fb7-ae8f-f5b7e7e02a90
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Meta Esperada no Ano
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Meta Esperada no PPA'
+		dataType: double
+		lineageTag: b8427aec-9f2b-434c-9937-1add10fa96ca
+		sourceLineageTag: 1ab0baa7-585b-4ed8-8d00-d0e6480fbbde
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Meta Esperada no PPA
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Percentual de Cumprimento Esperado da Meta do Ano'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f17f5f7b-a2cd-41e0-95d1-4c8326690754
+		sourceLineageTag: 431298cb-8a54-44a1-8ecb-8a130120f2ec
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Percentual de Cumprimento Esperado da Meta do Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Percentual de Cumprimento Esperado da Meta do PPA'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dbb7871c-09ff-4204-a1d7-93111b027e26
+		sourceLineageTag: 146fc9b7-f982-47dc-b129-5c557318f84f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Percentual de Cumprimento Esperado da Meta do PPA
+
+		annotation SummarizationSetBy = User
+
+	column 'Percentual de Cumprimento da Meta do Ano'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9ee476f7-0173-4c97-9941-3551fb632300
+		sourceLineageTag: c3913c11-fc94-4a7c-afa7-a87aa93066eb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Percentual de Cumprimento da Meta do Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Percentual de Cumprimento da Meta do PPA'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f67ed0af-50d1-4011-ba93-cea2dbee57d3
+		sourceLineageTag: 56ace17b-2704-4bf8-9875-07c1e0ea826b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Percentual de Cumprimento da Meta do PPA
+
+		annotation SummarizationSetBy = User
+
+	column 'Houve Apuração no Mês?'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f5c7392e-ce34-4050-b595-d5fadef7b026
+		sourceLineageTag: 539dc483-3908-4ee4-a8b6-bd9192a7c6ad
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Houve Apuração no Mês?
+
+		annotation SummarizationSetBy = User
+
+	column 'Última Apuração Esperada'
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: e4a53cf9-258d-48f5-a3b6-70e229d51091
+		sourceLineageTag: 582b89bf-557a-4ad1-8c5f-0ee514b18caf
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Última Apuração Esperada
+
+		variation Variation
+			isDefault
+			relationship: 83ea112c-d306-47e7-ad80-76c38b2d528b
+			defaultHierarchy: LocalDateTable_ff886ec6-5530-46a4-bf36-cf3660e514ff.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = User
+
+	column 'Indicador Descontinuado?'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4e8c46c8-0714-4e66-b70f-950dba0d8f19
+		sourceLineageTag: d3701171-c5dd-466f-9a8f-fccbe6efcb28
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Indicador Descontinuado?
+
+		annotation SummarizationSetBy = User
+
+	column 'É Último Mês de Apuração?'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8f4c0cd7-ceef-4b10-b38a-a21aff294f34
+		sourceLineageTag: 003129e8-3249-4b54-9d10-db14a56e6888
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: É Último Mês de Apuração?
+
+		annotation SummarizationSetBy = User
+
+	column 'É Última Apuração do Ano?'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c53a08f5-467d-4894-8be5-d4039e435baf
+		sourceLineageTag: cc6a209e-888d-4a4e-a353-e9f9f75f6ccc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: É Última Apuração do Ano?
+
+		annotation SummarizationSetBy = User
+
+	column 'Ano Apuração'
+		dataType: int64
+		formatString: 0
+		lineageTag: c2ab0c77-2398-4fb2-bafe-9c033e099523
+		sourceLineageTag: f0b323d9-c355-453f-9301-42edf5044e11
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Ano Apuração
+
+		annotation SummarizationSetBy = User
+
+	column '% Ajustado Cumprimento da Meta do Ano'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fdb3ae55-2ea5-4ca8-926b-4779b8b2af64
+		sourceLineageTag: 1162b8d2-c417-48b8-9d8e-a6dbcf1ca600
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: % Ajustado Cumprimento da Meta do Ano
+
+		annotation SummarizationSetBy = User
+
+	column 'Apuração Não Realizada Indevidamente'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5a87f32f-7a59-4a7b-bdfe-036d048a71de
+		sourceLineageTag: 444e4151-7667-41f4-afca-2a2639c4ac1e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Apuração Não Realizada Indevidamente
+
+		annotation SummarizationSetBy = User
+
+	column 'Liquidado no Ano / Dotação Atualizada (em %)'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 428a2c65-2257-481b-8cb2-693e0c02258e
+		sourceLineageTag: a865f30c-27f0-44d2-b987-372302f2ce61
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Liquidado no Ano / Dotação Atualizada (em %)
+
+		annotation SummarizationSetBy = User
+
+	column 'Apuração Física / Execução Orçamentária'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2bb9f1d1-edd0-4224-a109-a9e6b8e1bafb
+		sourceLineageTag: d8dbef81-14b8-4612-b9bf-c0041c646a9f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Apuração Física / Execução Orçamentária
+
+		annotation SummarizationSetBy = User
+
+	column 'Código Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: ba2b2044-d2f8-417c-bcc6-cd0c50065535
+		sourceLineageTag: 3744d7e8-c317-48cf-ab10-b0be5db4d23e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Código Produto
+
+		annotation SummarizationSetBy = User
+
+	column 'ID Apuração'
+		dataType: string
+		lineageTag: 6a8be55c-51a9-4c1d-ba5a-a3fc95599094
+		sourceLineageTag: 0f7b38d1-ad36-4e07-9e43-19f312999374
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ID Apuração
+
+		annotation SummarizationSetBy = User
+
+	column 'Índice de Defasagem de Apuração Física'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 710b6a87-325e-4a05-bdfd-c23e0a893496
+		sourceLineageTag: 9904627d-301f-4a0c-b3a4-5b320133809e
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Índice de Defasagem de Apuração Física
+
+		annotation SummarizationSetBy = User
+
+	column 'Resultado do Ano Satisfatório?'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2895cec4-c67d-4609-b42d-7c1ea3fa9ef6
+		sourceLineageTag: 59d4af08-c38d-4e6b-832b-0102dc653bf5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Resultado do Ano Satisfatório?
+
+		annotation SummarizationSetBy = User
+
+	partition 'Indicador Apuração' = entity
+		mode: directQuery
+		source
+			entityName: Indicador Apuração
+			expressionSource: 'DirectQuery para AS – Plano Plurianual 2024-2027'
+
+	annotation PBI_ResultType = Exception
+

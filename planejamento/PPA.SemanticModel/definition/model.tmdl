@@ -1,0 +1,40 @@
+model cc1a2d04-81c6-4a8c-9c0c-77e070f93c1f
+	culture: en-US
+	collation: Latin1_General_100_BIN2_UTF8
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["exec_requests_history","long_running_queries","frequently_run_queries","exec_sessions_history","Acao_Apuracao_Detalhada","Despesa_Grupo","Acao_UOs","Acao","Meses_PPA","Programa","Despesa_Categoria","Unidade_Orcamentaria","Despesa_Elemento","Produto","Indicador_Apuracao","Produto_Beneficiarios","Paineis_Indicadores_de_Impacto","Indicador_Historico_Metas","Indicador_Descontinuado","Programa_Orgao_Executor","Acao_Apuracao","Objetivos_Estrategicos","Ultima_Atualizacao_dos_Dados","Produto_ODS","ODS","Produto_Politica_Publica","Indicador","Orgao"]
+
+annotation SourceLineageTagType = DatabaseFullyQualifiedName
+
+ref table Acao
+ref table Programa_Orgao_Executor
+ref table Paineis_Indicadores_de_Impacto
+ref table Produto_Beneficiarios
+ref table Indicador_Descontinuado
+ref table Acao_Apuracao
+ref table Indicador
+ref table Indicador_Apuracao
+ref table Produto
+ref table Produto_ODS
+ref table Ultima_Atualizacao_dos_Dados
+ref table Objetivos_Estrategicos
+ref table Programa
+ref table Orgao
+ref table Indicador_Historico_Metas
+ref table Produto_Politica_Publica
+ref table ODS
+ref table Meses_PPA
+ref table Despesa_Categoria
+ref table Acao_Apuracao_Detalhada
+ref table Unidade_Orcamentaria
+ref table Acao_UOs
+ref table Despesa_Elemento
+ref table Despesa_Grupo
+

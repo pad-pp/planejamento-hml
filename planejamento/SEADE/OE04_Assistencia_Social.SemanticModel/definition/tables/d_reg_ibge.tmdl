@@ -1,0 +1,49 @@
+table d_reg_ibge
+	lineageTag: c8a6cb6b-1de0-45e5-a1a5-7f6a253f8f7a
+
+	column no_agrup
+		dataType: string
+		lineageTag: 9a481c60-3860-4463-b43f-bf7e720ef8c4
+		summarizeBy: none
+		sourceColumn: no_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_agr_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dcaad2d-ea20-4c21-9a09-92c8dd83c56b
+		summarizeBy: none
+		sourceColumn: co_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agr_reg
+		dataType: string
+		lineageTag: 5fd10fb9-b12e-4286-adf0-84994b7c5e63
+		summarizeBy: none
+		sourceColumn: no_agr_reg
+		sortByColumn: co_agr_reg
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_reg_ibge-e6a32927-800b-417f-81ba-cab4b7340720 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_agr_regiao_Sheet = Fonte{[Item="d_agr_regiao",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_agr_regiao_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"no_agrup", type text}, {"co_agr_reg", Int64.Type}, {"no_agr_reg", type text}, {"or_agr1", Int64.Type}, {"id_agrup", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([no_agrup] = " Região ESP")),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"co_ibge7"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Colunas Removidas", each ([no_agr_reg] <> "Região não identificada")),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Linhas Filtradas1",{"id_agrup", "or_agr1"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas1", {"no_agr_reg"})
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+relationship 995f904e-fe77-4b01-8fc6-ae5ec9af4305
+	crossFilteringBehavior: bothDirections
+	fromColumn: Produto.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship a30a0f9e-5519-48c9-b58d-8be71db41ba3
+	crossFilteringBehavior: bothDirections
+	fromColumn: Indicador.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship 35c26e9b-bee1-4a19-b461-1b9a9bedc873
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: Indicador.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship eb941daa-d62a-4b8c-8a88-f14389d161f3
+	fromColumn: 'Última Atualização dos Dados'.'Última Atualização'
+	toColumn: LocalDateTable_a6df3193-7635-483e-94f4-9f1d4e681fdd.Date
+
+relationship 97139252-c25a-46ae-a5bc-161d7ebe41b4
+	fromColumn: 'Indicador Apuração'.'Código Indicador'
+	toColumn: Indicador.'Código Indicador'
+
+relationship 83ea112c-d306-47e7-ad80-76c38b2d528b
+	fromColumn: 'Indicador Apuração'.'Última Apuração Esperada'
+	toColumn: LocalDateTable_ff886ec6-5530-46a4-bf36-cf3660e514ff.Date
+
+relationship 53db793a-8c3d-427f-8456-aab9f53de5ba
+	fromColumn: 'Indicador Apuração'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+
+relationship 9c341126-1fd6-4058-b3a8-933d1a64c50e
+	fromColumn: 'Ação Apuração'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+
+relationship accbcc88-e337-4383-b695-fa9ad184d767
+	securityFilteringBehavior: none
+	fromColumn: 'IEG-E i-PLAN Programa'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship 87ff82b0-86c0-45a0-a8d6-0f66148329d7
+	securityFilteringBehavior: none
+	fromColumn: 'IEG-E i-PLAN Indicador'.'Código Indicador'
+	toColumn: Indicador.'Código Indicador'
+
+relationship 0b747348-1dad-440f-9def-f96d0854ad87
+	securityFilteringBehavior: none
+	fromColumn: 'IEG-E i-PLAN Indicador'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+
+relationship 02ae1599-54cd-4328-a0c5-800f7024fa11
+	securityFilteringBehavior: none
+	fromColumn: 'IEG-E i-PLAN Programa'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+

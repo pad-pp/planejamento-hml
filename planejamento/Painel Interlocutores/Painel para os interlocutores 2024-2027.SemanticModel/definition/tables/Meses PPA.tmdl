@@ -1,0 +1,69 @@
+table 'Meses PPA'
+	lineageTag: 49c9dfd8-e9a6-4864-a2c2-dfca39ccd5da
+
+	column Mês
+		dataType: dateTime
+		formatString: mmmm" de "yyyy
+		lineageTag: 15dd742e-efd0-4f47-bbc1-fd7a5e286dd4
+		summarizeBy: none
+		sourceColumn: Mês
+
+		variation Variation
+			isDefault
+			relationship: a0396ac4-caa3-40ec-b192-876a8bef2d1f
+			defaultHierarchy: LocalDateTable_9cbbd839-b249-4c28-a259-af370beb4e96.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 98713f4b-0436-422d-8052-ef584188fa8f
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'É Último Mês Disponível do Ano?' = 'Meses PPA'[Mês] == CALCULATE(MAX('Meses PPA'[Mês]), ALLEXCEPT('Meses PPA', 'Meses PPA'[Ano]))
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 05440324-f9c2-420a-949f-e7f15094d7b2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Meses PPA' = m
+		mode: import
+		source = ```
+				let
+				
+				    Source = List.Select(Table.Column(#"Indicador Apuração", "Mês Apuração"), each true),
+				
+				    DataInicioIntervalo = Date.StartOfMonth(List.Min(Source)),
+				    DataFimIntervalo = Date.StartOfMonth(List.Max(Source)),
+				
+				    NumeroDeMeses = ((Date.Year(DataFimIntervalo) * 12 + Date.Month(DataFimIntervalo)) - 
+				                        (Date.Year(DataInicioIntervalo) * 12 + Date.Month(DataInicioIntervalo))),
+				
+				    #"Meses PPA" = List.Transform({0..NumeroDeMeses}, each Date.AddMonths(DataInicioIntervalo, _)),
+				
+				    #"Converted to Table" = Table.FromList(#"Meses PPA", Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Mês"}}),
+				
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Mês", type date}}),
+				
+				    #"Inserted Year" = Table.AddColumn(#"Changed Type", "Year", each Date.Year([Mês]), Int64.Type),
+				
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Year",{{"Year", "Ano"}})
+				
+				in
+				
+				    #"Renamed Columns1"
+				```
+
+	annotation PBI_ResultType = Exception
+

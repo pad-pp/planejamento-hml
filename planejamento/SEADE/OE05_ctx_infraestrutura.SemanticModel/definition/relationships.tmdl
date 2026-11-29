@@ -1,0 +1,40 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 1a411e7a-2fe1-4e07-84b6-2ac1fac238d1
+	fromColumn: f_emtu.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 3fcf418c-442f-4a6b-a865-5c4287766098
+	fromColumn: f_emtu.no1_agr_reg_emtu
+	toColumn: d_reg_EMTU.no1_agr_reg_emtu
+
+relationship 7d4899fe-0e6b-426f-b6c3-0af6b8a30020
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: f_mobilidade.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship f4a0a06b-1de5-4a54-9a12-bf84d383fc31
+	fromColumn: f_tpo_viag.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship e870bc32-1de5-4d6e-8496-07ecac122b37
+	fromColumn: f_tpo_viag.no_modo
+	toColumn: d_modo_od.no_modo
+
+relationship c316183b-6008-4291-805a-c309ce0e0f6c
+	fromColumn: f_tpo_viag.no1_fx_rd
+	toColumn: d_fx_rd_od.no1_fx_rd
+
+relationship b5ef3e68-28ec-4e21-8585-1e3c228caec4
+	fromColumn: f_viagem_od.ano_ref
+	toColumn: d_periodo.ano_ref
+

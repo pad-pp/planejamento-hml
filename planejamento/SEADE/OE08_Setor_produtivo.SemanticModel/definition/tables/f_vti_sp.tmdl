@@ -1,0 +1,84 @@
+table f_vti_sp
+	lineageTag: f585de14-53a1-4cf9-81df-ecd2b744543c
+
+	measure soma_vti_tot = SUM(f_vti_sp[vti_tot])
+		formatString: #,0
+		lineageTag: 7efdb631-708e-44f5-ba7d-a51a3bb7e772
+
+	measure soma_vti_alt_e_md_alt = SUM(f_vti_sp[vti_alta_e_mediaalta])
+		formatString: #,0
+		lineageTag: 873e4e2a-7539-4130-a9be-91f550b8c22c
+
+	measure perc_vti = DIVIDE([soma_vti_alt_e_md_alt],[soma_vti_tot],BLANK())*100
+		formatString: 0.0
+		lineageTag: 687997d6-c6f2-4437-bac4-96f6cec5caf2
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a16acb6-4e07-4d70-8974-1d5944341f49
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vti_alta_e_mediaalta
+		dataType: int64
+		formatString: 0
+		lineageTag: 48a84974-5220-40e5-b7b4-60b41d9fbdf1
+		summarizeBy: sum
+		sourceColumn: vti_alta_e_mediaalta
+
+		annotation SummarizationSetBy = Automatic
+
+	column vti_md
+		dataType: int64
+		formatString: 0
+		lineageTag: e4cc76b8-d6c4-4aa1-b206-c360c7aac29a
+		summarizeBy: sum
+		sourceColumn: vti_md
+
+		annotation SummarizationSetBy = Automatic
+
+	column vti_md_alt
+		dataType: int64
+		formatString: 0
+		lineageTag: e3daab03-afb3-4f2d-a79a-b8555720535f
+		summarizeBy: sum
+		sourceColumn: vti_md_alt
+
+		annotation SummarizationSetBy = Automatic
+
+	column vti_md_bx
+		dataType: int64
+		formatString: 0
+		lineageTag: bf3602d6-67b1-4038-a922-5d74d8a55950
+		summarizeBy: sum
+		sourceColumn: vti_md_bx
+
+		annotation SummarizationSetBy = Automatic
+
+	column vti_tot
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e224733-8adb-4548-be8a-a2282b209a10
+		summarizeBy: sum
+		sourceColumn: vti_tot
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_vti_sp = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_08_5_vti.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"vti_alta", Int64.Type}, {"vti_md", Int64.Type}, {"vti_md_alt", Int64.Type}, {"vti_md_bx", Int64.Type}, {"vti_tot", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"vti_alta", "vti_alta_e_mediaalta"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

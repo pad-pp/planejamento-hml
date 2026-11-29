@@ -1,0 +1,37 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 4a69e6bf-e1f9-4779-8d96-e6e6f58c3567
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_dadetur.dt_pag
+	toColumn: LocalDateTable_fc24f0f3-3405-4f46-9100-5ce226a42e37.Date
+
+relationship f886e852-aa64-4f0b-a160-f243b22ee508
+	fromColumn: f_dadetur.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 8d10f6ae-b10c-49e0-b38a-fdada3a12ce8
+	fromColumn: f_dadetur.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship e3e0e73f-5beb-48d0-b015-267268723b45
+	fromColumn: f_cultura.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship d498fcd6-661b-4945-b9df-e283868fc49a
+	fromColumn: f_cultura.co_regiao
+	toColumn: d_reg_cult.co_reg_cult
+
+relationship 69e0bc93-0f36-4b9e-ac9e-a571f9bf7385
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: f_vol_tur.ano_ref
+	toColumn: d_periodo.ano_ref
+

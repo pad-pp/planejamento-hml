@@ -1,0 +1,227 @@
+table f_emp_tur
+	lineageTag: b51cd698-ef24-47b6-9f95-a1dbf04c5fa3
+
+	measure emprg_tur = IF(SUM(f_emp_tur[n_empr_tur])>0,SUM(f_emp_tur[n_empr_tur]),0)
+		formatString: #,0
+		lineageTag: 672ce407-a2ba-4524-a844-339883efaba7
+
+	measure emprg_tur_sp = CALCULATE(SUM(f_emp_tur[n_empr_tur]),ISTEXT(d_agr_regiao[no_agr_reg]), ISTEXT(d_muni_ppa[no_muni]))
+		formatString: #,0
+		lineageTag: c0004821-69cc-45b4-917d-c3c4407fc307
+
+	measure LmInMap_tur = ```
+			
+			 VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 VAR vl_min = MINX(TOPN(
+			                        1,
+			                        ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "total3",
+			                                    [emprg_tur]
+			                        ),
+			                        [total3],
+			                        ASC),
+			                [total3])
+			 RETURN
+			            IF(selec_muni," ",
+			                            IF(vl_min > 0, vl_min , 0)
+			            )
+			```
+		formatString: #,0
+		lineageTag: 27963ba5-0f76-4ebf-a29f-19341f6071c4
+
+	measure LmSuMap_tur =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[emprg_tur],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "total3",
+			                                    [emprg_tur]
+			                                    ),[total3]>0),
+			                        [total3],
+			                    DESC),
+			                [total3])
+			            )
+		formatString: #,0
+		lineageTag: 22e27e31-224b-433c-a53a-45761f833e16
+
+	measure emprg_tur_map =
+			
+			VAR selec_reg = HASONEFILTER(d_agr_regiao[no_agr_reg])
+			VAR reg_sel = SELECTEDVALUE(d_agr_regiao[no_agr_reg])
+			VAR vl_s_0 = SUM(f_emp_tur[n_empr_tur])
+			RETURN
+			IF(selec_reg,IF(reg_sel<>BLANK(),[emprg_tur],
+			                IF(vl_s_0=0,BLANK(),[emprg_tur]
+			                    )
+			                ),
+			            [emprg_tur]
+			    )
+		formatString: #,0
+		lineageTag: 7ae28bc1-09a1-4508-9f5c-30fef2ccb9e0
+
+	measure Fx_emp_tur = ```
+			
+			VAR selec_rg = HASONEFILTER(d_agr_regiao[no_agr_reg])
+			VAR regiao_sel = SELECTEDVALUE(d_agr_regiao[no_agr_reg])
+			RETURN
+			IF(selec_rg,IF(regiao_sel<>BLANK(),
+			                    IF([emprg_tur_map]=0,1,
+			                        IF(AND([emprg_tur_map]>=1,[emprg_tur_map]<10),2,
+			                            IF(AND([emprg_tur_map]>=10,[emprg_tur_map]<50),3,
+			                                IF(AND([emprg_tur_map]>=50,[emprg_tur_map]<200),4,
+			                                    IF(AND([emprg_tur_map]>=200,[emprg_tur_map]<500),5,
+			                                        IF(AND([emprg_tur_map]>=500,[emprg_tur_map]<2999),6,
+			                                            IF(AND([emprg_tur_map]>=3000,[emprg_tur_map]<30000),7,
+			                                                IF([emprg_tur_map]>=30000,8,
+			                                                    BLANK()
+			                                                )
+			                                            )
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )       
+			                    ),
+			                    IF([emprg_tur_map]=0,BLANK(),
+			                        IF(AND([emprg_tur_map]>=1,[emprg_tur_map]<10),2,
+			                            IF(AND([emprg_tur_map]>=10,[emprg_tur_map]<50),3,
+			                                IF(AND([emprg_tur_map]>=50,[emprg_tur_map]<200),4,
+			                                    IF(AND([emprg_tur_map]>=200,[emprg_tur_map]<500),5,
+			                                        IF(AND([emprg_tur_map]>=500,[emprg_tur_map]<2999),6,
+			                                            IF(AND([emprg_tur_map]>=3000,[emprg_tur_map]<30000),7,
+			                                                IF([emprg_tur_map]>=30000,8,
+			                                                    BLANK()
+			                                                )
+			                                            )
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )       
+			                    )
+			                ),
+			            IF([emprg_tur_map]=0,1,
+			                IF(AND([emprg_tur_map]>=1,[emprg_tur_map]<10),2,
+			                    IF(AND([emprg_tur_map]>=10,[emprg_tur_map]<50),3,
+			                        IF(AND([emprg_tur_map]>=50,[emprg_tur_map]<200),4,
+			                            IF(AND([emprg_tur_map]>=200,[emprg_tur_map]<500),5,
+			                                IF(AND([emprg_tur_map]>=500,[emprg_tur_map]<2999),6,
+			                                    IF(AND([emprg_tur_map]>=3000,[emprg_tur_map]<30000),7,
+			                                        IF([emprg_tur_map]>=30000,8,
+			                                            BLANK()
+			                                        )
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+			                )       
+			
+			            )                
+			)
+			```
+		formatString: 0
+		lineageTag: 52ad2359-73dc-47b9-916b-fe7aad2a502e
+
+	measure Fx_leg_emp_tur = ```
+			
+			SWITCH([Fx_emp_tur], 
+			        1,"0",
+			        2,"De 1 a 9",
+			        3,"De 10 a 49",
+			        4,"De 50 a 199",
+			        5,"De 200 a 499",
+			        6,"De 500 a 2.999",
+			        7,"De 3.000 a 29.999",
+			        8,"30.000 ou mais"
+			    )
+			```
+		lineageTag: 557b60bf-35da-4e99-a25f-77363c3b1d8a
+
+	measure LmInMap_fxTur = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Valor3",
+			                                    [emprg_tur_map],
+			                                    "Fx3",
+			                                    [Fx_leg_emp_tur]
+			                                    ),[Valor3]>=0
+			                                ),
+			                        [Valor3],
+			                        ASC),
+			                [Fx3])
+			            )
+			```
+		lineageTag: 9cca5076-fec6-45aa-88e7-af7e950dffcb
+
+	measure LmSuMap_fxTur =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[Fx_leg_emp_tur],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Valor3",
+			                                    [emprg_tur_map],
+			                                    "Fx3",
+			                                    [Fx_leg_emp_tur]
+			                                    ),[Valor3]>=0),
+			                        [Valor3],
+			                        DESC),
+			                [Fx3])
+			            )
+		lineageTag: 370e1f5b-9e89-4448-a162-1392920aa30c
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bca6ce0-1591-403c-a91c-b2b0f546efe2
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: b7deaec6-d204-4c7c-b100-b5764b13410e
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_empr_tur
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a505cd6-ab11-4155-bd55-0e15103822d3
+		summarizeBy: sum
+		sourceColumn: n_empr_tur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_emp_tur-e5ec7b24-a305-4933-8e61-12cf271018a4 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_10_3_emprego_tur.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge6", Int64.Type}, {"ano_ref", Int64.Type}, {"n_empr_tur", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

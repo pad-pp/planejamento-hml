@@ -1,0 +1,42 @@
+table f_tempo
+	lineageTag: 854416c1-00cf-410b-be57-22a807a6dc5b
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c25605d-2c67-4508-bc86-540d0dae05bc
+		summarizeBy: sum
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 217153b7-9d19-4839-b10a-197b39219373
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_tempo_md
+		dataType: double
+		formatString: 0.0
+		lineageTag: 9c13e7fa-1ebe-417b-b74e-9b48ed25c116
+		summarizeBy: sum
+		sourceColumn: vl_tempo_md
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_tempo-e4079c06-c408-4c8c-b7d0-582584c33437 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_11_1_tempo_resp.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_tempo_md", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

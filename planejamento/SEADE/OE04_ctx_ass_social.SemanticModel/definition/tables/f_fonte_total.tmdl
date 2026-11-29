@@ -1,0 +1,64 @@
+table f_fonte_total
+	lineageTag: 964995da-c796-4bc9-a47b-fdfc97ffecf7
+
+	measure tot_fonte_renda = SUM(f_fonte_total[n_pes])
+		formatString: #,0
+		lineageTag: dc753b7b-e736-42ea-b5f1-7361b79a7821
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 9813d707-92f0-4a14-b163-2253d8693f1b
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_regiao
+		dataType: int64
+		formatString: 0
+		lineageTag: 81a07179-c599-4add-8177-049544b296c2
+		summarizeBy: none
+		sourceColumn: cod_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_fonte
+		dataType: int64
+		formatString: 0
+		lineageTag: db9f110c-3052-4e52-a766-6fab9cb1c55a
+		summarizeBy: sum
+		sourceColumn: cod_fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column desc_fonte
+		dataType: string
+		lineageTag: 965c4acf-b699-4c6d-8670-2cfd1933a737
+		summarizeBy: none
+		sourceColumn: desc_fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pes
+		dataType: double
+		formatString: #,0
+		lineageTag: ba63f2c7-a87c-4ed5-8295-4efaad7baaaf
+		summarizeBy: sum
+		sourceColumn: n_pes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_fonte_total = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_04_3_fontes_rd.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"cod_regiao", Int64.Type}, {"cod_fonte", Int64.Type}, {"desc_fonte", type text}, {"n_pes", type number}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([desc_fonte] = "Total"))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

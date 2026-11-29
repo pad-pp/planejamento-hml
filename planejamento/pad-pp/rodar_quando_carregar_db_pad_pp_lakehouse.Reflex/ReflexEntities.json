@@ -1,0 +1,84 @@
+[
+  {
+    "uniqueIdentifier": "d71bf674-a8c8-4610-b1a4-dd5cee657f67",
+    "payload": {
+      "name": "CopyJob_db_pad_pp",
+      "description": "Container Description",
+      "type": "rthSubscriptions"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "60d4eb1d-43de-4668-8b56-b3585c065ae3",
+    "payload": {
+      "name": "Fabric item action",
+      "fabricItem": {
+        "itemId": "354fe29f-47b1-8a12-429d-e9f4113c43cf",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "Pipeline"
+      },
+      "jobType": "Pipeline",
+      "parentContainer": {
+        "targetUniqueIdentifier": "d71bf674-a8c8-4610-b1a4-dd5cee657f67"
+      }
+    },
+    "type": "fabricItemAction-v1"
+  },
+  {
+    "uniqueIdentifier": "b202bbfb-ad7c-4fa1-8995-4696a39122d1",
+    "payload": {
+      "name": "Planejamento event",
+      "connection": {
+        "scope": "Artifact",
+        "tenantId": "ccb3a8f5-7e40-4e20-9b73-2a6bd0be61a4",
+        "workspaceId": "f098a06c-c225-4dd6-a297-456480c4f634",
+        "artifactId": "207b27be-80d0-4a5e-babe-f99be216a064",
+        "eventGroupType": "Microsoft.Fabric.JobEvents"
+      },
+      "filterSettings": {
+        "eventTypes": [
+          {
+            "name": "Microsoft.Fabric.JobEvents.ItemJobSucceeded"
+          }
+        ],
+        "filters": []
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "d71bf674-a8c8-4610-b1a4-dd5cee657f67"
+      }
+    },
+    "type": "realTimeHubSource-v1"
+  },
+  {
+    "uniqueIdentifier": "0d1e22af-6f27-4c7c-9f18-75a59f5197a8",
+    "payload": {
+      "name": "Planejamento event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "d71bf674-a8c8-4610-b1a4-dd5cee657f67"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"e713e585-2a7a-403f-8bda-406cdc02500c\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"b202bbfb-ad7c-4fa1-8995-4696a39122d1\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "94d479e7-1aa7-44ae-85ed-d59701da7852",
+    "payload": {
+      "name": "quando_carregar_pad_pp_lakehouse",
+      "parentContainer": {
+        "targetUniqueIdentifier": "d71bf674-a8c8-4610-b1a4-dd5cee657f67"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"EventTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"FieldsDefaultsStep\",\"id\":\"a6965dae-3c74-4440-8f57-081c60879ee0\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"0d1e22af-6f27-4c7c-9f18-75a59f5197a8\"}],\"name\":\"event\"}]}]},{\"name\":\"EventDetectStep\",\"id\":\"124525d1-5241-4d47-8a8b-7ef0f167e74c\",\"rows\":[{\"name\":\"OnEveryValue\",\"kind\":\"OnEveryValue\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"2b954f1f-9bb5-4e28-bb23-d4c8b7c577f6\",\"rows\":[{\"name\":\"FabricItemBinding\",\"kind\":\"FabricItemInvocation\",\"arguments\":[{\"name\":\"workspaceId\",\"type\":\"string\",\"value\":\"00000000-0000-0000-0000-000000000000\"},{\"name\":\"itemId\",\"type\":\"string\",\"value\":\"354fe29f-47b1-8a12-429d-e9f4113c43cf\"},{\"name\":\"itemType\",\"type\":\"string\",\"value\":\"Pipeline\"},{\"name\":\"jobType\",\"type\":\"string\",\"value\":\"Pipeline\"},{\"name\":\"fabricJobConnectionDocumentId\",\"type\":\"string\",\"value\":\"60d4eb1d-43de-4668-8b56-b3585c065ae3\"},{\"name\":\"parameters\",\"type\":\"array\",\"values\":[]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

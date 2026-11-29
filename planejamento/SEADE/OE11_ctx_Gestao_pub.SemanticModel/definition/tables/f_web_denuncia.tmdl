@@ -1,0 +1,48 @@
+table f_web_denuncia
+	lineageTag: 92316add-976d-4695-a59c-a20e05916196
+
+	measure vl%_denuncia_Estadual = DIVIDE(SUM(f_web_denuncia[n_denu_est]),SUM(f_web_denuncia[n_tot_denu]),BLANK())*100
+		formatString: 0.0
+		lineageTag: cc9efc54-279b-4c0c-b60b-6bc331d94474
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 191a9cd3-4e8c-4f0c-a17b-578bc3501902
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_denu_est
+		dataType: int64
+		formatString: #,0
+		lineageTag: 742869ab-e5b1-48c7-90dc-1d48ed67e868
+		summarizeBy: sum
+		sourceColumn: n_denu_est
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_tot_denu
+		dataType: int64
+		formatString: #,0
+		lineageTag: f76a7d31-8203-45c7-b015-a48b047d8d9e
+		summarizeBy: sum
+		sourceColumn: n_tot_denu
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_web_denuncia = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase2\fat_ctx_11_3_web_denun.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"n_denu_est", Int64.Type}, {"n_tot_denu", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

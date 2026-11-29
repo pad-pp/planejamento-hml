@@ -1,0 +1,239 @@
+table Acao_Apuracao
+	lineageTag: a298ad40-c0c0-4122-a451-73ce7bbc1028
+	sourceLineageTag: [dbo].[Acao_Apuracao]
+
+	column Código_Ação
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 26a90bfe-9bef-4662-ab69-94f6e120c2af
+		sourceLineageTag: Código_Ação
+		summarizeBy: none
+		sourceColumn: Código_Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês_Apuração
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 9c8d55b6-53d8-4057-a3b4-42ac22ca5972
+		sourceLineageTag: Mês_Apuração
+		summarizeBy: none
+		sourceColumn: Mês_Apuração
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dotação_Inicial_do_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: c90a9ee7-d5f5-40ef-9e19-c31889850a68
+		sourceLineageTag: Dotação_Inicial_do_Ano
+		summarizeBy: none
+		sourceColumn: Dotação_Inicial_do_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dotação_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 2820fc7f-6d82-4596-a02d-777f2467c2f8
+		sourceLineageTag: Dotação_no_Mês
+		summarizeBy: none
+		sourceColumn: Dotação_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dotação_Disponível_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 42aa2f4c-23f5-401b-85c3-d5c137f52608
+		sourceLineageTag: Dotação_Disponível_no_Mês
+		summarizeBy: none
+		sourceColumn: Dotação_Disponível_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dotação_Inicial_Acumulada_no_PPA
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: b76bdfa0-f2e3-4e41-a9f7-045821a1b09b
+		sourceLineageTag: Dotação_Inicial_Acumulada_no_PPA
+		summarizeBy: none
+		sourceColumn: Dotação_Inicial_Acumulada_no_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dotação_Acumulada_no_PPA
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 5db498ee-93bf-41df-a015-b5dc8ec488b7
+		sourceLineageTag: Dotação_Acumulada_no_PPA
+		summarizeBy: none
+		sourceColumn: Dotação_Acumulada_no_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dotação_Disponível_Acumulada_no_PPA
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: e627dd1b-12b7-40b2-8408-88dccd649f73
+		sourceLineageTag: Dotação_Disponível_Acumulada_no_PPA
+		summarizeBy: none
+		sourceColumn: Dotação_Disponível_Acumulada_no_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Contingenciado_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: e7afd7e9-09a6-461e-9778-c0deafeca0c2
+		sourceLineageTag: Contingenciado_no_Mês
+		summarizeBy: none
+		sourceColumn: Contingenciado_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 4f770532-5275-4034-8066-4ccbcea36c32
+		sourceLineageTag: Liquidação_no_Mês
+		summarizeBy: none
+		sourceColumn: Liquidação_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_Acumulada_no_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 6d8c31db-1d64-4484-878c-a46018d39202
+		sourceLineageTag: Liquidação_Acumulada_no_Ano
+		summarizeBy: none
+		sourceColumn: Liquidação_Acumulada_no_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_Acumulada_no_PPA
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 8b88cacc-d679-433b-95cb-e11195de02c1
+		sourceLineageTag: Liquidação_Acumulada_no_PPA
+		summarizeBy: none
+		sourceColumn: Liquidação_Acumulada_no_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_Esperada_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 28d3cbbb-ee6d-4dd7-a8f0-f197ba7aceeb
+		sourceLineageTag: Liquidação_Esperada_no_Mês
+		summarizeBy: none
+		sourceColumn: Liquidação_Esperada_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_Esperada_no_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 58d0071a-7f0c-4269-bfc1-edeb1ba6481a
+		sourceLineageTag: Liquidação_Esperada_no_Ano
+		summarizeBy: none
+		sourceColumn: Liquidação_Esperada_no_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_Esperada_no_PPA
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 239734fa-b9ac-4d8f-aaec-ab3979d39285
+		sourceLineageTag: Liquidação_Esperada_no_PPA
+		summarizeBy: none
+		sourceColumn: Liquidação_Esperada_no_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidado_no_Ano_/_Dotação_Atualizada__em_%_
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 45535434-8ef8-415c-bb12-252a6a976f82
+		sourceLineageTag: Liquidado_no_Ano_/_Dotação_Atualizada__em_%_
+		summarizeBy: none
+		sourceColumn: Liquidado_no_Ano_/_Dotação_Atualizada__em_%_
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Custo_Anual_Unitário_Inicial_Esperado_no_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: e54d0e2d-cd64-40ef-b1d9-a612898ec82b
+		sourceLineageTag: Custo_Anual_Unitário_Inicial_Esperado_no_Ano
+		summarizeBy: none
+		sourceColumn: Custo_Anual_Unitário_Inicial_Esperado_no_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Custo_Anual_Unitário_Esperado_no_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: c13c9e5d-7a8b-401d-b393-dc9dd776ec60
+		sourceLineageTag: Custo_Anual_Unitário_Esperado_no_Ano
+		summarizeBy: none
+		sourceColumn: Custo_Anual_Unitário_Esperado_no_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Custo_Anual_Unitário_Apurado_no_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 54cb84e3-a214-4f47-8713-026de8609cd3
+		sourceLineageTag: Custo_Anual_Unitário_Apurado_no_Ano
+		summarizeBy: none
+		sourceColumn: Custo_Anual_Unitário_Apurado_no_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Acao_Apuracao-3930e100-b0b8-4533-9945-4f600f12c2bf = entity
+		mode: directLake
+		source
+			entityName: Acao_Apuracao
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

@@ -1,0 +1,42 @@
+table f_qualidade_ar
+	lineageTag: 631ebed9-be0e-4763-a177-089271d697b3
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: b0dec8ab-6375-4fe1-b3fc-e038263fe94e
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column no1_quali
+		dataType: string
+		lineageTag: ea060878-74b9-4af3-8ecc-76bb0d46161a
+		summarizeBy: none
+		sourceColumn: no1_quali
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl%_quali
+		dataType: double
+		formatString: 0.00
+		lineageTag: 667b9173-8240-4ef2-8994-cecef0422f3f
+		summarizeBy: sum
+		sourceColumn: vl%_quali
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_qualidade_ar = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_07_2_qualid_ar.csv"),[Delimiter=";", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"no1_quali", type text}, {"vl%_quali", type number}, {"", type text}, {"_1", type text}, {"_2", type text}, {"_3", type text}, {"_4", type text}, {"_5", type text}, {"_6", type text}, {"_7", type text}, {"_8", type text}, {"_9", type text}, {"_10", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"", "_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8", "_9", "_10"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

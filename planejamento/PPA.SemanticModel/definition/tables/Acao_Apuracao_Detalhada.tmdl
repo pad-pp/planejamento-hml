@@ -1,0 +1,230 @@
+table Acao_Apuracao_Detalhada
+	lineageTag: 369f6138-5cf9-426d-8fe8-96da6640fdbb
+	sourceLineageTag: [dbo].[Acao_Apuracao_Detalhada]
+
+	column Código_Programa
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 8006f5a1-0e0a-432a-9146-09ba9d0b3913
+		sourceLineageTag: Código_Programa
+		summarizeBy: sum
+		sourceColumn: Código_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Produto
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 9fbb0630-5dd9-47ba-ae41-77d82f8c1104
+		sourceLineageTag: Código_Produto
+		summarizeBy: sum
+		sourceColumn: Código_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Ação
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7a51f767-4dfa-4814-aa6e-74f9351c6cc1
+		sourceLineageTag: Código_Ação
+		summarizeBy: sum
+		sourceColumn: Código_Ação
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Órgão
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7c247853-4714-48c1-b4d8-9361542f419e
+		sourceLineageTag: Código_Órgão
+		summarizeBy: sum
+		sourceColumn: Código_Órgão
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_UO
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 97f22a1a-1255-422f-8695-657ca57105f3
+		sourceLineageTag: Código_UO
+		summarizeBy: sum
+		sourceColumn: Código_UO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fonte
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 451e4e0c-e0d3-4c14-b501-76ce3591c174
+		sourceLineageTag: Fonte
+		summarizeBy: none
+		sourceColumn: Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Categoria
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: f3608489-68b3-49e3-9cd6-2148a7db04f9
+		sourceLineageTag: Código_Categoria
+		summarizeBy: sum
+		sourceColumn: Código_Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Grupo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: d26651ed-1e78-42b4-8be7-2dde0eab6d36
+		sourceLineageTag: Código_Grupo
+		summarizeBy: sum
+		sourceColumn: Código_Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Elemento
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 3d2468bf-246f-49aa-8c2e-12e32817909f
+		sourceLineageTag: Código_Elemento
+		summarizeBy: sum
+		sourceColumn: Código_Elemento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês_Apuração
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 58744e17-ce1a-4801-96bd-085192f5e127
+		sourceLineageTag: Mês_Apuração
+		summarizeBy: none
+		sourceColumn: Mês_Apuração
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dotação_Inicial_do_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: a7e2cb78-a8f4-4abc-ab63-884e6a29b2c6
+		sourceLineageTag: Dotação_Inicial_do_Ano
+		summarizeBy: sum
+		sourceColumn: Dotação_Inicial_do_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dotação_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 6eb5de7d-3de4-418f-b21e-ce80d751c944
+		sourceLineageTag: Dotação_no_Mês
+		summarizeBy: sum
+		sourceColumn: Dotação_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dotação_Disponível_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 5d9472b9-897f-4e27-a21f-9c71340bc463
+		sourceLineageTag: Dotação_Disponível_no_Mês
+		summarizeBy: sum
+		sourceColumn: Dotação_Disponível_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_Acumulada_no_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: f9b8aaf9-951e-439b-a627-af0e0a25ee59
+		sourceLineageTag: Liquidação_Acumulada_no_Ano
+		summarizeBy: sum
+		sourceColumn: Liquidação_Acumulada_no_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Contingenciado_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 41dc3070-1981-492a-8a0f-8523f2d828dc
+		sourceLineageTag: Contingenciado_no_Mês
+		summarizeBy: sum
+		sourceColumn: Contingenciado_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 13c0b353-f6d5-420f-9d65-e0369ba9b939
+		sourceLineageTag: Liquidação_no_Mês
+		summarizeBy: sum
+		sourceColumn: Liquidação_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidado_no_Ano_/_Dotação_Atualizada__em_%_
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: efcd1404-d9d3-425d-9881-84aa4b077521
+		sourceLineageTag: Liquidado_no_Ano_/_Dotação_Atualizada__em_%_
+		summarizeBy: sum
+		sourceColumn: Liquidado_no_Ano_/_Dotação_Atualizada__em_%_
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_Esperada_no_Mês
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 01a56e53-bc30-41e6-ad85-a80d1056c3c3
+		sourceLineageTag: Liquidação_Esperada_no_Mês
+		summarizeBy: sum
+		sourceColumn: Liquidação_Esperada_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidação_Esperada_no_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 69b732a1-8f92-48f4-ab8c-5bf14e52e895
+		sourceLineageTag: Liquidação_Esperada_no_Ano
+		summarizeBy: sum
+		sourceColumn: Liquidação_Esperada_no_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Acao_Apuracao_Detalhada-6bd4a987-d1f4-410a-b09f-67a0253df724 = entity
+		mode: directLake
+		source
+			entityName: Acao_Apuracao_Detalhada
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

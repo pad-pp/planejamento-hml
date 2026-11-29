@@ -1,0 +1,60 @@
+table d_agr_RA
+	lineageTag: 17ca0595-e002-4b79-8610-aa4f4c60a35e
+
+	measure nome_area_RA =
+			IF(HASONEFILTER(d_agr_RA[no_agr_reg]),VALUES(d_agr_RA[no_agr_reg]),
+			                    "Estado de São Paulo")
+		lineageTag: cb48eb6a-d50b-4eb1-8e43-58cbff54e9e3
+
+	column no_agrup
+		dataType: string
+		lineageTag: c1c0e379-7b31-4ad1-b9c1-fab6d7001f36
+		summarizeBy: none
+		sourceColumn: no_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_agr_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: be1cd93c-62ac-4b12-a8e4-b8b5dccd5861
+		summarizeBy: none
+		sourceColumn: co_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agr_reg
+		dataType: string
+		lineageTag: 45927a6e-f5cf-42c3-9e05-95bc00b8074d
+		summarizeBy: none
+		sourceColumn: no_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_agr1
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f56710c-c1dc-447e-ba5e-c0a685a48b0e
+		summarizeBy: sum
+		sourceColumn: or_agr1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_agr_RA = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_agr_regiao_Sheet = Fonte{[Item="d_agr_regiao",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_agr_regiao_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"no_agrup", type text}, {"co_agr_reg", Int64.Type}, {"no_agr_reg", type text}, {"or_agr1", Int64.Type}, {"id_agrup", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([no_agrup] = " Região Administrativa")),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Filtradas", {"no_agr_reg"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Duplicatas Removidas",{"co_ibge7", "id_agrup"}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Removidas","Região não identificada","Inter-regionais",Replacer.ReplaceText,{"no_agr_reg"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","RM  São Paulo","RM São Paulo",Replacer.ReplaceText,{"no_agr_reg"})
+				in
+				    #"Valor Substituído1"
+
+	annotation PBI_ResultType = Table
+

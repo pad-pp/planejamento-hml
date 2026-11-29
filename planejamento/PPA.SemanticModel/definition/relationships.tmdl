@@ -1,0 +1,116 @@
+relationship 65aa4ed3-dfb2-7334-6ad2-9f0d8f541f14
+	relyOnReferentialIntegrity
+	fromColumn: Acao.Código_Ação
+	toColumn: Acao_Apuracao.Código_Ação
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 7fc94aac-0095-72fe-ee9e-8da5866bbad6
+	relyOnReferentialIntegrity
+	fromColumn: Indicador.Código_Indicador
+	toColumn: Indicador_Apuracao.Código_Indicador
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 1a8491f6-711c-53da-34c0-3355dcad0d37
+	relyOnReferentialIntegrity
+	fromColumn: Indicador.Código_Indicador
+	toColumn: Indicador_Descontinuado.Código_Indicador
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship e01fa0e7-8c89-5ce3-06fe-d16fdf5531c8
+	relyOnReferentialIntegrity
+	fromColumn: Indicador.Código_Órgão_Responsável_Indicador
+	toColumn: Orgao.Código_Órgão
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 5063dab4-76b3-e300-0fa9-258ba91dde68
+	relyOnReferentialIntegrity
+	fromColumn: Indicador_Historico_Metas.Código_Indicador
+	toColumn: Indicador.Código_Indicador
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 43f8ac51-150f-f675-6c5d-c0dd52db102f
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Objetivos_Estrategicos.Código
+	toColumn: Paineis_Indicadores_de_Impacto.Código_OE
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship e398e074-7cd2-0620-2b71-4e03b23baa0c
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Objetivos_Estrategicos.Código_Programa
+	toColumn: Programa.Código_Programa
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 47dd3a43-a9bc-7445-4679-709c87114c83
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Produto.Código_Programa
+	toColumn: Programa.Código_Programa
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship ded9214b-1368-a1ee-134a-0cd757ffab17
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Produto_ODS.Código_Produto
+	toColumn: Produto.Código_Produto
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship de80022f-fb43-f911-009e-d87be293c0e5
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Programa_Orgao_Executor.Código_Programa
+	toColumn: Programa.Código_Programa
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 58f855a7-8c4f-8f5a-7b61-167d7888bc55
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Programa_Orgao_Executor.Código_Órgão
+	toColumn: Orgao.Código_Órgão
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 6e9dff90-df8f-f256-9bff-cdc2ed32b365
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Acao.Código_Produto
+	toColumn: Produto.Código_Produto
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 1d5687b7-b154-886e-7bdc-4fbcd55ed9d1
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Indicador.Código_Programa
+	toColumn: Programa.Código_Programa
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 6d753e83-0edb-82c1-65c8-f9775d8f3a4e
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Produto_Beneficiarios.Código_Produto
+	toColumn: Produto.Código_Produto
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+
+relationship 66140a51-fa54-443c-88e8-86a582877a52
+	crossFilteringBehavior: bothDirections
+	relyOnReferentialIntegrity
+	fromColumn: Produto_Politica_Publica.Código_Produto
+	toColumn: Produto.Código_Produto
+
+	annotation __RelationshipProperties = {"constraintName":"","needRecreation":false,"isUserCreated":true}
+

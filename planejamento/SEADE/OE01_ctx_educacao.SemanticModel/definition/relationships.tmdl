@@ -1,0 +1,70 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship db120fcb-858f-49dd-9329-39a6f4dd739f
+	fromColumn: f_adequacao_mun.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 4f73514d-8db5-4a08-be78-e8995a125edf
+	fromColumn: f_adequacao_esp.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 1281d955-a91c-431d-b573-2a8e24805bf3
+	fromColumn: f_adequacao_mun.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 18d044e0-c75e-41b0-8a3a-df48d65be2f6
+	fromColumn: f_adequacao_esp.cod_profic
+	toColumn: d_proficiencia.co_prof
+
+relationship 31926352-1c60-4a13-ae4b-176448df7081
+	fromColumn: f_adequacao_mun.cod_profic
+	toColumn: d_proficiencia.co_prof
+
+relationship 98593b97-f8ae-48ae-9e09-3f7255ecaf4c
+	fromColumn: f_adequacao_mun.cod_et_ensi
+	toColumn: d_etapa_ens.co_et_ens
+
+relationship 6846dd4b-2ad7-49bc-a28a-d7becb179b68
+	fromColumn: f_adequacao_esp.cod_et_ensi
+	toColumn: d_etapa_ens.co_et_ens
+
+relationship 13501231-26be-4273-81c8-3442c4110e99
+	fromColumn: f_matric_est.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 0ece250b-98d2-43c2-b24f-855974f5a16e
+	fromColumn: f_matric_est.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 302da060-c811-4e6f-aaac-e2a8d2cf0c67
+	fromColumn: f_matric_est.cod_et_ens
+	toColumn: d_etapa_ens.co_et_ens
+
+relationship 12f58b08-9375-465d-b9ac-b06168f38f07
+	fromColumn: f_abandono_mun.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 67b2baa4-aa74-458d-8d0b-497f8d21306e
+	fromColumn: f_abandono_esp.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 73a32cd5-891c-4515-a167-6922db28cb29
+	fromColumn: f_abandono_mun.cod_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 89cf319b-a263-4157-82df-bcb17ff6edb8
+	fromColumn: f_abandono_mun.cod_et_ens
+	toColumn: d_etapa_ens.co_et_ens
+
+relationship 614eba94-72ae-4ef7-80ed-0a1515d2443f
+	fromColumn: f_abandono_esp.cod_et_ens
+	toColumn: d_etapa_ens.co_et_ens
+

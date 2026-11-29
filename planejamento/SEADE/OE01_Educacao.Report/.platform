@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE01_Educacao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a0681aa9-28a5-81e4-4a08-3ee474235cb2"
+  }
+}

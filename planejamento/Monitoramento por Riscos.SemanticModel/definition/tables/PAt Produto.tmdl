@@ -1,0 +1,162 @@
+table 'PAt Produto'
+	lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+
+	column Ano
+		formatString: 0
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567891
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Programa'
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567892
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Código Programa]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Código Produto'
+		formatString: 0
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567893
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Código Produto]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo PAt'
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567894
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo PAt]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pontos
+		dataType: double
+		formatString: 0.0
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567895
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Pontos]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		formatString: 0
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567896
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PAt Produto' = calculated
+		mode: import
+		source =
+				UNION(
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Produto',
+				            "Ano", 'Risco Produto'[Ano],
+				            "Código Programa", 'Risco Produto'[Código Programa],
+				            "Código Produto", 'Risco Produto'[Código Produto],
+				            "Tipo PAt", "MEF",
+				            "Pontos", 'Risco Produto'[MEF_Score],
+				            "Ordem", 1
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Produto',
+				            "Ano", 'Risco Produto'[Ano],
+				            "Código Programa", 'Risco Produto'[Código Programa],
+				            "Código Produto", 'Risco Produto'[Código Produto],
+				            "Tipo PAt", "P I",
+				            "Pontos", 'Risco Produto'[PAt_I_Score],
+				            "Ordem", 2
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Produto',
+				            "Ano", 'Risco Produto'[Ano],
+				            "Código Programa", 'Risco Produto'[Código Programa],
+				            "Código Produto", 'Risco Produto'[Código Produto],
+				            "Tipo PAt", "P II",
+				            "Pontos", 'Risco Produto'[PAt_II_Score],
+				            "Ordem", 3
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Produto',
+				            "Ano", 'Risco Produto'[Ano],
+				            "Código Programa", 'Risco Produto'[Código Programa],
+				            "Código Produto", 'Risco Produto'[Código Produto],
+				            "Tipo PAt", "P III",
+				            "Pontos", 'Risco Produto'[PAt_III_Score],
+				            "Ordem", 4
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Produto',
+				            "Ano", 'Risco Produto'[Ano],
+				            "Código Programa", 'Risco Produto'[Código Programa],
+				            "Código Produto", 'Risco Produto'[Código Produto],
+				            "Tipo PAt", "P IV",
+				            "Pontos", 'Risco Produto'[PAt_IV_Score],
+				            "Ordem", 5
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Produto',
+				            "Ano", 'Risco Produto'[Ano],
+				            "Código Programa", 'Risco Produto'[Código Programa],
+				            "Código Produto", 'Risco Produto'[Código Produto],
+				            "Tipo PAt", "P V",
+				            "Pontos", 'Risco Produto'[PAt_V_Score],
+				            "Ordem", 6
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Produto',
+				            "Ano", 'Risco Produto'[Ano],
+				            "Código Programa", 'Risco Produto'[Código Programa],
+				            "Código Produto", 'Risco Produto'[Código Produto],
+				            "Tipo PAt", "P VI",
+				            "Pontos", 'Risco Produto'[PAt_VI_Score],
+				            "Ordem", 7
+				        ),
+				        [Pontos] > 0
+				    ),
+				    FILTER(
+				        SELECTCOLUMNS(
+				            'Risco Produto',
+				            "Ano", 'Risco Produto'[Ano],
+				            "Código Programa", 'Risco Produto'[Código Programa],
+				            "Código Produto", 'Risco Produto'[Código Produto],
+				            "Tipo PAt", "P VII",
+				            "Pontos", 'Risco Produto'[PAt_VII_Score],
+				            "Ordem", 8
+				        ),
+				        [Pontos] > 0
+				    )
+				)
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,64 @@
+table Paineis_Indicadores_de_Impacto
+	lineageTag: a566d015-759c-489a-976b-450a3aa17e7f
+	sourceLineageTag: [dbo].[Paineis_Indicadores_de_Impacto]
+
+	column Código_OE
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: db3f3799-ad43-4e84-ac94-6155bc74b0e9
+		sourceLineageTag: Código_OE
+		summarizeBy: none
+		sourceColumn: Código_OE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 62f988dd-2a9e-41eb-a1a7-b16a05dc12d6
+		sourceLineageTag: Nome
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Imagem
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 0395aa78-5bb6-4881-a544-4b5135a264dc
+		sourceLineageTag: Imagem
+		summarizeBy: none
+		sourceColumn: Imagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column PowerBI_Impacto
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: bd67119f-80c1-4d75-b567-2e17d3c483f2
+		sourceLineageTag: PowerBI_Impacto
+		summarizeBy: none
+		sourceColumn: PowerBI_Impacto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anexo_Metodológico
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: c3f50def-f262-4fbc-a711-e5d93a51c7b3
+		sourceLineageTag: Anexo_Metodológico
+		summarizeBy: none
+		sourceColumn: Anexo_Metodológico
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Paineis_Indicadores_de_Impacto-e522c7eb-75bb-4fd6-9ced-c8c243227f73 = entity
+		mode: directLake
+		source
+			entityName: Paineis_Indicadores_de_Impacto
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

@@ -1,0 +1,65 @@
+table f_cred_acum
+	lineageTag: ab7f15c6-fe4e-49c5-a045-fdd0555ad5fd
+
+	measure vl%_cr_ac = DIVIDE(SUM(f_cred_acum[vl_ca_sanci]),SUM(f_cred_acum[vl_ca_solic]),BLANK())*100
+		formatString: 0.0
+		lineageTag: 5f069054-dd58-4088-8a6a-b22a64246c12
+
+	column co_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b4754cb-2dc8-47d3-8a49-9b231e4ddab6
+		summarizeBy: sum
+		sourceColumn: co_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 294ed7d7-b8ed-496d-a091-6e05b71283bc
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_ca_solic
+		dataType: int64
+		formatString: #,0
+		lineageTag: fcd9e419-907f-4857-888f-bcc2fc4d0793
+		summarizeBy: sum
+		sourceColumn: vl_ca_solic
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_ca_sanci
+		dataType: int64
+		formatString: #,0
+		lineageTag: a2581ab8-6aa9-446c-9832-ed3aee518e8c
+		summarizeBy: sum
+		sourceColumn: vl_ca_sanci
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_ind_ca
+		dataType: double
+		lineageTag: 4c878e02-96cb-463d-bcab-ea272d08a1fa
+		summarizeBy: sum
+		sourceColumn: vl_ind_ca
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition f_cred_acum-2fd801f2-1a1d-4b92-809e-36b0115e162b = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_12_4_cred_acum.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_reg", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_ca_solic", Int64.Type}, {"vl_ca_sanci", Int64.Type}, {"vl_ind_ca", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,71 @@
+table d_moradia
+	lineageTag: 0841011f-e609-445f-925f-014a889ec64b
+
+	column co_mora
+		dataType: int64
+		formatString: 0
+		lineageTag: a99bd315-683c-4504-8d4b-032768967860
+		summarizeBy: none
+		sourceColumn: co_mora
+
+		annotation SummarizationSetBy = Automatic
+
+	column no1_mora
+		dataType: string
+		lineageTag: 1f995001-dd62-4905-94b9-2cdaf9c9ca02
+		summarizeBy: none
+		sourceColumn: no1_mora
+
+		annotation SummarizationSetBy = Automatic
+
+	column no2_mora
+		dataType: string
+		lineageTag: cfa7646f-7bbe-4705-83d3-3e57e943779e
+		summarizeBy: none
+		sourceColumn: no2_mora
+
+		annotation SummarizationSetBy = Automatic
+
+	column no3_mora
+		dataType: string
+		lineageTag: c7fd2314-a0e0-4184-bef8-6474b1577a4c
+		summarizeBy: none
+		sourceColumn: no3_mora
+		sortByColumn: or1_mora
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column or1_mora
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ac183f3-5698-49e3-acc9-2ae7d6a41601
+		summarizeBy: none
+		sourceColumn: or1_mora
+
+		annotation SummarizationSetBy = Automatic
+
+	column or2_mora
+		dataType: int64
+		formatString: 0
+		lineageTag: 62dddf1d-0ee2-4e54-8380-fa213fbcec0f
+		summarizeBy: none
+		sourceColumn: or2_mora
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_moradia = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_rotulo.xlsx"), null, true),
+				    d_moradia_Sheet = Fonte{[Item="d_moradia",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_moradia_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_mora", Int64.Type}, {"no1_mora", type text}, {"no2_mora", type text}, {"no3_mora", type text}, {"or1_mora", Int64.Type}, {"or2_mora", Int64.Type}}),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Linhas em Branco Removidas"
+
+	annotation PBI_ResultType = Table
+

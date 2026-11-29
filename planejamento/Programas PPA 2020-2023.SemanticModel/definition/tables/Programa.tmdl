@@ -1,0 +1,79 @@
+table Programa
+	lineageTag: 2b9d90e0-a84e-4a0e-a949-5a57a4936ee8
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0986c00e-bee4-4faf-b695-dd82756d18c6
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Programa'
+		dataType: string
+		lineageTag: 588dc84b-e6ce-4382-9ed7-0c61edcc2e16
+		summarizeBy: none
+		sourceColumn: Nome Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Programa' = CONCATENATE(RIGHT("0000" & 'Programa'[Código Programa], 4), CONCATENATE(" - ", 'Programa'[Nome Programa]))
+		lineageTag: d031ff4c-0e8f-44e6-a3e2-dcb05f39b914
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Média das Taxas de Atingimento de Resultados no Último Ano - IEG-Plan'
+		dataType: double
+		lineageTag: 0797bc63-5a0f-4c7e-957d-29c6b5c16d4a
+		summarizeBy: sum
+		sourceColumn: Média das Taxas de Atingimento de Resultados no Último Ano - IEG-Plan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Média das Taxas de Atingimento de Produto no Último Ano - IEG-Plan'
+		dataType: double
+		lineageTag: ff81e645-d02b-4317-9942-8354f4f36b32
+		summarizeBy: sum
+		sourceColumn: Média das Taxas de Atingimento de Produto no Último Ano - IEG-Plan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Índice de Coerência do Programa Atual - IEG-Plan'
+		dataType: double
+		lineageTag: ff47cc8d-e47a-45e7-afb3-c40cc87b0b7f
+		summarizeBy: sum
+		sourceColumn: Índice de Coerência do Programa Atual - IEG-Plan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		lineageTag: 852a018b-2424-4944-a65f-9e34430c16eb
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Programa-88cc9bba-b8eb-4fb3-a7f5-0eab04c697ef = m
+		mode: import
+		source =
+				let
+				    Source = #"Arquivo Indicadores",
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Código Produto", "Nome Produto", "Código Indicador", "Nome Indicador", "Código Órgão Responsável Indicador", "Nome Órgão Responsável Indicador", "Unidade de Medida", "Tipo de Indicador", "Polaridade", "Base Geográfica", "Forma de Totalização Anual", "Forma de Totalização PPA", "Periodicidade", "Meta do Ano", "Meta ao Final do PPA", "Categoria Indicador", "Valor Apurado no Mês", "Comentário da Execução", "Análise de Monitoramento", "Valor Apurado Acumulado no Ano", "Valor Apurado Acumulado no PPA", "Meta Esperada no Ano", "Meta Esperada no PPA", "Percentual de Cumprimento Esperado da Meta do Ano", "Percentual de Cumprimento Esperado da Meta do PPA", "Percentual de Cumprimento da Meta do Ano", "Percentual de Cumprimento da Meta do PPA", "Taxa de Atingimento do Indicador no Ano - IEG-Plan", "Dotação Inicial do Ano", "Dotação no Mês", "Liquidação no Mês", "Liquidação Acumulada no Ano", "Liquidação Acumulada no PPA", "Liquidação Esperada no Mês", "Liquidação Esperada no Ano", "Liquidação Esperada no PPA", "Custo Anual Unitário Inicial Esperado no Ano", "Custo Anual Unitário Esperado no Ano", "Custo Anual Unitário Apurado no Ano", "Liquidado no Ano / Dotação Atualizada (em %)", "Nome Órgão Responsável Programa", "Código Órgão Responsável Programa"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each ([Mês Apuração] = List.Max(#"Removed Columns"[Mês Apuração]))),
+				    #"Removed Ano" = Table.RemoveColumns(#"Filtered Rows", {"Mês Apuração"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Ano", {"Código Programa"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"Média das Taxas de Atingimento de Resultados no Ano - IEG-Plan", "Média das Taxas de Atingimento de Resultados no Último Ano - IEG-Plan"}, {"Média das Taxas de Atingimento de Produto no Ano - IEG-Plan", "Média das Taxas de Atingimento de Produto no Último Ano - IEG-Plan"}, {"Índice de Coerência do Programa no Ano - IEG-Plan", "Índice de Coerência do Programa Atual - IEG-Plan"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Exception
+

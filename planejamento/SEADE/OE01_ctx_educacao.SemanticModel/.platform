@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OE01_ctx_educacao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7ed236ab-89d3-88e8-498b-489386366fe5"
+  }
+}

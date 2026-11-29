@@ -1,0 +1,38 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship c7f9eb54-74df-4b36-8060-a3fb6c4c31ba
+	fromColumn: f_gini.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship e86a49c1-8b0c-4fac-bf3a-edbddbfd7c9a
+	fromColumn: f_pop_meio_sm.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 073cef65-dbaf-49db-8bef-a5b8b20252eb
+	fromColumn: f_pop_meio_sm.co_regiao2
+	toColumn: d_reg_ibge.co_agr_reg
+
+relationship 2049c271-7731-406b-88ec-ad17b2a5886f
+	fromColumn: f_cad_pes_rfpc.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship ae30dd55-9879-41a5-ac54-17a9ccf64b38
+	fromColumn: f_cad_pes_rfpc.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+
+relationship 0dd12f28-54fc-4b3c-a6c7-aa735b92c2c7
+	fromColumn: f_fam_rua.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship 890d084f-261f-40a4-919a-91e04de094b8
+	fromColumn: f_fam_rua.cod_ibge6
+	toColumn: d_muni_ppa.co_ibge6
+

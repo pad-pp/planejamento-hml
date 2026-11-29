@@ -1,0 +1,165 @@
+table f_cob_veg
+	lineageTag: d13b0a2c-0388-4602-bf1b-207d11976d1a
+
+	measure fx_icvn_map =
+			
+			VAR vl_perc = SUM(f_cob_veg[vl_perc_orig])
+			VAR fx_icvn = IF(vl_perc <= 10.0, 1,
+			                    IF(vl_perc <=15.0, 2,
+			                        if(vl_perc <= 20.0, 3,
+			                            IF(vl_perc <= 50.0, 4,
+			                                IF(AND(vl_perc > 50.0, vl_perc <= 100.0), 5,
+			                                    BLANK()
+			                                )
+			                            )
+			                        )
+			                    )
+			                )
+			RETURN
+			    fx_icvn
+		formatString: 0
+		lineageTag: 62621d08-0801-49e8-949f-eb55f7904399
+
+	measure vl_icvn =
+			
+			VAR selec_muni = HASONEFILTER(d_muni_ppa[no_muni])
+			RETURN
+			        IF(selec_muni,SUM(f_cob_veg[vl_perc_orig]),
+			                        SUM(f_cob_veg_sp[vl_perc_sp])
+			        )
+		formatString: 0.0
+		lineageTag: 5dbbafe4-ac34-45a3-8390-3f24ab1dca2f
+
+	measure tot_cob_veg =
+			
+			VAR selec_muni = HASONEFILTER(d_muni_ppa[no_muni])
+			RETURN
+			        IF(selec_muni,SUM(f_cob_veg[vl_cob_veg]),
+			                SUM(f_cob_veg_sp[vl_cv_sp]))
+		formatString: #,0
+		lineageTag: 9e6da0c5-8d9f-4441-9901-1a95df71ed2d
+
+	measure tot_superf =
+			
+			VAR selec_muni = HASONEFILTER(d_muni_ppa[no_muni])
+			RETURN
+			        IF(selec_muni,SUM(f_cob_veg[vl_superf]),
+			                SUM(f_cob_veg_sp[vl_sup_sp]))
+		formatString: #,0
+		lineageTag: 7f6c83b8-62cb-4ae0-809f-cf82c80d4787
+
+	measure classe_icvn = ```
+			
+			    SWITCH([fx_icvn_map],
+			                    1,"Até 10,0%",
+			                    2,"De 10,1% a 15,0%",
+			                    3,"De 15,1% a 20,0%",
+			                    4,"De 20,1% a 50,0%",
+			                    5,"50,1% ou mais")
+			```
+		lineageTag: bbcd8391-40b2-4c64-a948-6957faa0a180
+
+	measure LmInMap_icvn =
+			
+			VAR selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			VAR vl_menor = MINX(TOPN(
+			                        1,
+			                        ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                            "ind4",
+			                                            [fx_icvn_map]
+			                                        ),
+			                        [ind4],
+			                        ASC),
+			                    [ind4])
+			RETURN
+			            IF(selec_muni," ",
+			                    SWITCH(vl_menor,
+			                    1,"Até 10,0",
+			                    2,"De 10,1 a 15,0",
+			                    3,"De 15,1 a 20,0",
+			                    4,"De 20,1 a 50,0",
+			                    5,"50,1 ou mais")
+			            )
+		lineageTag: 40a6895f-c098-4b4b-bc15-20bdf0642441
+
+	measure LmSuMap_icvn =
+			
+			VAR selec_muni = HASONEFILTER(d_muni_ppa[no_muni])
+			VAR lim_sup = IF(selec_muni,[fx_icvn_map],
+			                    MAXX(TOPN(1,
+			                            ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                        "vl_maior",
+			                                        [fx_icvn_map]
+			                                        ),
+			                            [vl_maior],
+			                            DESC
+			                            ),
+			                        [vl_maior]
+			                        )
+			                )
+			RETURN
+			            SWITCH(lim_sup,
+			                    1,"Até 10,0",
+			                    2,"De 10,1 a 15,0",
+			                    3,"De 15,1 a 20,0",
+			                    4,"De 20,1 a 50,0",
+			                    5,"50,1 ou mais")
+		lineageTag: 0102b175-472a-4ae5-9ab8-423fe66eb13d
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 5efd7f4b-b115-4add-9254-bf6b3c37e787
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e778054-0b97-49a1-8e83-399f4c9a70ba
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_superf
+		dataType: int64
+		formatString: 0
+		lineageTag: b5a738f9-7548-416a-bd4c-d8145b9580d7
+		summarizeBy: sum
+		sourceColumn: vl_superf
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_cob_veg
+		dataType: int64
+		formatString: 0
+		lineageTag: 495b349c-551e-4527-b4e1-e165decc7565
+		summarizeBy: sum
+		sourceColumn: vl_cob_veg
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_perc_orig
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3b7b96a5-29c4-4d43-b43b-eeebc060b8d5
+		summarizeBy: sum
+		sourceColumn: vl_perc_orig
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_cob_veg = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_07_3_cob_veg_mn.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"cod_ibge7", Int64.Type}, {"vl_superf", Int64.Type}, {"vl_cob_veg", Int64.Type}, {"vl_perc_orig", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

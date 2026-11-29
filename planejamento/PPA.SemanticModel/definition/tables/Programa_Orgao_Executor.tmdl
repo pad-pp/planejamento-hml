@@ -1,0 +1,35 @@
+table Programa_Orgao_Executor
+	lineageTag: c12e69d0-99af-48d2-a0b9-6888d1544785
+	sourceLineageTag: [dbo].[Programa_Orgao_Executor]
+
+	column Código_Programa
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 4229e289-e154-4ea8-816a-ed6e7ccb7fcc
+		sourceLineageTag: Código_Programa
+		summarizeBy: none
+		sourceColumn: Código_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Órgão
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 3012f612-f499-46c2-a3f4-fbd5fc91b2cf
+		sourceLineageTag: Código_Órgão
+		summarizeBy: none
+		sourceColumn: Código_Órgão
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Programa_Orgao_Executor-cd258674-cec5-4405-b73e-d1b0cae8699a = entity
+		mode: directLake
+		source
+			entityName: Programa_Orgao_Executor
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

@@ -1,0 +1,34 @@
+table Despesa_Categoria
+	lineageTag: f23351a2-4a12-41e9-9a5e-36d0ecbcf1bb
+	sourceLineageTag: [dbo].[Despesa_Categoria]
+
+	column Código_Categoria
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 13ae18cb-6b00-462f-8002-7ad5db4f56e2
+		sourceLineageTag: Código_Categoria
+		summarizeBy: sum
+		sourceColumn: Código_Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição_Categoria
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 297bba27-6146-4ddb-b006-bfc746556471
+		sourceLineageTag: Descrição_Categoria
+		summarizeBy: none
+		sourceColumn: Descrição_Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Despesa_Categoria-0fcd157e-0737-42c7-9f40-9d5c02b55630 = entity
+		mode: directLake
+		source
+			entityName: Despesa_Categoria
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

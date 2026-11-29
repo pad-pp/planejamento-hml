@@ -1,0 +1,41 @@
+table f_esporte
+	lineageTag: 74a775be-adb8-4a05-b03b-2245bea5d57d
+
+	measure Perc_muni_jr = DIVIDE(SUM(f_esporte[n_mun_part_jr]),[Tot_muni_sp],BLANK())*100
+		formatString: 0.0
+		lineageTag: 744db3ba-39b6-4800-835b-0f6ffb2946ee
+
+	measure zero = 0
+		formatString: 0
+		lineageTag: 8bdcde47-3ae2-402e-b09d-1066ff13be9d
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 228de760-ab44-4176-80d4-12ab2ce7fbd0
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_mun_part_jr
+		dataType: int64
+		formatString: 0
+		lineageTag: 8aa892fc-a8f9-46dd-bd73-1aa66c229778
+		summarizeBy: sum
+		sourceColumn: n_mun_part_jr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_esporte-592ca8c5-3776-441a-bf7a-b71bcd360a49 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_10_4_esporte.csv"),[Delimiter=";", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"n_mun_part_jr", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

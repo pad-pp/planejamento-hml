@@ -1,0 +1,164 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "f777efb2-77b5-8fb7-4e07-a484b367951e",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook ETL",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "cd516da8-e0ae-a8a1-434e-8dfc1e6c08d4",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook Criar Views",
+        "dependsOn": [
+          {
+            "activity": "Notebook ETL",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "POST",
+          "groupId": "00000000-0000-0000-0000-000000000000",
+          "datasetId": "800a784b-c3de-aa25-4705-ec473235872f",
+          "commitMode": "Transactional",
+          "objects": [
+            {
+              "table": "DateTableTemplate_f7ae24af-6cc4-4f9b-85e6-941cfb444081"
+            },
+            {
+              "table": "Unidade Administrativa"
+            },
+            {
+              "table": "Regiões Administrativas SEADE"
+            },
+            {
+              "table": "Políticas Públicas"
+            },
+            {
+              "table": "Programa"
+            },
+            {
+              "table": "Órgão"
+            },
+            {
+              "table": "Produto"
+            },
+            {
+              "table": "Produto ODS"
+            },
+            {
+              "table": "Indicador"
+            },
+            {
+              "table": "_Medidas"
+            },
+            {
+              "table": "Produto Beneficiários"
+            },
+            {
+              "table": "Órgão Executor Programa"
+            },
+            {
+              "table": "Objetivos Estratégicos"
+            },
+            {
+              "table": "Última Atualização dos Dados"
+            },
+            {
+              "table": "Indicador Apuração"
+            },
+            {
+              "table": "LocalDateTable_ff886ec6-5530-46a4-bf36-cf3660e514ff"
+            },
+            {
+              "table": "Ação Apuração"
+            },
+            {
+              "table": "Indicador Histórico Metas"
+            },
+            {
+              "table": "Paineis Indicadores de Impacto"
+            },
+            {
+              "table": "Meses PPA"
+            },
+            {
+              "table": "Ação"
+            },
+            {
+              "table": "Ação UOs"
+            },
+            {
+              "table": "Unidade Orçamentária"
+            },
+            {
+              "table": "Ação Apuração Detalhada"
+            },
+            {
+              "table": "Despesa Categoria"
+            },
+            {
+              "table": "Despesa Elemento"
+            },
+            {
+              "table": "Despesa Grupo"
+            },
+            {
+              "table": "ODS"
+            },
+            {
+              "table": "LocalDateTable_056d6a3a-8d0a-46a0-9557-50b161dde78c"
+            }
+          ],
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "95b86b18-a098-4f4f-bfdb-d8981214bcb8"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Atualizar modelo semantico",
+        "dependsOn": [
+          {
+            "activity": "Notebook Criar Views",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

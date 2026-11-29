@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OE02_ctx_saude"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "87a6ab0d-e6c9-b0f2-4c9f-6bbed3a640aa"
+  }
+}

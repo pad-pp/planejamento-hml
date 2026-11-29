@@ -1,0 +1,74 @@
+cultureInfo pt-BR
+
+	linguisticMetadata =
+			{
+			  "Entities": {
+			    "iege_iplan_indicador.taxa_de_alteração_do_planejamento_inicial": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "IEG-E i-PLAN Indicador",
+			          "ConceptualProperty": "Taxa de Alteração do Planejamento Inicial"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Taxa de Alteração do Planejamento Inicial": {
+			            "Source": {
+			              "Agent": "PowerBI.VisualColumnRename",
+			              "Type": "External"
+			            },
+			            "State": "Suggested",
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "indicador_apuração.liquidado_no_ano___dotação_atualizada_em_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Indicador Apuração",
+			          "ConceptualProperty": "Liquidado no Ano / Dotação Atualizada (em %)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Liquidação Orçamentária": {
+			            "Source": {
+			              "Agent": "PowerBI.VisualColumnRename",
+			              "Type": "External"
+			            },
+			            "State": "Suggested",
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "indicador_apuração.percentual_de_cumprimento_da_meta_do_ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Indicador Apuração",
+			          "ConceptualProperty": "Percentual de Cumprimento da Meta do Ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cumprimento da Meta do Ano": {
+			            "Source": {
+			              "Agent": "PowerBI.VisualColumnRename",
+			              "Type": "External"
+			            },
+			            "State": "Suggested",
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Language": "en-US",
+			  "Version": "2.0.0"
+			}
+		contentType: json
+

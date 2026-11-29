@@ -1,0 +1,115 @@
+table LocalDateTable_a6df3193-7635-483e-94f4-9f1d4e681fdd
+	showAsVariationsOnly
+	lineageTag: 2f8d3a8c-4dde-49c6-baa4-623fd5e25543
+	sourceLineageTag: cfdc1afd-6706-469f-8ff3-d70cc44b4ce0
+
+	column Date
+		dataType: dateTime
+		isNullable: false
+		formatString: General Date
+		lineageTag: 097513b4-3f45-40d4-b4ca-db5144d81dcd
+		sourceLineageTag: 225df2ca-2854-4ad3-9718-d5d7f52f9f3a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: a1e6a506-bf4d-41f4-bfc9-ac0cd1893a3f
+		sourceLineageTag: abb25089-51ef-48cd-8a89-da5d1f08e82d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = User
+
+	column MonthNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 76482365-8e3c-49dd-bd18-d61438a592fe
+		sourceLineageTag: 5933d58d-3c11-49b5-afd4-6cd3bfda39d5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+	column Mês
+		dataType: string
+		lineageTag: 0a063ed5-e838-4ebc-8769-f0500a110e6c
+		sourceLineageTag: 3febd80e-72c8-402f-8bca-743be29a0245
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+	column QuarterNo
+		dataType: int64
+		formatString: 0
+		lineageTag: b8df5563-1091-484e-8be0-b3b9ac76c361
+		sourceLineageTag: 1af37ee3-5122-4c4b-99ad-05e3b1535663
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+	column Trimestre
+		dataType: string
+		lineageTag: 5e215837-49ca-4687-97a1-cbd55171245f
+		sourceLineageTag: 8b6f0a46-2452-4de6-b90a-67855b098fe5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Trimestre
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: fdc947ec-cdf4-49f7-a73d-a39cfb48476e
+		sourceLineageTag: 16a8e391-3ee0-4689-943a-6af6721b276f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Hierarquia de datas'
+		lineageTag: 8689125b-490a-4ab3-acc3-fa85925f3557
+		sourceLineageTag: 2852d8af-1e00-4b60-96d9-b80fe8ebd721
+
+		level Ano
+			lineageTag: a1ddae77-013b-4ce9-95ac-fbbfc5cac7c3
+			sourceLineageTag: cea70495-8335-4794-be0f-77f7b6772851
+			column: Ano
+
+		level Trimestre
+			lineageTag: e654cf6d-860e-42b6-9ca2-583cba26421a
+			sourceLineageTag: be4d8d7c-0dab-49d1-a089-24c91cd6e064
+			column: Trimestre
+
+		level Mês
+			lineageTag: 217b2690-1ea4-41ac-9a46-e3be85d35597
+			sourceLineageTag: 342ef256-c23a-49d7-b9f0-6633959b8e5a
+			column: Mês
+
+		level Dia
+			lineageTag: 48f2083e-5810-4f5f-95d9-f065f8cf275a
+			sourceLineageTag: fe634519-453a-4ae1-8b3f-34d3577b8e94
+			column: Dia
+
+	partition LocalDateTable_a6df3193-7635-483e-94f4-9f1d4e681fdd = entity
+		mode: directQuery
+		source
+			entityName: LocalDateTable_a6df3193-7635-483e-94f4-9f1d4e681fdd
+			expressionSource: 'DirectQuery para AS – Plano Plurianual 2024-2027'
+
+	annotation PBI_ResultType = Exception
+

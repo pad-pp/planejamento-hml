@@ -1,0 +1,31 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["d_periodo","d_muni_ppa","d_agr_regiao","d_titulo","d_reg_ibge","f_adequacao_mun","f_adequacao_esp","d_etapa_ens","d_proficiencia","f_matric_est","f_abandono_mun","f_abandono_esp"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.136.3279.0 (24.09)
+
+ref table DateTableTemplate_7b77179f-d877-4765-98d5-b6d20fff281e
+ref table d_periodo
+ref table LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f
+ref table d_muni_ppa
+ref table d_agr_regiao
+ref table d_titulo
+ref table d_reg_ibge
+ref table f_adequacao_mun
+ref table f_adequacao_esp
+ref table d_etapa_ens
+ref table d_proficiencia
+ref table f_matric_est
+ref table f_abandono_mun
+ref table f_abandono_esp
+
+ref cultureInfo pt-BR
+

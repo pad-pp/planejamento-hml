@@ -1,0 +1,54 @@
+table d_reg_IBGE
+	lineageTag: a1ca8eed-da24-4d48-892a-31672c25807c
+
+	measure nome_area_IBGE = ```
+			
+			                IF(HASONEFILTER(d_reg_IBGE[no_agr_reg]),VALUES(d_reg_IBGE[no_agr_reg]),
+			                    "Estado de São Paulo")
+			```
+		lineageTag: 0d457490-fb50-4ff9-b4f2-74a430dcedc3
+
+	column no_agrup
+		dataType: string
+		lineageTag: 97a020e3-7aa5-4f59-aa61-8a16bc129581
+		summarizeBy: none
+		sourceColumn: no_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_agr_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bc7d3bd-be87-46ba-80ae-b219399ab7ce
+		summarizeBy: none
+		sourceColumn: co_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agr_reg
+		dataType: string
+		lineageTag: fdc8b261-4d77-4742-976c-8a25b2f2ae67
+		summarizeBy: none
+		sourceColumn: no_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_reg_IBGE-e3a35a8d-ead9-4a7e-b11c-2eaeb6676ada = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_agr_regiao_Sheet = Fonte{[Item="d_agr_regiao",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_agr_regiao_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"no_agrup", type text}, {"co_agr_reg", Int64.Type}, {"no_agr_reg", type text}, {"or_agr1", Int64.Type}, {"id_agrup", Int64.Type}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"co_ibge7"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Removidas", {"no_agr_reg"}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Duplicatas Removidas", each ([no_agrup] = " Região ESP")),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Linhas Filtradas",{"or_agr1", "id_agrup"})
+				in
+				    #"Colunas Removidas1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

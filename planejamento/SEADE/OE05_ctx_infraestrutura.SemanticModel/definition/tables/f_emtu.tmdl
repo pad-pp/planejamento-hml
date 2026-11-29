@@ -1,0 +1,107 @@
+table f_emtu
+	lineageTag: 94da837b-4065-478f-9c0d-f500cab362e7
+
+	measure idade_fin =
+			
+			VAR selec_rm = HASONEFILTER(d_reg_EMTU[no3_agr_reg_emtu])
+			VAR vl_5rm = CALCULATE(SUM(f_emtu[id_md]),d_reg_EMTU[no1_agr_reg_emtu]="RMESP")
+			RETURN
+			IF(selec_rm,SUM(f_emtu[id_md]),vl_5rm)
+		formatString: 0.00
+		lineageTag: fa2f030b-515c-4206-806d-51fcf0d104e4
+
+	measure veic_fin =
+			
+			VAR selec_rm = HASONEFILTER(d_reg_EMTU[no3_agr_reg_emtu])
+			VAR vl_5rm = CALCULATE(SUM(f_emtu[veic_tot]),d_reg_EMTU[no1_agr_reg_emtu]="RMESP")
+			RETURN
+			IF(selec_rm,SUM(f_emtu[veic_tot]),vl_5rm)
+		formatString: #,0
+		lineageTag: 93d5af05-8e10-4482-93f1-e6269581fc6e
+
+	measure veic_acs_f =
+			
+			VAR selec_rm = HASONEFILTER(d_reg_EMTU[no3_agr_reg_emtu])
+			VAR vl_5rm = CALCULATE(SUM(f_emtu[veic_acs]),d_reg_EMTU[no1_agr_reg_emtu]="RMESP")
+			RETURN
+			IF(selec_rm,SUM(f_emtu[veic_acs]),vl_5rm)
+		formatString: #,0
+		lineageTag: 51858071-eeb6-432c-af33-4c39878bc719
+
+	measure pass_fin =
+			
+			VAR selec_rm = HASONEFILTER(d_reg_EMTU[no3_agr_reg_emtu])
+			VAR vl_5rm = CALCULATE(SUM(f_emtu[passg_tr]),d_reg_EMTU[no1_agr_reg_emtu]="RMESP")
+			RETURN
+			IF(selec_rm,SUM(f_emtu[passg_tr]),vl_5rm)
+		formatString: #,0
+		lineageTag: fff3f724-0c0b-48c6-8b11-e741b59ed751
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column no1_agr_reg_emtu
+		dataType: string
+		lineageTag: aa80fc6d-450d-429b-9d8d-652202273c0e
+		summarizeBy: none
+		sourceColumn: no1_agr_reg_emtu
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 3652afca-e4d6-4cb6-8b19-e26d9c68e714
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_md
+		dataType: double
+		lineageTag: f6bb4547-4d7b-4d52-903b-19107217d747
+		summarizeBy: sum
+		sourceColumn: id_md
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column veic_acs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 888a8998-c4a0-4bdc-b522-d5de76007498
+		summarizeBy: sum
+		sourceColumn: veic_acs
+
+		annotation SummarizationSetBy = Automatic
+
+	column veic_tot
+		dataType: int64
+		formatString: #,0
+		lineageTag: 09440c77-b71b-4b17-8da1-7fbb3649d534
+		summarizeBy: sum
+		sourceColumn: veic_tot
+
+		annotation SummarizationSetBy = Automatic
+
+	column passg_tr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 48d90d6a-f7fc-4af6-a07c-6259d5c6f315
+		summarizeBy: sum
+		sourceColumn: passg_tr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_emtu = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_05_1_emtu.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"no1_agr_reg_emtu", type text}, {"ano_ref", Int64.Type}, {"id_md", type number}, {"veic_acs", Int64.Type}, {"veic_tot", Int64.Type}, {"passg_tr", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

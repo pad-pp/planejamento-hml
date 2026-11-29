@@ -1,0 +1,34 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["d_agr_regiao","d_muni_ppa","d_periodo","d_titulo","f_doc_adeq_mn","f_doc_adeq_sp","f_pop15a17_EM","f_aluno_EM","d_reg2_ESP","f_pop15a17_EM_SP","f_idesp_or","f_idesp_mn","f_idesp_sp","f_idesp_sp_zero","f_idesp_mn_zero"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.136.3279.0 (24.09)
+
+ref table DateTableTemplate_7b77179f-d877-4765-98d5-b6d20fff281e
+ref table d_agr_regiao
+ref table d_muni_ppa
+ref table d_periodo
+ref table LocalDateTable_c99283c2-4d7d-43d3-b080-029e9e9ebe19
+ref table d_titulo
+ref table f_doc_adeq_mn
+ref table f_doc_adeq_sp
+ref table f_aluno_EM
+ref table f_pop15a17_EM
+ref table d_reg2_ESP
+ref table f_pop15a17_EM_SP
+ref table f_idesp_or
+ref table f_idesp_mn
+ref table f_idesp_sp
+ref table f_idesp_sp_zero
+ref table f_idesp_mn_zero
+
+ref cultureInfo pt-BR
+

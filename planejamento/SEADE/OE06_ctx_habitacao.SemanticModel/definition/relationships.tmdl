@@ -1,0 +1,28 @@
+relationship 0488e3db-cb4a-42cd-a30a-38b0fd682cb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_periodo.id_data_cp
+	toColumn: LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f.Date
+
+relationship aa6bd529-8caf-4aa8-8c10-18adef04cccf
+	crossFilteringBehavior: bothDirections
+	fromColumn: d_agr_regiao.co_ibge7
+	toColumn: d_muni_ppa.co_ibge7
+
+relationship 62b7d291-dcc3-4659-ab3e-c188bfc2fb02
+	fromColumn: f_moradia.ano_ref
+	toColumn: d_periodo.ano_ref
+
+relationship bb0e42ed-b164-49d5-ab87-b4b01b1f28c3
+	fromColumn: f_moradia.co_mora
+	toColumn: d_moradia.co_mora
+
+relationship 6c1bafb4-cff6-4475-831b-8a56df8f99b3
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: d_reg_ibge.co_agr_reg
+	toColumn: d_agr_RA.co_agr_reg
+
+relationship a866d22d-b95a-40b9-adba-9e800e020292
+	fromColumn: f_moradia.co_reg
+	toColumn: d_reg_ibge.co_agr_reg
+

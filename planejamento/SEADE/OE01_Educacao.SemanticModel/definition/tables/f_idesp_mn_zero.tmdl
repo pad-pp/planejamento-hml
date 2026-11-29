@@ -1,0 +1,62 @@
+table f_idesp_mn_zero
+	lineageTag: 2acc6505-7d4b-4eb8-ac11-83fd70eea949
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c15d8c5-2336-4044-b202-c5b096e06a29
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_regiao
+		dataType: string
+		lineageTag: f2b7ad16-95a9-440e-a190-45d2ddeedd70
+		summarizeBy: none
+		sourceColumn: cat_regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge
+		dataType: int64
+		formatString: 0
+		lineageTag: 5984c257-b9d4-4c68-b03c-9223f1189acf
+		summarizeBy: none
+		sourceColumn: co_ibge
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_idesp_em
+		dataType: double
+		lineageTag: 2cf77cff-592c-4559-b301-71e511d25875
+		summarizeBy: sum
+		sourceColumn: vl_idesp_em
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vl_ide_m_z
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fc59610-1a5f-45c3-8a2e-995ffd872a75
+		summarizeBy: sum
+		sourceColumn: vl_ide_m_z
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_idesp_mn_zero-831101e6-2504-4575-8860-914cc97f8550 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_01_1_idesp.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"cat_regiao", type text}, {"co_ibge", Int64.Type}, {"vl_idesp_em", type number}, {"vl_idesp_zero", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([vl_idesp_zero] = 0) and ([cat_regiao] = "Município")),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas",{{"vl_idesp_zero", "vl_ide_m_z"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,62 @@
+table f_iqr
+	lineageTag: 79724c3b-1ad1-4791-bf9c-7ad0a86c3b41
+
+	measure rot_min_mapa3 = ```
+			
+			    IF(AND(HASONEFILTER(d_enquadr[no2_cor]),SELECTEDVALUE(d_enquadr[no2_cor])="Inadequado")," ","Inadequado")
+			```
+		lineageTag: 9524db3f-2187-458a-b2a6-28bf04c5e29b
+
+	measure rot_max_mapa3 =
+			
+			IF(AND(HASONEFILTER(d_enquadr[no2_cor]),SELECTEDVALUE(d_enquadr[no2_cor])="Inadequado"),"Inadequado","Adequado")
+		lineageTag: 180dc5c7-981d-450c-b981-46d2971803e9
+
+	column cod_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 6526dbe6-b7af-469a-93d5-ebdcaf1d7168
+		summarizeBy: none
+		sourceColumn: cod_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: fd7df930-7b31-4f64-9335-85151e4e7460
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_IQR
+		dataType: double
+		formatString: 0.0
+		lineageTag: fca77a66-0879-4a1e-b911-bdfcf1a18f27
+		summarizeBy: sum
+		sourceColumn: vl_IQR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Enquadr = IF(AND(f_iqr[vl_IQR]>0,f_iqr[vl_IQR]<=7),0,IF(f_iqr[vl_IQR]>7,1,BLANK()))
+		formatString: 0
+		lineageTag: add40243-e44f-4840-bb52-513c24aaaeed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_iqr = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_07_3_iqr.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7", Int64.Type}, {"ano_ref", Int64.Type}, {"vl_IQR", type number}}),
+				    #"Linhas em Branco Removidas" = Table.SelectRows(#"Tipo Alterado", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Linhas em Branco Removidas", each ([vl_IQR] <> null))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Monitoramento por Riscos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "917dc1d6-76c9-9856-4f33-05f7ede1648c"
+  }
+}

@@ -1,0 +1,90 @@
+table f_pop_nv
+	lineageTag: 26eaf08f-2262-41c2-a288-f0beaa337382
+
+	measure pop_30a69_nv =
+			
+			VAR grupo1 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="30 a 34")
+			VAR grupo2 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="35 a 39")
+			VAR grupo3 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="40 a 44")
+			VAR grupo4 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="45 a 49")
+			VAR grupo5 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="50 a 54")
+			VAR grupo6 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="55 a 59")
+			VAR grupo7 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="60 a 64")
+			VAR grupo8 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="65 a 69")
+			RETURN
+			(grupo1 + grupo2 + grupo3 + grupo4 + grupo5 + grupo6 + grupo7 + grupo8)
+		formatString: #,0
+		lineageTag: eb53f781-7490-4c0f-8b4d-875fc6624c2c
+
+	measure pop_30a69sp =
+			
+			VAR grupo1 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="30 a 34",ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR grupo2 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="35 a 39",ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR grupo3 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="40 a 44",ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR grupo4 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="45 a 49",ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR grupo5 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="50 a 54",ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR grupo6 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="55 a 59",ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR grupo7 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="60 a 64",ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			VAR grupo8 = CALCULATE(SUM(f_pop_nv[n_pessoas]),f_pop_nv[fx19_id]="65 a 69",ISTEXT('d_muni_ppa'[no_muni]),ISTEXT('d_agr_regiao'[no_agr_reg]))
+			RETURN
+			(grupo1 + grupo2 + grupo3 + grupo4 + grupo5 + grupo6 + grupo7 + grupo8)
+		formatString: 0
+		lineageTag: 759fc9dd-bc3b-408b-907c-777a8fb28b26
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bcdaefa-7acf-4faa-9339-0242c6e9db81
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: b5428a15-2ce8-4788-9462-a8e86831c2f0
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_sexo
+		dataType: string
+		lineageTag: 403b1d7a-fdd9-4e71-b4b5-3199a6a6d0f2
+		summarizeBy: none
+		sourceColumn: no_sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fx19_id
+		dataType: string
+		lineageTag: f3ebd4e6-2213-4b04-b78d-8014a188d424
+		summarizeBy: none
+		sourceColumn: fx19_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pessoas
+		dataType: int64
+		formatString: 0
+		lineageTag: d43be459-a184-4cc6-b5a2-42d065710035
+		summarizeBy: sum
+		sourceColumn: n_pessoas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_pop_nv = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_pop_sx_id_seade.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano", Int64.Type}, {"cod_ibge", Int64.Type}, {"municipio", type text}, {"sexo", type text}, {"idade", type text}, {"populacao", Int64.Type}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"ano", "ano_ref"}, {"cod_ibge", "co_ibge7"}, {"sexo", "no_sexo"}, {"idade", "fx19_id"}, {"populacao", "n_pessoas"}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Renomeadas",{"municipio"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

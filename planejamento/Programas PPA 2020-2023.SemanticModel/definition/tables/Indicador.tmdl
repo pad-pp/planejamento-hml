@@ -1,0 +1,160 @@
+table Indicador
+	lineageTag: 44622ded-7c57-4750-8a24-32961910be75
+
+	column 'Código Indicador'
+		dataType: int64
+		formatString: 0
+		lineageTag: 798e0535-166e-464a-a844-26e5e57f0288
+		summarizeBy: none
+		sourceColumn: Código Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Indicador'
+		dataType: string
+		lineageTag: 6a537d6c-c94f-4bd8-b5d2-be07a922d950
+		summarizeBy: none
+		sourceColumn: Nome Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unidade de Medida'
+		dataType: string
+		lineageTag: 4eba1754-318a-45d3-8556-dd6cd84c42db
+		summarizeBy: none
+		sourceColumn: Unidade de Medida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Indicador'
+		dataType: string
+		lineageTag: 2f6a0c89-5c22-47fc-a77a-8a37db2080f8
+		summarizeBy: none
+		sourceColumn: Tipo de Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Polaridade
+		dataType: string
+		lineageTag: 297b259c-9e29-4d03-8b2f-0d794a49addc
+		summarizeBy: none
+		sourceColumn: Polaridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Base Geográfica'
+		dataType: string
+		lineageTag: 8f2c00c4-a2ff-4743-b952-a552be19e04b
+		summarizeBy: none
+		sourceColumn: Base Geográfica
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forma de Totalização Anual'
+		dataType: string
+		lineageTag: 703c3f6b-6887-46fb-8b69-6df3b57624cb
+		summarizeBy: none
+		sourceColumn: Forma de Totalização Anual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forma de Totalização PPA'
+		dataType: string
+		lineageTag: 3568f597-6b0c-4b6c-ac8a-7ffe7df596c9
+		summarizeBy: none
+		sourceColumn: Forma de Totalização PPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodicidade
+		dataType: string
+		lineageTag: 4b87fe81-e5db-4c0d-9fd2-b34f8e2c0002
+		summarizeBy: none
+		sourceColumn: Periodicidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta ao Final do PPA'
+		dataType: double
+		lineageTag: 713b3912-580b-41ab-936c-5a9283c60480
+		summarizeBy: none
+		sourceColumn: Meta ao Final do PPA
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Categoria Indicador'
+		dataType: string
+		lineageTag: a88e4518-812d-4365-a2fe-d4fada95ea9a
+		summarizeBy: none
+		sourceColumn: Categoria Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Produto'
+		dataType: string
+		lineageTag: 02aeb6e8-6947-4e08-8bd6-10e8d7d69ec1
+		summarizeBy: none
+		sourceColumn: Código Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código e Nome Indicador' = CONCATENATE('Indicador'[Código Indicador], CONCATENATE(" - ", 'Indicador'[Nome Indicador]))
+		lineageTag: f4d4e6d5-51df-4d50-9adc-28f897b165d7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão Responsável Indicador'
+		dataType: int64
+		formatString: 0
+		lineageTag: dd79b607-3066-4250-a1d1-00545c3f57e6
+		summarizeBy: none
+		sourceColumn: Código Órgão Responsável Indicador
+
+		annotation SummarizationSetBy = User
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: e6ba6b53-4187-49ad-bb7e-1fff36b5f9ab
+		summarizeBy: sum
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Órgão Responsável Indicador'
+		dataType: string
+		lineageTag: ddfd3959-ea35-45ab-9e3a-7f7da77ffabf
+		summarizeBy: none
+		sourceColumn: Nome Órgão Responsável Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column1
+		dataType: string
+		lineageTag: 0f264f03-30ce-472a-a4cd-dcff4714b9d0
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicador-e08b3d67-d081-47ce-b8f1-3ee3e52ada5d = m
+		mode: import
+		source =
+				let
+				    Source = #"Arquivo Indicadores",
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Código Órgão Responsável Programa", "Nome Órgão Responsável Programa", "Nome Programa", "Nome Produto", "Meta do Ano", "Valor Apurado no Mês", "Comentário da Execução", "Análise de Monitoramento", "Média das Taxas de Atingimento de Resultados no Ano - IEG-Plan", "Média das Taxas de Atingimento de Produto no Ano - IEG-Plan", "Índice de Coerência do Programa no Ano - IEG-Plan", "Dotação Inicial do Ano", "Dotação no Mês", "Liquidação no Mês", "Liquidação Acumulada no Ano", "Liquidação Acumulada no PPA", "Liquidação Esperada no Mês", "Liquidação Esperada no Ano", "Liquidação Esperada no PPA", "Custo Anual Unitário Inicial Esperado no Ano", "Custo Anual Unitário Esperado no Ano", "Custo Anual Unitário Apurado no Ano", "Liquidado no Ano / Dotação Atualizada (em %)", "Valor Apurado Acumulado no Ano", "Valor Apurado Acumulado no PPA", "Meta Esperada no Ano", "Meta Esperada no PPA", "Percentual de Cumprimento Esperado da Meta do Ano", "Percentual de Cumprimento Esperado da Meta do PPA", "Percentual de Cumprimento da Meta do Ano", "Percentual de Cumprimento da Meta do PPA", "Taxa de Atingimento do Indicador no Ano - IEG-Plan"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Columns", each ([Mês Apuração] = List.Max(#"Removed Columns"[Mês Apuração]))),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Filtered Rows",{"Mês Apuração"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns1", {"Código Indicador"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Removed Duplicates",{"Código Indicador", "Nome Indicador", "Código Programa", "Código Produto", "Unidade de Medida", "Tipo de Indicador", "Polaridade", "Base Geográfica", "Forma de Totalização Anual", "Forma de Totalização PPA", "Periodicidade", "Meta ao Final do PPA", "Categoria Indicador"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Reordered Columns",null,each [Código Programa] + 99990000,Replacer.ReplaceValue,{"Código Produto"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","+","Quanto maior, melhor",Replacer.ReplaceValue,{"Polaridade"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","-","Quanto menor, melhor",Replacer.ReplaceValue,{"Polaridade"})
+				in
+				    #"Replaced Value2"
+
+	annotation PBI_ResultType = Exception
+

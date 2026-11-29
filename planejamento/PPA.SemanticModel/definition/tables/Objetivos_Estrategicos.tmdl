@@ -1,0 +1,55 @@
+table Objetivos_Estrategicos
+	lineageTag: e5e65e88-9006-4576-adf6-e9517752a94f
+	sourceLineageTag: [dbo].[Objetivos_Estrategicos]
+
+	column Código_Programa
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0e87c96f-c084-495e-82cb-056924570693
+		sourceLineageTag: Código_Programa
+		summarizeBy: none
+		sourceColumn: Código_Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: b08b982a-ad85-42f5-9e78-d01e1e702d45
+		sourceLineageTag: Código
+		summarizeBy: none
+		sourceColumn: Código
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: fe988b9c-b800-441b-9213-3affd837fe7f
+		sourceLineageTag: Nome
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descrição
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: c72abe82-a554-4394-869b-9ababaa8185f
+		sourceLineageTag: Descrição
+		summarizeBy: none
+		sourceColumn: Descrição
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Objetivos_Estrategicos-e772f7f0-1594-4c1c-903e-1acd585dbe21 = entity
+		mode: directLake
+		source
+			entityName: Objetivos_Estrategicos
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

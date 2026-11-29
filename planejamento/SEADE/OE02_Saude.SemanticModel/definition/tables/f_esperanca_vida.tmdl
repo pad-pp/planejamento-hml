@@ -1,0 +1,98 @@
+table f_esperanca_vida
+	lineageTag: dcbfe369-694d-48ca-b7f7-7940a6287c21
+
+	measure vl_esp_vida = SUM(f_esperanca_vida[es_vd])
+		formatString: 0.0
+		lineageTag: 3c3c1fa9-da40-43c6-9e54-389a4f8b9e87
+
+	measure vl_esp_vida_SP =
+			
+			SUM(f_esperanca_vida_SP[es_vd])
+		formatString: 0.0
+		lineageTag: 5bf14da6-6002-4789-8bff-eb335f77f595
+
+	measure vl_esp_vida_sel = ```
+			
+			    IF(HASONEFILTER(d_reg_IBGE[no_agr_reg]),
+			                    [vl_esp_vida],
+			                    [vl_esp_vida_SP])
+			```
+		formatString: 0.0
+		lineageTag: 5f2b3f0f-816a-4f26-a7d2-7e10d008fa29
+
+	measure limInf_mapa1 =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_IBGE[no_agr_reg])
+			RETURN
+			                IF(reg_selec,
+			                    " ",
+			                    MINX(ADDCOLUMNS(VALUES(d_reg_IBGE[no_agr_reg]),"valor1",[vl_esp_vida]),
+			                        [valor1])
+			                    )
+		formatString: 0.0
+		lineageTag: d66d94e1-da61-4874-8ef3-948d5423a4a7
+
+	measure limSup_mapa1 =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_IBGE[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_esp_vida_sel],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_IBGE[no_agr_reg]),
+			                        "valor1",[vl_esp_vida]),
+			                        [valor1],
+			                        0),
+			                [valor1])
+			    )
+		formatString: 0.0
+		lineageTag: edd61cf9-09ab-4fcb-a3e7-7305f9fdcc55
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: d9ecf792-99e9-4991-9029-315bb39860f9
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_regiao2
+		dataType: int64
+		formatString: 0
+		lineageTag: dc161f6f-5316-4fcb-b27a-5880aef084aa
+		summarizeBy: none
+		sourceColumn: co_regiao2
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_vd
+		dataType: double
+		lineageTag: 9e531cd9-ee4f-4d1c-84d7-43c5eca6af4a
+		summarizeBy: sum
+		sourceColumn: es_vd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column co_sexo
+		dataType: int64
+		formatString: 0
+		lineageTag: fcea85a1-18e8-43e8-88d3-16b2c0920d14
+		summarizeBy: none
+		sourceColumn: co_sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_esperanca_vida = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_02_1_EsperancaVida.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_regiao2", Int64.Type}, {"es_vd", type number}, {"co_sexo", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([co_regiao2] <> 103))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

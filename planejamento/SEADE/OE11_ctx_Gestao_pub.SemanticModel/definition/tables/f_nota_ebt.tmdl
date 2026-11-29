@@ -1,0 +1,91 @@
+table f_nota_ebt
+	lineageTag: eb7bc283-efbc-49cf-95ed-908dcb40d466
+
+	measure nota_sp =
+			
+			VAR soma_nota = SUM(f_nota_ebt[vl_nota_av])
+			RETURN
+			CALCULATE(soma_nota,f_nota_ebt[co_ibge7]=35)
+		formatString: 0.00
+		lineageTag: 89fb91b7-0c94-422a-9c05-875ba983bf01
+
+	measure LmInMap_nota1 = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "nota1",
+			                                    MIN(f_nota_ebt[vl_nota_av])
+			                        ),[nota1]>0),
+			                        [nota1],
+			                        ASC),
+			                [nota1])
+			            )
+			```
+		formatString: 0.00
+		lineageTag: 983c1f6f-e8ce-4ae9-b8c7-2dfcb7c3c597
+
+	measure LmSuMap_nota1 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			VAR
+			 soma_nota = SUM(f_nota_ebt[vl_nota_av])
+			RETURN
+			            IF(selec_muni,IF(soma_nota>0,soma_nota," "),
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "nota1",
+			                                    MAX(f_nota_ebt[vl_nota_av])
+			                                    ),[nota1]>0),
+			                        [nota1],
+			                    DESC),
+			                [nota1])
+			            )
+		formatString: 0.00
+		lineageTag: 2ed18189-02b2-415a-9f41-aa366baffc37
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e084add-6800-4c18-b7fb-f43c148aeeb3
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: 989732e1-7af2-4899-8685-d54df34e60d0
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_nota_av
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8905d8b5-10a0-4059-8e7a-15a2cc41ab5a
+		summarizeBy: sum
+		sourceColumn: vl_nota_av
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_nota_ebt = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase2\fat_ctx_11_1_nota_ebt.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_ibge7", Int64.Type}, {"vl_nota_av", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

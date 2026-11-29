@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Painel Cidadão"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "15727b6b-870b-b4ab-4041-9140ff693c92"
+  }
+}

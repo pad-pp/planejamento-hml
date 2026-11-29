@@ -1,0 +1,321 @@
+relationship 937ab0fe-9289-4f0f-a40c-bd4b9ee706bb
+	crossFilteringBehavior: bothDirections
+	fromColumn: Indicador.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship fd2d0f09-f321-42cc-ae7c-6cb329c0907a
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Órgão Executor Programa'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship 3ccda4db-39b0-43bb-898f-e53c56046606
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Órgão Executor Programa'.'Código Órgão'
+	toColumn: Órgão.'Código Órgão'
+
+relationship 64afa9b4-b6b5-4987-a397-6e3b2188b9c7
+	isActive: false
+	fromColumn: Indicador.'Código Órgão Responsável Indicador'
+	toColumn: Órgão.'Código Órgão'
+
+relationship dfada4dd-9b64-47b0-9c74-5c84303458e3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Indicador Descontinuado'.Início
+	toColumn: LocalDateTable_7b447ee4-e2d9-468e-872b-ed27ade5c846.Date
+
+relationship 48e7b68b-6a9a-4ed8-ad5a-a6af8b8c259a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Indicador Descontinuado'.Fim
+	toColumn: LocalDateTable_5be2fa13-eec2-484c-962d-2815dfd1b59e.Date
+
+relationship 524ad789-a423-4b48-a4f5-0ff56264bc88
+	fromColumn: 'Indicador Descontinuado'.'Código Indicador'
+	toColumn: Indicador.'Código Indicador'
+
+relationship fd0932e3-1fb8-4732-965b-6d4572830b64
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Última Atualização dos Dados'.'Data Últimos Dados'
+	toColumn: LocalDateTable_a6df3193-7635-483e-94f4-9f1d4e681fdd.Date
+
+relationship 7a7e975e-ed00-4248-ab7e-73aae3ee5820
+	fromColumn: 'Indicador Apuração'.'Código Indicador'
+	toColumn: Indicador.'Código Indicador'
+
+relationship af52f5d8-050b-487f-82e0-a62862483b8b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Indicador Apuração'.'Última Apuração Esperada'
+	toColumn: LocalDateTable_ff886ec6-5530-46a4-bf36-cf3660e514ff.Date
+
+relationship 5360ef0f-99ed-4b1f-8897-ffb22a5febd6
+	fromColumn: 'Indicador Histórico Metas'.'Código Indicador'
+	toColumn: Indicador.'Código Indicador'
+
+relationship 540e356f-7a66-4a9d-ab6e-13794f7e5f7c
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: Indicador.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship a3ef052c-cb5c-45d4-b608-8c8c0adba649
+	fromColumn: 'Indicador Apuração'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+
+relationship 482f5ab1-d5da-44df-8d11-40df70c844b6
+	fromColumn: 'Ação Apuração'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+
+relationship cca9a7a9-e76b-40e4-b2b3-4585a7e59c04
+	fromColumn: 'Ação UOs'.'Código Ação'
+	toColumn: Ação.'Código Ação'
+
+relationship 5f21c3ba-a994-420a-93ec-45fe372f9d09
+	fromColumn: 'Ação Apuração'.'Código Ação'
+	toColumn: Ação.'Código Ação'
+
+relationship 2e601f2c-878b-9807-c752-6e850ae58b79
+	fromColumn: 'Meses PPA'.Ano
+	toColumn: Anos.Ano
+
+relationship 5abe9ee2-e395-470d-a0e3-c241485a1b2b
+	fromColumn: 'IEG-E i-PLAN Programa'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship 09064d66-42ec-4590-8a93-a4c212ec0ff6
+	fromColumn: 'IEG-E i-PLAN Indicador'.'Código Indicador'
+	toColumn: Indicador.'Código Indicador'
+
+relationship f3c5fca6-ffaa-48b9-8116-6cdfe3e055cf
+	isActive: false
+	fromColumn: 'IEG-E i-PLAN Indicador'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship 7a7a75cb-7b09-4c41-9d9f-23de73681016
+	fromColumn: 'IEG-E i-PLAN Programa'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+
+relationship 00a7a9be-9f42-4559-8fe5-89a80ad714a9
+	fromColumn: 'IEG-E i-PLAN Indicador'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+
+relationship fe6d589f-4f53-4653-627c-636a16d86f01
+	fromColumn: 'PAt Programa'.Ano
+	toColumn: Anos.Ano
+
+relationship 42498627-f058-41eb-2fe7-5fc6b520fe1e
+	fromColumn: 'PAt Programa'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship ab011a7d-bb86-e411-31ba-a94a9f0f4cf0
+	fromColumn: 'PAt Produto'.Ano
+	toColumn: Anos.Ano
+
+relationship 82815e95-b164-479b-b897-bc8771bf41f3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Análise Justificativas IA'.'Data Analise'
+	toColumn: LocalDateTable_158e2adc-7e5b-4fb1-a214-e631698a3a55.Date
+
+relationship AutoDetected_24cf72e5-f021-4920-80ce-62578be97161
+	fromColumn: 'Análise Justificativas IA'.'Id Pergunta'
+	toColumn: 'Análise Justificativas IA Perguntas'.'Id Pergunta'
+
+relationship ab265979-d1a2-1b3c-7326-279364a08e9e
+	fromColumn: 'Análise Justificativas IA'.Ano
+	toColumn: Anos.Ano
+
+relationship 694f80dd-b39b-72e9-8959-c8e09e77f6dc
+	fromColumn: 'Pontos de Atenção Resultado'.Ano
+	toColumn: Anos.Ano
+
+relationship f6ef7045-fcde-4c68-b2ec-48ed0b0d4722
+	isActive: false
+	fromColumn: 'Pontos de Atenção Resultado'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship caf6c995-5a01-d730-de50-f498e6cfbdff
+	fromColumn: 'Pontos de Atenção Resultado'.'Código Indicador'
+	toColumn: Indicador.'Código Indicador'
+
+relationship 22edc0de-e8ad-a35b-3405-6f8288703941
+	fromColumn: 'Risco Programa'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship e06caa7f-1dc8-ef8e-1110-e387a33d1522
+	fromColumn: 'Risco Programa'.Ano
+	toColumn: Anos.Ano
+
+relationship 9f386e96-ef34-0e0c-16e3-81e125dde3cb
+	fromColumn: 'Risco Programa'.'Código Risco'
+	toColumn: 'Classificação Risco'.'Código Risco'
+
+relationship b8dc5a56-ba20-54de-819f-08d11ca3d397
+	fromColumn: 'Risco Programa'.CoerenciaID
+	toColumn: Coerência.ID
+
+relationship 3f604c8e-9e50-42b9-af73-e611fc592a88
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Indicador Apuração'.'Data Comentário da Execução'
+	toColumn: LocalDateTable_c1ee2c45-a9bc-44be-a9ab-1c2c5a801b6a.Date
+
+relationship 0426be17-fa61-5738-e416-31402f9df684
+	fromColumn: 'Pontos de Atenção Indicador'.'Ano Apuração'
+	toColumn: Anos.Ano
+
+relationship 144c2507-94ba-5782-2b71-7c41adbb3b19
+	fromColumn: 'Pontos de Atenção Indicador'.'Código Indicador'
+	toColumn: Indicador.'Código Indicador'
+
+relationship 62c547a8-c6fe-46e4-bc78-62c1980f750d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Pontos de Atenção Indicador'.MesUltimaApuracao
+	toColumn: LocalDateTable_4729e939-651b-4d68-a7a7-eed33a4c6292.Date
+
+relationship AutoDetected_e4601247-3025-4c86-9484-2fa8b1ec270e
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Ação Produtos'.'Código Ação'
+	toColumn: Ação.'Código Ação'
+
+relationship d75d27e9-92b1-2aad-cc2f-743f8c45d69d
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Ação Produtos'.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship c8a74288-2827-aabc-6392-8887fbf7493c
+	fromColumn: 'Ação Produtos'.Ano
+	toColumn: Anos.Ano
+
+relationship AutoDetected_c577b088-3c23-4abc-931d-2c2660308e1d
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Produto Programa'.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship AutoDetected_554ad053-89dc-4a96-8de9-154d8f933030
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Produto Programa'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship c6a4e606-c1bb-326d-c97c-e749e2118aba
+	fromColumn: 'Produto Programa'.Ano
+	toColumn: Anos.Ano
+
+relationship AutoDetected_fe62cdd4-43f3-4c59-8876-2ef541b5cc54
+	fromColumn: 'Ação Apuração'.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship AutoDetected_6c4f182f-619b-47e8-a71e-8ea1b53fb2ab
+	fromColumn: 'Ação Apuração'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship ca1e7786-bcbc-5e65-6c6f-f7efdd374c90
+	fromColumn: 'Apuração Físico-Financeira'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship 4a2a42cc-807b-fd59-b171-3ebd92235507
+	fromColumn: 'Apuração Físico-Financeira'.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship 4eec2c09-d7f2-a52d-3ff2-5ca30c974782
+	toCardinality: many
+	fromColumn: 'Análise Justificativas IA'.'Código Indicador'
+	toColumn: 'Apuração Físico-Financeira'.'Código Indicador'
+
+relationship 8aeb20a2-554c-4a7e-a39a-b4f908be74eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Apuração Físico-Financeira'.'Data Comentário da Execução'
+	toColumn: LocalDateTable_38d2d95f-8330-4658-9cdb-5e47ac0a51ea.Date
+
+relationship 0ff1038d-8a3d-4fdb-b88c-ea0b274771b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Pontos de Atenção Produto'.MesUltimaApuracao
+	toColumn: LocalDateTable_f906a516-5c64-4225-997b-316139f0b6b7.Date
+
+relationship 8d8fa8dc-f540-4eee-9122-ede2200434ad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Pontos de Atenção Produto'.MesUltimaApuracaoAcao
+	toColumn: LocalDateTable_079d99c1-7ac2-4ae6-81ed-e0125eecc9e1.Date
+
+relationship 485d2fc9-b9e7-dfa9-9b16-f68a50e3eac1
+	fromColumn: 'Pontos de Atenção Produto'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship d5f0b88c-74c5-a1f6-f9ed-210e723b0818
+	fromColumn: 'Pontos de Atenção Produto'.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship bff38438-a003-079a-7418-cf471e6e34df
+	toCardinality: many
+	fromColumn: 'Pontos de Atenção Indicador'.'Código Produto'
+	toColumn: 'Pontos de Atenção Produto'.'Código Produto'
+
+relationship 5ec26226-afca-a6a6-160a-86c60c557044
+	fromColumn: 'Pontos de Atenção Produto'.Ano
+	toColumn: Anos.Ano
+
+relationship Relationship
+	fromColumn: 'Pontos de Atenção Programa'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship 'Relationship 1'
+	fromColumn: 'Pontos de Atenção Programa'.Ano
+	toColumn: Anos.Ano
+
+relationship 83b03518-d5bd-4b8a-9a5e-8d39f6a76337
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Pontos de Atenção Programa'.'Última Apuração Indicadores'
+	toColumn: LocalDateTable_f0e46c04-cdce-47b1-95aa-fef0f56ee668.Date
+
+relationship 7b80fa47-8678-3d6f-ec5e-d6a163600b6f
+	fromColumn: 'Pontos de Atenção Programa'.CoerenciaID
+	toColumn: Coerência.ID
+
+relationship 1b78daee-95c7-4f60-8ce4-974dbdb06293
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Pontos de Atenção Programa'.'Última Apuração Indicadores do Ano'
+	toColumn: LocalDateTable_625edeaa-d883-4018-ad32-991f5fbfe3e5.Date
+
+relationship 263b0474-9efc-4f6d-9ece-781cafe4c7c9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Pontos de Atenção Programa'.'Última Apuração Indicadores Ano Anterior'
+	toColumn: LocalDateTable_7aa70c42-3e0f-448a-b2af-37d819ee89a4.Date
+
+relationship 30225349-926b-b141-c34e-d93ab085becc
+	fromColumn: 'PAt Produto'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship a7439a14-808f-927f-a3bf-fe11e38c70c0
+	fromColumn: 'Apuração Físico-Financeira'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+
+relationship debf61a9-8176-776d-eec0-78291be39a60
+	fromColumn: 'PAt Programa'.'Tipo PAt'
+	toColumn: 'Tipo PAt'.'Tipo PAt'
+
+relationship 947caa74-a586-1aea-d924-5548a2530044
+	fromColumn: 'PAt Produto'.'Tipo PAt'
+	toColumn: 'Tipo PAt'.'Tipo PAt'
+
+relationship 717ec9a4-7a47-a559-16a3-081db131fdb4
+	fromColumn: 'Risco Produto'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship 1d7c5152-99a5-7dc3-f9e7-542b9709a9c8
+	fromColumn: 'Risco Produto'.Ano
+	toColumn: Anos.Ano
+
+relationship 3d3ec2b4-41d4-717d-b27b-2a1ccbfe1097
+	fromColumn: 'Risco Produto'.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship d15811b2-3a74-9f9a-fef8-4145ef6322a8
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Pontos de Atenção Produto'.'Código Produto'
+	toColumn: 'Risco Produto'.'Código Produto'
+
+relationship 60519cb4-ff33-4953-6e0f-c2f5f93ea1a5
+	fromColumn: 'Risco Produto'.'Código Risco'
+	toColumn: 'Classificação Risco'.'Código Risco'
+

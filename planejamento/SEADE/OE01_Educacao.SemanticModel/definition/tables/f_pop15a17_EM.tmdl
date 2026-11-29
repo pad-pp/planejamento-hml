@@ -1,0 +1,97 @@
+table f_pop15a17_EM
+	lineageTag: 522cb524-b5bc-4dc6-b35f-0fd51909c1c9
+
+	measure vl_em_1517 =
+			IF(ISFILTERED(d_reg2_ESP[no_agr_reg]),
+			                        SUM(f_pop15a17_EM[perc_em_1517]),
+			                        CALCULATE(SUM(f_pop15a17_EM[perc_em_1517]),f_pop15a17_EM[regiao_sp]=100)
+			                )
+		formatString: 0.0
+		lineageTag: 9e044d96-5acf-44dd-9d93-0376ccded716
+
+	measure RotMenOE1_3 =
+			
+			VAR reg_selec = HASONEFILTER(d_reg2_ESP[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg2_ESP[no_agr_reg]),
+			                            "vl_%",[vl_em_1517]),
+			                            [vl_%])
+			                )
+		formatString: 0.0
+		lineageTag: 38e86bb4-aead-4a89-91f2-576a5f42ded4
+
+	measure RotMaiOE1_3 =
+			
+			VAR reg_selec = HASONEFILTER(d_reg2_ESP[no_agr_reg])
+			RETURN
+			            IF(reg_selec,[vl_em_1517],
+			                                        MAXX(TOPN(1,
+			                                                    ADDCOLUMNS(VALUES(d_reg2_ESP[no_agr_reg]),
+			                                                                "vl_%maior",
+			                                                                [vl_em_1517]),
+			                                                    [vl_%maior],
+			                                                    0),
+			                                            [vl_%maior]
+			                                        )
+			            )
+		formatString: 0.0
+		lineageTag: 84a183b1-9a31-449a-96bf-d677a095025d
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: d987d265-053c-44de-8011-9789f046ca30
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao_sp
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d35203a-641c-4a10-a56f-6b4e3090218d
+		summarizeBy: none
+		sourceColumn: regiao_sp
+
+		annotation SummarizationSetBy = Automatic
+
+	column perc_em_1517
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6a7df3fd-b49c-40fb-9ece-69822a4ff432
+		summarizeBy: sum
+		sourceColumn: perc_em_1517
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_em
+		dataType: int64
+		formatString: #,0
+		lineageTag: 194441fb-609d-494f-9449-716f293f9441
+		summarizeBy: sum
+		sourceColumn: pop_em
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_1517
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0472a366-229d-4cdd-8a3c-817266e497e4
+		summarizeBy: sum
+		sourceColumn: pop_1517
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_pop15a17_EM-62739f38-7039-4882-ae3c-d8585bfe31af = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_01_3_Aluno15a17EM.csv"),[Delimiter=";", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"regiao_sp", Int64.Type}, {"perc_em_1517", type number}, {"pop_em", Int64.Type}, {"pop_1517", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

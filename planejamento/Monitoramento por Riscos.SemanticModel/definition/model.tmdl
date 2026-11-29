@@ -1,0 +1,66 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Arquivo Indicadores","Programa","Órgão","Produto","Produto Programa","Ação","Ação Produtos","Ação UOs","Ação Apuração","Indicador","Indicador Apuração","Órgão Executor Programa","Indicador Histórico Metas","Indicador Descontinuado","Última Atualização dos Dados","indicadores_anual_hist","indicadores_ppa_hist","IEG-E i-PLAN Programa","IEG-E i-PLAN Indicador","Classificação Risco","Coerência","Análise Justificativas IA Perguntas","Análise Justificativas IA"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","WebModelingEdit","DaxQueryView_Desktop"]
+
+ref table DateTableTemplate_f7ae24af-6cc4-4f9b-85e6-941cfb444081
+ref table Programa
+ref table Órgão
+ref table Produto
+ref table Indicador
+ref table _Medidas
+ref table 'Órgão Executor Programa'
+ref table 'Indicador Descontinuado'
+ref table LocalDateTable_7b447ee4-e2d9-468e-872b-ed27ade5c846
+ref table LocalDateTable_5be2fa13-eec2-484c-962d-2815dfd1b59e
+ref table 'Última Atualização dos Dados'
+ref table LocalDateTable_a6df3193-7635-483e-94f4-9f1d4e681fdd
+ref table 'Indicador Apuração'
+ref table LocalDateTable_ff886ec6-5530-46a4-bf36-cf3660e514ff
+ref table 'Ação Apuração'
+ref table 'Indicador Histórico Metas'
+ref table 'Meses PPA'
+ref table Ação
+ref table 'Ação UOs'
+ref table 'Pontos de Atenção Programa'
+ref table 'Pontos de Atenção Indicador'
+ref table 'Pontos de Atenção Produto'
+ref table Anos
+ref table 'IEG-E i-PLAN Programa'
+ref table 'IEG-E i-PLAN Indicador'
+ref table 'Risco Programa'
+ref table 'Risco Produto'
+ref table 'Classificação Risco'
+ref table 'Tipo PAt'
+ref table 'PAt Programa'
+ref table Coerência
+ref table 'PAt Produto'
+ref table 'PAt Detalhamento'
+ref table 'Apuração Físico-Financeira'
+ref table 'Análise Justificativas IA Perguntas'
+ref table 'Análise Justificativas IA'
+ref table LocalDateTable_158e2adc-7e5b-4fb1-a214-e631698a3a55
+ref table 'Pontos de Atenção Resultado'
+ref table LocalDateTable_c1ee2c45-a9bc-44be-a9ab-1c2c5a801b6a
+ref table LocalDateTable_4729e939-651b-4d68-a7a7-eed33a4c6292
+ref table 'Ação Produtos'
+ref table 'Produto Programa'
+ref table LocalDateTable_38d2d95f-8330-4658-9cdb-5e47ac0a51ea
+ref table LocalDateTable_f906a516-5c64-4225-997b-316139f0b6b7
+ref table LocalDateTable_079d99c1-7ac2-4ae6-81ed-e0125eecc9e1
+ref table LocalDateTable_f0e46c04-cdce-47b1-95aa-fef0f56ee668
+ref table LocalDateTable_625edeaa-d883-4018-ad32-991f5fbfe3e5
+ref table LocalDateTable_7aa70c42-3e0f-448a-b2af-37d819ee89a4
+
+ref cultureInfo pt-BR
+

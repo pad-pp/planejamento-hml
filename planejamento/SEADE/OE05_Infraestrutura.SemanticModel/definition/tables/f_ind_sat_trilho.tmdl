@@ -1,0 +1,37 @@
+table f_ind_sat_trilho
+	lineageTag: b88b210e-6983-4d85-919a-047d83fc6945
+
+	measure ind_satisf_trilho100 = SUM(f_ind_sat_trilho[ind_satis_trilho])*100
+		formatString: 0.0
+		lineageTag: 1ee776fe-024a-4977-a7c4-8d23113a3cea
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: a6bbe482-5623-4969-9d15-6078c3d7e12c
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column ind_satis_trilho
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4bacf01e-d50f-43a6-919c-f05076a54323
+		summarizeBy: sum
+		sourceColumn: ind_satis_trilho
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_ind_sat_trilho-84cf64fe-7a22-4515-a5e8-4367f5aab67c = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_05_1_ind_satisf.csv"),[Delimiter=";", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"ind_satis_trilho", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

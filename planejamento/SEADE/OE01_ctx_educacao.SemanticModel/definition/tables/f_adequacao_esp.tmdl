@@ -1,0 +1,85 @@
+table f_adequacao_esp
+	lineageTag: de60e564-1e06-4ed2-b868-89f6f21d9291
+
+	measure vl_adeq_sp = SUM(f_adequacao_esp[vl_adeq])
+		formatString: 0.0
+		lineageTag: e1692237-916d-4546-b5f9-f6a5714b8dc2
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: aec20537-d6b1-4497-9507-a308eb00beea
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_uf
+		dataType: int64
+		formatString: 0
+		lineageTag: cdf93268-5962-4cdd-8075-c62d5c239ba1
+		summarizeBy: sum
+		sourceColumn: cod_uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_et_ensi
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fbbc2cc-e953-4c98-958e-bc8b7ae9ecde
+		summarizeBy: none
+		sourceColumn: cod_et_ensi
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_adeq
+		dataType: double
+		lineageTag: 2b67f4c9-2363-4a9d-a426-f0d045232306
+		summarizeBy: sum
+		sourceColumn: vl_adeq
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cod_profic
+		dataType: int64
+		formatString: 0
+		lineageTag: 7be7fedf-5f30-46a1-abf8-bd0803019c63
+		summarizeBy: none
+		sourceColumn: cod_profic
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_adequacao_esp = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_01_2_adequa.csv"),[Delimiter=";", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Column1", type text}, {"Column2", type text}, {"Column3", type number}, {"Column4", type number}, {"Column5", type number}, {"Column6", type number}, {"Column7", type number}, {"Column8", type number}}),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"cod_ibge7", Int64.Type}, {"5000200", type number}, {"5000100", type number}, {"9000200", type number}, {"9000100", type number}, {"1200200", type number}, {"1200100", type number}}),
+				    #"Colunas Não Dinâmicas" = Table.UnpivotOtherColumns(#"Tipo Alterado1", {"ano_ref", "cod_ibge7"}, "Atributo", "Valor"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Não Dinâmicas",{{"Valor", "vl_adeq"}}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Colunas Renomeadas", "Atributo", "Atributo - Copiar"),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Coluna Duplicada",{{"Atributo - Copiar", "cod_profic"}, {"Atributo", "cod_et_ensi"}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Colunas Renomeadas1","5000200","200",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","9000200","200",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","1200200","200",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Valor Substituído2","5000100","100",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído3","9000100","100",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Valor Substituído4","1200100","100",Replacer.ReplaceText,{"cod_profic"}),
+				    #"Valor Substituído6" = Table.ReplaceValue(#"Valor Substituído5","5000200","5000",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído7" = Table.ReplaceValue(#"Valor Substituído6","5000100","5000",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído8" = Table.ReplaceValue(#"Valor Substituído7","9000200","9000",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído9" = Table.ReplaceValue(#"Valor Substituído8","9000100","9000",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído10" = Table.ReplaceValue(#"Valor Substituído9","1200200","1200",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Valor Substituído11" = Table.ReplaceValue(#"Valor Substituído10","1200100","1200",Replacer.ReplaceText,{"cod_et_ensi"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Valor Substituído11",{{"cod_et_ensi", Int64.Type}, {"cod_profic", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado2", each ([cod_ibge7] = 35)),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Linhas Filtradas",{{"cod_ibge7", "cod_uf"}})
+				in
+				    #"Colunas Renomeadas2"
+
+	annotation PBI_ResultType = Table
+

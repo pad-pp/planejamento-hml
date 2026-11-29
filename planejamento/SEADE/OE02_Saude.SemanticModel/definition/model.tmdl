@@ -1,0 +1,33 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["d_periodo","d_muni_ppa","d_agr_regiao","d_reg_IBGE","d_titulo","f_obito_infantil_Seade","d_obito_infantil","d_sexo","f_pop_nv","f_esperanca_vida","f_obito_dcnt","f_esperanca_vida_SP","f_nasc_vivo_Seade","f_obito_materno_n"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+
+ref table DateTableTemplate_7b77179f-d877-4765-98d5-b6d20fff281e
+ref table d_periodo
+ref table LocalDateTable_256658db-760b-4517-805d-84780e1a1a9f
+ref table d_muni_ppa
+ref table d_agr_regiao
+ref table d_reg_IBGE
+ref table d_titulo
+ref table f_obito_infantil_Seade
+ref table d_obito_infantil
+ref table d_sexo
+ref table f_pop_nv
+ref table f_esperanca_vida
+ref table f_obito_dcnt
+ref table f_esperanca_vida_SP
+ref table f_nasc_vivo_Seade
+ref table f_obito_materno_n
+
+ref cultureInfo pt-BR
+

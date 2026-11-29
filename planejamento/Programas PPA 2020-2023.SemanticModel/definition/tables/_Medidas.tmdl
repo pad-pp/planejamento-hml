@@ -1,0 +1,51 @@
+table _Medidas
+	lineageTag: 06382402-aa11-44b4-8b3c-7780415b4c71
+
+	measure 'Índice de Coerência Máximo' = 1
+		formatString: 0
+		displayFolder: IEG
+		lineageTag: aab36824-5cab-45a4-a753-d5d39c87e8f0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Índice de Coerência Máximo Aceitável' = 0.4
+		formatString: 0.00
+		displayFolder: IEG
+		lineageTag: 47a8d995-ed29-44f1-8b49-6fce44dfa5b8
+
+	measure 'Índice de Coerência Máximo Desejável' = 0.2
+		formatString: 0.00
+		displayFolder: IEG
+		lineageTag: 00a5fe6a-4ccc-4b7c-9f07-5549f6912757
+
+	measure 'Índice de Coerência Mínimo' = 0
+		formatString: 0
+		displayFolder: IEG
+		lineageTag: a68d468e-c398-4fbf-bd41-80c1972a7dbf
+
+	measure 'Posição Indicador' = ROWNUMBER(ALLSELECTED('Apuração'))
+		formatString: 0
+		lineageTag: ab5c7155-e3bc-4c0a-b47d-a111e40c5b12
+
+	measure 'Total Indicadores' = COUNT('Produto'[Código Produto])+0.2
+		formatString: 0
+		lineageTag: 88c2efb7-05e3-4e86-b87d-f15e7759c226
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 5b6744be-813d-4b59-a23a-a962778029ec
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas-c8267982-f00d-4b9e-acb9-14bf4138c978 = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 40120ee0ed734f22824095957c8c8848
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

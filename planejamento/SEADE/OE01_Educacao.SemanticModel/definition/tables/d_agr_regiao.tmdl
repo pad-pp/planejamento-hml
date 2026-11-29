@@ -1,0 +1,71 @@
+table d_agr_regiao
+	lineageTag: 46c8d17b-e40a-4364-aeb1-c25b70f1e919
+
+	column co_ibge7
+		dataType: int64
+		formatString: 0
+		lineageTag: bfea4ea1-9f5b-487e-880f-8f70d06757b1
+		summarizeBy: none
+		sourceColumn: co_ibge7
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agrup
+		dataType: string
+		lineageTag: 735749ac-cf26-4488-80b5-a07c7e504709
+		summarizeBy: none
+		sourceColumn: no_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_agr_reg
+		dataType: int64
+		formatString: 0
+		lineageTag: 999fa33e-b0e6-43f2-adae-bc4815a9cf14
+		summarizeBy: sum
+		sourceColumn: co_agr_reg
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_agr_reg
+		dataType: string
+		lineageTag: 61b19a8b-f996-4788-9456-42b260446de6
+		summarizeBy: none
+		sourceColumn: no_agr_reg
+		sortByColumn: or_agr1
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column or_agr1
+		dataType: int64
+		formatString: 0
+		lineageTag: 44becf9d-7d9d-4205-b583-6aa2d6fd85e6
+		summarizeBy: sum
+		sourceColumn: or_agr1
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_agrup
+		dataType: int64
+		formatString: 0
+		lineageTag: 27af781b-11e0-43f1-bc01-37bf913f0092
+		summarizeBy: sum
+		sourceColumn: id_agrup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_agr_regiao-e1999295-10f9-4f15-be4e-63cf198f2c35 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\dim_regiao.xlsx"), null, true),
+				    d_agr_regiao_Sheet = Fonte{[Item="d_agr_regiao",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(d_agr_regiao_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"co_ibge7", Int64.Type}, {"no_agrup", type text}, {"co_agr_reg", Int64.Type}, {"no_agr_reg", type text}, {"or_agr1", Int64.Type}, {"id_agrup", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

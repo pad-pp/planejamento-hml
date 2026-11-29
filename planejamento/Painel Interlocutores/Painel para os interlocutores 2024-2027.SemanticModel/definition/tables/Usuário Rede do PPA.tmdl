@@ -1,0 +1,50 @@
+table 'Usuário Rede do PPA'
+	lineageTag: 8ecb1a7e-afd4-4516-9ff7-03de2d8b8cb2
+
+	column Nome
+		dataType: string
+		lineageTag: 7427e295-66b4-4855-9d59-fab4552d0a66
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column E-Mail
+		dataType: string
+		lineageTag: 6997e417-507f-463d-ab6b-de3ecc5d3e28
+		summarizeBy: none
+		sourceColumn: E-Mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Órgão'
+		dataType: int64
+		formatString: 0
+		lineageTag: ade453f3-2394-44ed-ac48-28ae2d0ea099
+		summarizeBy: none
+		sourceColumn: Código Órgão
+
+		annotation SummarizationSetBy = User
+
+	column Perfil
+		dataType: string
+		lineageTag: 2098ed71-79ae-4f0d-bc4e-0d63c9b2d989
+		summarizeBy: none
+		sourceColumn: Perfil
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Usuário Rede do PPA' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://fazendaspgovbr.sharepoint.com/sites/SubPlan-PlanoPlurianual/Documentos%20Compartilhados/CPMRs/PowerBI/Indicadores%20Programas%20PPA%202024-2027/Dados/rede_ppa.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Nome", type text}, {"E-Mail", type text}, {"Código Órgão", Int64.Type}, {"Perfil", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

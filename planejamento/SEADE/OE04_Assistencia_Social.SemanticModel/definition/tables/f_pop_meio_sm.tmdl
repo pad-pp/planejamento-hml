@@ -1,0 +1,100 @@
+table f_pop_meio_sm
+	lineageTag: 5f46571c-f7e8-4dce-ae3f-9d05bccfaf05
+
+	measure vl_perc_ate_meio_sm =
+			
+			VAR tot_pop_pnadc = SUM(f_pop_meio_sm[n_ate_1/2sm])+SUM(f_pop_meio_sm[n_mais_1/2_sm])
+			VAR tot_pop_ate_meio_sm = SUM(f_pop_meio_sm[n_ate_1/2sm])
+			RETURN
+			                        DIVIDE(tot_pop_ate_meio_sm,tot_pop_pnadc,BLANK())*100
+		formatString: 0.0
+		lineageTag: 69377c33-ee57-4543-ba82-a84090036887
+
+	measure vl_pop_pnadc = SUM(f_pop_meio_sm[n_ate_1/2sm])+SUM(f_pop_meio_sm[n_mais_1/2_sm])
+		formatString: #,0
+		lineageTag: 1ec391a5-f6ce-435e-a5e6-7056e1009f0d
+
+	measure vl_ESP_oe4_1 =
+			
+			VAR tot_pop_ate_meio_sm = CALCULATE(SUM(f_pop_meio_sm[n_ate_1/2sm]),ALL(d_reg_ibge))
+			VAR tot_pop_mais_meio_sm = CALCULATE(SUM(f_pop_meio_sm[n_mais_1/2_sm]),ALL(d_reg_ibge))
+			VAR tot_pop_pnadc = tot_pop_ate_meio_sm + tot_pop_mais_meio_sm
+			RETURN
+			                        DIVIDE(tot_pop_ate_meio_sm,tot_pop_pnadc,BLANK())*100
+		formatString: 0.0
+		lineageTag: 5c8c39d2-28a7-42fe-9b14-a9a4e3657750
+
+	measure mapa_oe4_1_min =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_IBGE[no_agr_reg])
+			RETURN
+			                IF(reg_selec," ",MINX(ADDCOLUMNS(VALUES(d_reg_IBGE[no_agr_reg]),
+			                        "vl_menor",[vl_perc_ate_meio_sm]),
+			                        [vl_menor])
+			                )
+		formatString: 0.0
+		lineageTag: 54ceb906-fdcc-43f7-bc9b-c7cf252e6104
+
+	measure mapa_oe4_1_max =
+			
+			VAR reg_selec = HASONEFILTER(d_reg_IBGE[no_agr_reg])
+			RETURN
+			IF(reg_selec,[vl_perc_ate_meio_sm],
+			            MAXX(TOPN(1,ADDCOLUMNS(VALUES(d_reg_IBGE[no_agr_reg]),
+			                        "vl_maior",[vl_perc_ate_meio_sm]),
+			                        [vl_maior],
+			                        DESC),
+			                [vl_maior])
+			    )
+		formatString: 0.0
+		lineageTag: a739b7ca-34dd-4b6f-93fa-4489a947cda3
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 08f986b5-6c5c-4217-b2e9-e494846503b3
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_regiao2
+		dataType: int64
+		formatString: 0
+		lineageTag: cebb86f8-47aa-49e7-af09-7ff29071cdd9
+		summarizeBy: none
+		sourceColumn: co_regiao2
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_ate_1/2sm
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4b4fb93a-376f-44e5-804a-a84486bf276e
+		summarizeBy: sum
+		sourceColumn: n_ate_1/2sm
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_mais_1/2_sm
+		dataType: int64
+		formatString: 0
+		lineageTag: 29b22ed9-ba76-46bf-8555-32e92e86ac8e
+		summarizeBy: sum
+		sourceColumn: n_mais_1/2_sm
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_pop_meio_sm-d1e2eb78-44af-462f-a85c-9c2d1dfca6e7 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_04_1_pop_meio_sm.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"co_regiao2", Int64.Type}, {"n_ate_1/2sm", Int64.Type}, {"n_mais_1/2_sm", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([co_regiao2] <> 100))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+

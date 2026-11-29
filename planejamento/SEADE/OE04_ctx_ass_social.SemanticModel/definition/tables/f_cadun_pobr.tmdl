@@ -1,0 +1,98 @@
+table f_cadun_pobr
+	lineageTag: 3aa08471-efd7-41dc-8ab2-17ea11542180
+
+	measure tot_pobr = SUM(f_cadun_pobr[n_pes_pobreza])
+		formatString: #,0
+		lineageTag: 8b7e52e8-aa92-497a-8f79-5aa17daa4432
+
+	measure vl%_pobr = DIVIDE([tot_pobr],[tot_pop_n],BLANK())*100
+		formatString: 0.0
+		lineageTag: bb7d9cae-ca78-4260-adb7-4ca56a777053
+
+	measure vl%_pobr_SP =
+			
+			VAR pobr_SP = CALCULATE(SUM(f_cadun_pobr[n_pes_pobreza]),ISTEXT(d_agr_regiao[no_agrup]),ISTEXT(d_agr_regiao[no_agr_reg]),ISTEXT(d_muni_ppa[no_muni]))
+			VAR pop_SP = CALCULATE(SUM(f_pop_nv[n_pessoas]),ISTEXT(d_agr_regiao[no_agrup]),ISTEXT(d_agr_regiao[no_agr_reg]),ISTEXT(d_muni_ppa[no_muni]))
+			RETURN
+			DIVIDE(pobr_SP,pop_SP,BLANK())*100
+		formatString: 0.0
+		lineageTag: e8653a27-0a4f-4c59-b7cb-6d1a86621dae
+
+	measure LmInMap_perc5 = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc5",
+			                                    [vl%_pobr]
+			                        ),[perc5]>0),
+			                        [perc5],
+			                        ASC),
+			                [perc5])
+			            )
+			```
+		formatString: 0.0
+		lineageTag: abbf65dd-cca2-4076-bb0f-310e84d207ba
+
+	measure LmSuMap_perc5 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[vl%_pobr],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "perc5",
+			                                    [vl%_pobr]
+			                                    ),[perc5]>0),
+			                        [perc5],
+			                    DESC),
+			                [perc5])
+			            )
+		formatString: 0.0
+		lineageTag: cd43331c-e2bf-4984-abd1-22e09d9a2b9c
+
+	column cod_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a9663d5-86bd-4a39-9145-b1766b7d390e
+		summarizeBy: none
+		sourceColumn: cod_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fd7e00c-83e0-4da3-9d6c-c2c219c558bf
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_pes_pobreza
+		dataType: int64
+		formatString: 0
+		lineageTag: 5eaa5bf4-8a60-49b1-a57a-8ec29c603a7a
+		summarizeBy: sum
+		sourceColumn: n_pes_pobreza
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_cadun_pobr = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_04_5_cadunico.csv"),[Delimiter=";", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge6", Int64.Type}, {"ano_ref", Int64.Type}, {"n_pes_pobreza", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

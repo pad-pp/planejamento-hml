@@ -1,0 +1,67 @@
+table Unidade_Orcamentaria
+	lineageTag: 68a5c133-4eb2-4cf4-b41a-a040290191ae
+	sourceLineageTag: [dbo].[Unidade_Orcamentaria]
+
+	column Código_UO
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0ae00fb0-dfa0-47ed-af34-c7aff0f7c258
+		sourceLineageTag: Código_UO
+		summarizeBy: sum
+		sourceColumn: Código_UO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_UO
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 3da6933e-f6d1-4acd-aeed-1d8fb95f8913
+		sourceLineageTag: Nome_UO
+		summarizeBy: none
+		sourceColumn: Nome_UO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Poder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 2e18aaac-5072-4eed-a732-80cbb51a1251
+		sourceLineageTag: Código_Poder
+		summarizeBy: sum
+		sourceColumn: Código_Poder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Tipo_Administração
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 3f3679ce-5a57-43c0-bb36-c8817f54dfd9
+		sourceLineageTag: Código_Tipo_Administração
+		summarizeBy: sum
+		sourceColumn: Código_Tipo_Administração
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Órgão
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c42752cd-45e7-4a5e-a3bc-ea93f7f888a7
+		sourceLineageTag: Código_Órgão
+		summarizeBy: sum
+		sourceColumn: Código_Órgão
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Unidade_Orcamentaria-5bc9d7a2-80a3-49fe-baf5-ba52a3acc40d = entity
+		mode: directLake
+		source
+			entityName: Unidade_Orcamentaria
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

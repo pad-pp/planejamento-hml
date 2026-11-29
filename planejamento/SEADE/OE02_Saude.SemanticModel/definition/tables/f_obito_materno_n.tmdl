@@ -1,0 +1,181 @@
+table f_obito_materno_n
+	lineageTag: 57910ca7-90ff-4bc8-9a29-cf92a2fa96d6
+
+	measure n_obt_mat = CALCULATE(SUM(f_obito_materno_n[vl_qtdd]),f_obito_materno_n[cat_obt_mat]="obito_materno_sim")
+		formatString: 0
+		lineageTag: 4c8f9657-7948-433b-95a8-20d552ccbab5
+
+	measure n_nasc_vv_sinasc = CALCULATE(SUM(f_obito_materno_n[vl_qtdd]),f_obito_materno_n[cat_obt_mat]="nasc_vivo_sinasc")
+		formatString: #,0
+		lineageTag: 5e14bb52-5ccf-440c-8f7b-32c8525cc4fd
+
+	measure rz_mtdd_mat_n = DIVIDE([n_obt_mat],[n_nasc_vv_sinasc],BLANK())*100000
+		formatString: 0.0
+		lineageTag: fdcca1b6-5724-40ab-8479-073b820a0ebc
+
+	measure rz_mt_ma_spn =
+			DIVIDE(CALCULATE([n_obt_mat],
+			                            ISTEXT('d_muni_ppa'[no_muni]),
+			                            ISTEXT('d_agr_regiao'[no_agr_reg])),
+			                    CALCULATE([n_nasc_vv_sinasc],
+			                            ISTEXT('d_muni_ppa'[no_muni]),
+			                            ISTEXT('d_agr_regiao'[no_agr_reg])),
+			                        BLANK())*100000
+		formatString: 0.0
+		lineageTag: 945d4c30-e84d-496e-9c48-389ecae043da
+
+	measure fx_map_MtMat =
+			
+			VAR selec_rg = HASONEFILTER(d_agr_regiao[no_agr_reg])
+			VAR regiao_sel = SELECTEDVALUE(d_agr_regiao[no_agr_reg])
+			RETURN
+			IF(selec_rg,IF(regiao_sel<>BLANK(),
+			                IF([rz_mtdd_mat_n]=0,1,
+			                    IF(AND([rz_mtdd_mat_n]>0,[rz_mtdd_mat_n]<100),2,
+			                        IF(AND([rz_mtdd_mat_n]>=100,[rz_mtdd_mat_n]<200),3,
+			                            IF(AND([rz_mtdd_mat_n]>=200,[rz_mtdd_mat_n]<300),4,
+			                                IF(AND([rz_mtdd_mat_n]>=300,[rz_mtdd_mat_n]<500),5,
+			                                    IF(AND([rz_mtdd_mat_n]>=500,[rz_mtdd_mat_n]<1000),6,
+			                                                    IF([rz_mtdd_mat_n]>=1000,7,BLANK()
+			                                                    )
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+			                ),
+			                IF([rz_mtdd_mat_n]=0,BLANK(),
+			                    IF(AND([rz_mtdd_mat_n]>0,[rz_mtdd_mat_n]<100),2,
+			                        IF(AND([rz_mtdd_mat_n]>=100,[rz_mtdd_mat_n]<200),3,
+			                            IF(AND([rz_mtdd_mat_n]>=200,[rz_mtdd_mat_n]<300),4,
+			                                IF(AND([rz_mtdd_mat_n]>=300,[rz_mtdd_mat_n]<500),5,
+			                                    IF(AND([rz_mtdd_mat_n]>=500,[rz_mtdd_mat_n]<1000),6,
+			                                                    IF([rz_mtdd_mat_n]>=1000,7,BLANK()
+			                                                    )
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+			                )
+			            ),
+			            IF([rz_mtdd_mat_n]=0,1,
+			                IF(AND([rz_mtdd_mat_n]>0,[rz_mtdd_mat_n]<100),2,
+			                    IF(AND([rz_mtdd_mat_n]>=100,[rz_mtdd_mat_n]<200),3,
+			                            IF(AND([rz_mtdd_mat_n]>=200,[rz_mtdd_mat_n]<300),4,
+			                                IF(AND([rz_mtdd_mat_n]>=300,[rz_mtdd_mat_n]<500),5,
+			                                    IF(AND([rz_mtdd_mat_n]>=500,[rz_mtdd_mat_n]<1000),6,
+			                                                    IF([rz_mtdd_mat_n]>=1000,7,BLANK()
+			                                                    )
+			                                    )
+			                                )
+			                            )
+			                        )
+			                    )
+			                )
+			)
+		formatString: 0
+		lineageTag: fa35b5e7-6098-48a6-9b4e-deb44f3a99c5
+
+	measure leg_map_MtMat =
+			SWITCH([fx_map_MtMat],1,"Igual a 0",
+			                            2,"De 0,1 até 99,9",
+			                            3,"De 100 a 199,9",
+			                            4,"De 200 a 299,9",
+			                            5,"De 300 a 499,9",
+			                            6,"De 500 a 999,9",
+			                            7,"1.000 ou mais")
+		lineageTag: 632538cf-ae5a-4a8a-8e49-f1894c7278f0
+
+	measure LimInf_Map4 = ```
+			
+			 VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni," ",
+			            MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Razao4",
+			                                    [rz_mtdd_mat_n],
+			                                    "Fx4",
+			                                    [leg_map_MtMat]
+			                                    ),[Razao4]>=0
+			                                ),
+			                        [Razao4],
+			                        1),
+			                [Fx4])
+			            )
+			```
+		lineageTag: c2d880f3-d786-4895-af0d-88f9093b7029
+
+	measure LimSup_Map4 =
+			
+			VAR
+			 selec_muni = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_muni,[leg_map_MtMat],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "Razao4",
+			                                    [rz_mtdd_mat_n],
+			                                    "Fx4",
+			                                    [leg_map_MtMat]
+			                                    ),[Razao4]>=0),
+			                        [Razao4],
+			                        0),
+			                [Fx4])
+			            )
+		lineageTag: 5f17acfe-7bd6-4354-b8c6-c03d43f17797
+
+	column cat_obt_mat
+		dataType: string
+		lineageTag: 2c055c25-538d-4d8d-817f-aa9a525ffdf8
+		summarizeBy: none
+		sourceColumn: cat_obt_mat
+
+		annotation SummarizationSetBy = Automatic
+
+	column co_ibge6
+		dataType: int64
+		formatString: 0
+		lineageTag: a3b377b6-cbea-406e-baa5-c7d003005324
+		summarizeBy: none
+		sourceColumn: co_ibge6
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_qtdd
+		dataType: int64
+		formatString: 0
+		lineageTag: cb24d6c9-3666-4b4d-ae3c-8b53f24809f9
+		summarizeBy: sum
+		sourceColumn: vl_qtdd
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: d70b8eea-39b4-4e14-b5b2-6d6bd09fb090
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_obito_materno_n = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_02_4_ObitoMaterno.csv"),[Delimiter=";", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cat_obt_mat", type text}, {"co_ibge6", Int64.Type}, {"vl_qtdd", Int64.Type}, {"ano_ref", Int64.Type}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each true)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

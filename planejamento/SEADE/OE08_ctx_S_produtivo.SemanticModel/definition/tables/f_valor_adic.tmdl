@@ -1,0 +1,93 @@
+table f_valor_adic
+	lineageTag: cad7ab42-72be-4b9e-9101-3ffdd468eba6
+
+	measure vl_adic_f = SUM(f_valor_adic[valor_adicionado])*1000
+		formatString: #,0
+		lineageTag: f0e4dce9-f0e1-42b9-8f9b-576c569fadbd
+
+	measure LmInMap_pib_1 = ```
+			
+			 VAR selec_mun = ISFILTERED(d_muni_ppa[no_muni])
+			 VAR minimo = MINX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "valor1",
+			                                    [vl_adic_f]),
+			                        [valor1]>0),
+			                        [valor1],
+			                        ASC),
+			                [valor1])
+			 RETURN
+			            IF(selec_mun," ",
+			                minimo)
+			```
+		formatString: #,0.00
+		lineageTag: ccc2ad84-3d21-43a2-9576-780464454461
+
+	measure LmSuMap_pib_1 =
+			
+			VAR selec_mun = ISFILTERED(d_muni_ppa[no_muni])
+			 RETURN
+			            IF(selec_mun,[vl_adic_f],
+			            MAXX(TOPN(
+			                        1,
+			                        FILTER(ADDCOLUMNS(VALUES(d_muni_ppa[no_muni]),
+			                                    "valor1",
+			                                    [vl_adic_f])
+			                                    ,[valor1]>0),
+			                        [valor1],
+			                    DESC),
+			                [valor1])
+			            )
+		formatString: #,0
+		lineageTag: bf43fcf8-281c-4e3e-94f0-0203c84c1df8
+
+	column 'cod_ibge7 '
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e521e81-b933-4be5-a64f-866537fce595
+		summarizeBy: none
+		sourceColumn: "cod_ibge7 "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ano_ref '
+		dataType: int64
+		formatString: 0
+		lineageTag: c355965d-94eb-4336-b231-26a3ff2be180
+		summarizeBy: none
+		sourceColumn: "ano_ref "
+
+		annotation SummarizationSetBy = Automatic
+
+	column setor
+		dataType: string
+		lineageTag: 14451f4e-63e8-4610-9750-8f15c4323c5a
+		summarizeBy: none
+		sourceColumn: setor
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_adicionado
+		dataType: int64
+		formatString: 0
+		lineageTag: 444df28d-90eb-4cb1-ba3e-9991a50717e5
+		summarizeBy: sum
+		sourceColumn: valor_adicionado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_valor_adic = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_ctx_08_1_vl_adic.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"cod_ibge7 ", Int64.Type}, {"ano_ref ", Int64.Type}, {"Agropecuária ", Int64.Type}, {"Indústria ", Int64.Type}, {"Administração pública ", Int64.Type}, {"Serviços ", Int64.Type}}),
+				    #"Colunas Não Dinâmicas" = Table.UnpivotOtherColumns(#"Tipo Alterado", {"cod_ibge7 ", "ano_ref "}, "Atributo", "Valor"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Não Dinâmicas",{{"Atributo", "setor"}, {"Valor", "valor_adicionado"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+

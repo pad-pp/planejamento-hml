@@ -1,0 +1,101 @@
+table 'Tipo PAt'
+	lineageTag: b1c2d3e4-f5a6-7890-abcd-ef1234567890
+
+	column 'Tipo PAt'
+		lineageTag: 8fefd7ed-033c-4746-9e3f-4a3d8078c995
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tipo PAt]
+		sortByColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrição PAt'
+		lineageTag: 19a3a533-5bf7-4b6b-89dc-949ecfd24e35
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Descrição PAt]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		lineageTag: c0505952-618d-46ca-b4fb-085f02dc6ba5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Peso]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ordem
+		formatString: 0
+		lineageTag: e3071712-5da9-481d-a0c2-f4eb63f93a3b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Considerações
+		lineageTag: f4182823-6ca0-4d2e-b1d3-g5fc74d04b4c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Considerações]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo e Descrição' = CONCATENATE('Tipo PAt'[Tipo PAt], CONCATENATE(" - ", 'Tipo PAt'[Descrição PAt]))
+		lineageTag: 2a7cb748-9245-443d-a8c8-022d5ffbbffa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exclusivo Programa?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2d74fb29-0328-4f0e-b2a9-91facf63d69e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Exclusivo Programa?]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exclusivo Produto?'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2a3889fc-3c91-4964-acfe-dd03ce1bdc13
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Exclusivo Produto?]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tipo PAt' = calculated
+		mode: import
+		source =
+				VAR Base =
+				    DATATABLE(
+				        "Tipo PAt", STRING,
+				        "Exclusivo Programa?", BOOLEAN,
+				        "Exclusivo Produto?", BOOLEAN,
+				        "Descrição PAt", STRING,
+				        "Considerações", STRING,
+				        "Peso", DOUBLE,
+				        "Ordem", INTEGER,
+				        {
+				            {"Incoerência", TRUE(), FALSE(), "Índice de Coerência >= 0.2", "A incoerência entre produtos e resultados compromete a lógica de intervenção e impede a gestão orientada por resultados.", 4.0, 0},
+				            {"MEF", FALSE(), TRUE(), "Média de Eficiência Física < 0.5 ou > 1.5", "A MEF é a média da eficiência física dos indicadores Orçamentário e Qualitativo de determinado produto, calculada pela razão entre a entrega realizada e a planejada.", 2.0, 1},
+				            {"Info", FALSE(), TRUE(), "Justificativas Insuficientes", "Justificativas apresentadas pelo órgão setorial insuficientes para mitigar os riscos analisadas pelo órgão central de planejamento", 3, 2},
+				            {"P I", FALSE(), FALSE(), "Liquidação < 30% da meta", "Esse cenário de baixa utilização dos recursos disponíveis pode decorrer de atrasos na execução, dificuldades operacionais, problemas de planejamento, entre outros.", 1.0, 3},
+				            {"P II", FALSE(), FALSE(), "Sem Entrega com liquidação > 0", "A ocorrência de despesas liquidadas sem registro de entregas pode indicar inconsistências no planejamento físico-financeiro, atrasos no início das atividades, dificuldades operacionais ou falhas de monitoramento, entre outros.", 1.0, 4},
+				            {"P III", FALSE(), FALSE(), "Execução física < 30%", "O desempenho significativamente inferior ao planejado pode estar relacionado a metas excessivamente ambiciosas, insuficiência de recursos, fatores externos que dificultam a execução, entre outros.", 0.5, 5},
+				            {"P IV", FALSE(), FALSE(), "Execução física > 150%", "Uma realização superior a 150% da meta pode indicar que as metas originalmente definidas estavam subestimadas ou que houve mudanças significativas no escopo das ações sem a devida atualização do planejamento.", 0.5, 6},
+				            {"P V", FALSE(), FALSE(), "Sem entrega e liquidação, com dotação", "Indica que o programa está parado, mesmo com orçamento disponível, podendo ter como causa o levantamento equivocado da necessidade, planejamento irrealista ou barreiras externas.", 0.5, 7},
+				            {"P VI", FALSE(), FALSE(), "Execução física < 50% da Liquidação", "Observa-se um descompasso entre os recursos financeiros aplicados e as entregas realizadas. Isso pode indicar baixa eficiência na utilização dos recursos ou problemas de execução.", 0.5, 8},
+				            {"P VII", FALSE(), FALSE(), "Execução física > 150% da Liquidação", "Há desalinhamento entre a execução física e financeira. O resultado pode decorrer de planejamento inadequado, atrasos nos registros financeiros ou subutilização dos recursos disponíveis.", 1.0, 9},
+				            {"P VIII", TRUE(), FALSE(), "Resultado < 50% da meta", "O programa pode não estar produzindo os efeitos esperados junto ao público-alvo, ainda que as entregas físicas tenham sido realizadas.", 1.0, 10}
+				        }
+				    )
+				RETURN Base
+
+	annotation PBI_ResultType = Table
+

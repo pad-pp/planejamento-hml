@@ -1,0 +1,91 @@
+table Coerência
+	lineageTag: d4e5f6a7-b8c9-0123-4567-89abcdef0123
+
+	column CoerenciaScore
+		dataType: double
+		lineageTag: d897eaef-0156-4bcd-8ca7-708f6dcecf20
+		summarizeBy: sum
+		sourceColumn: CoerenciaScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Classificação Coerência'
+		dataType: string
+		lineageTag: 09b41bb4-f349-4328-8e0e-ebaca891b4c2
+		summarizeBy: none
+		sourceColumn: Classificação Coerência
+		sortByColumn: Ordem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cor
+		dataType: string
+		lineageTag: 6d8bbc5f-4384-413b-89db-95cf72a0b8b9
+		summarizeBy: none
+		sourceColumn: Cor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 45034bc1-f5f2-4a83-a8fc-092159a89a2a
+		summarizeBy: sum
+		sourceColumn: Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: fd7417bd-c8f8-4dc4-a271-c016e9291cac
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Índice de Coerência Máximo'
+		dataType: double
+		lineageTag: 3f10f12e-e8dc-479f-a48d-f6521f739ec4
+		summarizeBy: sum
+		sourceColumn: Índice de Coerência Máximo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cor Fonte'
+		dataType: string
+		lineageTag: 7288f028-10d6-49dc-8769-3011291aaac4
+		summarizeBy: none
+		sourceColumn: Cor Fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Coerência = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(
+				        type table
+				            [ID = Int64.Type, Índice de Coerência Máximo = Double.Type, CoerenciaScore = Double.Type, Classificação Coerência = text, Cor = text, Cor Fonte = text, Ordem = Int64.Type],
+				        {
+				            {1, 0.2, 0.0, "Boa", "#2ED573", "black", 1},
+				            {2, 0.4, 1.0, "Relativa", "#ECCC68", "black", 2},
+				            {3, Number.PositiveInfinity, 4.0, "Não Coerente", "#D63031", "white", 4},
+				            {4, null, 0.0, "Pendente", "#D9D9D9", "black", 3},
+				            {5, null, 4.0, "Sem Indicadores", "#FD806C", "black", 5},
+				            {6, null, 0.0, "Apoio Administrativo", "#3B6940", "white", 0}
+				        }
+				    )
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

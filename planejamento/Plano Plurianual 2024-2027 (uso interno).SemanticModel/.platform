@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Plano Plurianual 2024-2027 (uso interno)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0306c142-da20-8bb8-4cb2-291932358cd7"
+  }
+}

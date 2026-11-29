@@ -1,0 +1,209 @@
+table Indicador_Apuracao
+	lineageTag: 23120770-b4af-43a1-a71a-05d4d46ea63e
+	sourceLineageTag: [dbo].[Indicador_Apuracao]
+
+	column Código_Indicador
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 14a9c8ff-135d-425d-b08b-2d0ec3818ac1
+		sourceLineageTag: Código_Indicador
+		summarizeBy: none
+		sourceColumn: Código_Indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código_Produto
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 02a1ffb1-af42-41d0-a505-7959ea2ea075
+		sourceLineageTag: Código_Produto
+		summarizeBy: none
+		sourceColumn: Código_Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meta_do_Ano
+		dataType: double
+		sourceProviderType: float
+		lineageTag: b33efff1-25b0-4bdd-be82-a847b7f7edd3
+		sourceLineageTag: Meta_do_Ano
+		summarizeBy: none
+		sourceColumn: Meta_do_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Apurado_no_Mês
+		dataType: double
+		sourceProviderType: float
+		lineageTag: f8e60cbc-8251-405f-bbf4-90be4c2895ec
+		sourceLineageTag: Valor_Apurado_no_Mês
+		summarizeBy: none
+		sourceColumn: Valor_Apurado_no_Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Comentário_da_Execução
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: ad06d54d-1c77-4e1a-9055-7a3822db6d1b
+		sourceLineageTag: Comentário_da_Execução
+		summarizeBy: none
+		sourceColumn: Comentário_da_Execução
+
+		annotation SummarizationSetBy = Automatic
+
+	column Análise_de_Monitoramento
+		dataType: string
+		sourceProviderType: varchar
+		lineageTag: 6cc0c674-b3c3-4265-81aa-e45df2763a6c
+		sourceLineageTag: Análise_de_Monitoramento
+		summarizeBy: none
+		sourceColumn: Análise_de_Monitoramento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês_Apuração
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: d5351705-fcde-43d6-ba13-def8354abc90
+		sourceLineageTag: Mês_Apuração
+		summarizeBy: none
+		sourceColumn: Mês_Apuração
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor_Apurado_Acumulado_no_Ano
+		dataType: double
+		sourceProviderType: float
+		lineageTag: ddd48960-49b4-4712-8f3d-d19eaec5bca3
+		sourceLineageTag: Valor_Apurado_Acumulado_no_Ano
+		summarizeBy: none
+		sourceColumn: Valor_Apurado_Acumulado_no_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Valor_Apurado_Acumulado_no_PPA
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 399e962c-91f4-4aa3-994f-f14973a43f6e
+		sourceLineageTag: Valor_Apurado_Acumulado_no_PPA
+		summarizeBy: none
+		sourceColumn: Valor_Apurado_Acumulado_no_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Meta_Esperada_no_Ano
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 68aeb575-8199-41fe-bf18-e0260fc91059
+		sourceLineageTag: Meta_Esperada_no_Ano
+		summarizeBy: none
+		sourceColumn: Meta_Esperada_no_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Meta_Esperada_no_PPA
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 62b332f1-da1b-48e5-a5aa-01808b85995c
+		sourceLineageTag: Meta_Esperada_no_PPA
+		summarizeBy: none
+		sourceColumn: Meta_Esperada_no_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Percentual_de_Cumprimento_Esperado_da_Meta_do_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: e6cfee80-5aba-4c5c-8b8e-f4421cda9f11
+		sourceLineageTag: Percentual_de_Cumprimento_Esperado_da_Meta_do_Ano
+		summarizeBy: none
+		sourceColumn: Percentual_de_Cumprimento_Esperado_da_Meta_do_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Percentual_de_Cumprimento_Esperado_da_Meta_do_PPA
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 6b4f6a03-e74f-4430-819e-ba98cfd0b81d
+		sourceLineageTag: Percentual_de_Cumprimento_Esperado_da_Meta_do_PPA
+		summarizeBy: none
+		sourceColumn: Percentual_de_Cumprimento_Esperado_da_Meta_do_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Percentual_de_Cumprimento_da_Meta_do_Ano
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: d3bfea9f-2b14-42c3-8356-85f890b258b1
+		sourceLineageTag: Percentual_de_Cumprimento_da_Meta_do_Ano
+		summarizeBy: none
+		sourceColumn: Percentual_de_Cumprimento_da_Meta_do_Ano
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Percentual_de_Cumprimento_da_Meta_do_PPA
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 37963364-acc9-4127-8867-3b6ef7c659c7
+		sourceLineageTag: Percentual_de_Cumprimento_da_Meta_do_PPA
+		summarizeBy: none
+		sourceColumn: Percentual_de_Cumprimento_da_Meta_do_PPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Liquidado_no_Ano_/_Dotação_Atualizada__em_%_
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: e4d0118a-4f29-468f-969b-4418a6406fe5
+		sourceLineageTag: Liquidado_no_Ano_/_Dotação_Atualizada__em_%_
+		summarizeBy: none
+		sourceColumn: Liquidado_no_Ano_/_Dotação_Atualizada__em_%_
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Houve_Apuração_no_Mês?
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: b9cdb7e1-05b4-4618-bdde-d85db8e6d44a
+		sourceLineageTag: Houve_Apuração_no_Mês?
+		summarizeBy: none
+		sourceColumn: Houve_Apuração_no_Mês?
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Indicador_Apuracao-add6f9cd-f766-404d-b8db-687eb58bb484 = entity
+		mode: directLake
+		source
+			entityName: Indicador_Apuracao
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation IsTableInBiModel = True
+

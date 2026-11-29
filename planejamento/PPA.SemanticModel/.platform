@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PPA"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "70f93c1f-77e0-9c0c-4a8c-81c6cc1a2d04"
+  }
+}

@@ -1,0 +1,33 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["IEG-E i-PLAN Programa","IEG-E i-PLAN Indicador","DirectQuery para AS – Plano Plurianual 2024-2027"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.132.1053.0 (24.08)
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'IEG-E i-PLAN Programa'
+ref table DateTableTemplate_d5e14398-979d-4535-b07c-43490e989362
+ref table 'IEG-E i-PLAN Indicador'
+ref table '_Medidas IEG'
+ref table Programa
+ref table Produto
+ref table Indicador
+ref table _Medidas
+ref table 'Última Atualização dos Dados'
+ref table LocalDateTable_a6df3193-7635-483e-94f4-9f1d4e681fdd
+ref table 'Indicador Apuração'
+ref table LocalDateTable_ff886ec6-5530-46a4-bf36-cf3660e514ff
+ref table 'Ação Apuração'
+ref table 'Meses PPA'
+
+ref cultureInfo pt-BR
+

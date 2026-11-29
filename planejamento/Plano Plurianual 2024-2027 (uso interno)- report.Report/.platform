@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Plano Plurianual 2024-2027 (uso interno)- report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e1c5ebc9-784a-87a6-4e8c-bb0c6444a1c4"
+  }
+}

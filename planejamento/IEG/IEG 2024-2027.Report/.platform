@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "IEG 2024-2027"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a8068498-5d54-ac81-4afc-bc07dd018544"
+  }
+}

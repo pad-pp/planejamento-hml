@@ -1,0 +1,51 @@
+table 'Órgão Responsável Programa'
+	lineageTag: 99318357-ba43-4a05-a95b-8cfb925fc554
+
+	column 'Código Órgão Responsável Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fb786d7-e263-4f4d-8690-e1de96e7c3a2
+		summarizeBy: none
+		sourceColumn: Código Órgão Responsável Programa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Programa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5926db60-7e5c-4b1d-b285-6460848e0933
+		summarizeBy: none
+		sourceColumn: Código Programa
+
+		annotation SummarizationSetBy = Automatic
+
+	column Órgão = RELATED('Órgão'[Código e Nome Órgão])
+		lineageTag: bf7395e1-75ba-467b-bd0c-5b7ab70d5239
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Poder = RELATED('Órgão'[Poder])
+		lineageTag: b99b29a8-d5d0-4680-b615-531dbb21a806
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Órgão Responsável Programa-782baeae-f08d-4d1b-9f70-bb1e5d1076fa' = m
+		mode: import
+		source =
+				let
+				    Source = #"Arquivo Indicadores",
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"Código Órgão Responsável Programa", "Código Programa", "Mês Apuração"}),
+				    #"Added Custom" = Table.SelectRows(#"Removed Other Columns", each ([Mês Apuração] = List.Max(#"Removed Other Columns"[Mês Apuração]))),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"Mês Apuração"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+				    #"Added Custom1" = Table.AddColumn(#"Removed Duplicates", "Órgão", each [Código Órgão Responsável Programa]),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom1",{"Órgão"})
+				in
+				    #"Removed Columns1"
+
+	annotation PBI_ResultType = Exception
+

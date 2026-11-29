@@ -1,0 +1,33 @@
+table f_dem_N_E
+	lineageTag: 7467bc6d-32d7-4fd4-9bb1-54f442f29325
+
+	column ano_ref
+		dataType: int64
+		formatString: 0
+		lineageTag: f3846503-2f7c-496d-b7e4-86227e2b4fe2
+		summarizeBy: none
+		sourceColumn: ano_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column dem_N_E
+		dataType: int64
+		formatString: #,0
+		lineageTag: 157d6603-9b99-48e1-901d-31676a60da98
+		summarizeBy: sum
+		sourceColumn: dem_N_E
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_dem_N_E-887983c6-a1ef-453b-86f4-bc35c0906b63 = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("L:\D_T2\GESOC\PRODUCAO\PPA2024_2027\d_Paineis\arq_dados_fase3\fat_06_3_demanda.csv"),[Delimiter=";", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ano_ref", Int64.Type}, {"dem_N_E", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

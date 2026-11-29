@@ -1,0 +1,50 @@
+relationship acf7fe17-9c69-4d97-a1e6-3827f94513f1
+	fromColumn: 'Unidade Orçamentária'.'Nome Município'
+	toColumn: 'Regiões Administrativas SEADE'.'Nome Município Uppercase'
+
+relationship 50da4245-7840-4909-9b4b-2c828d137eec
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Órgão Responsável Programa'.'Código Órgão Responsável Programa'
+	toColumn: Órgão.'Código Órgão'
+
+relationship ae08b7f8-e1c8-4e19-993b-02b359b92f7a
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Órgão Responsável Programa'.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship 1b17327c-f305-4ac0-8c13-80d8be1ffd3c
+	fromColumn: 'Produto ODS'.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship 7a4f3f16-4ced-4f7b-a809-b99fc9c9cd06
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Apuração.'Mês Apuração'
+	toColumn: LocalDateTable_3504bdca-8c74-46e6-879f-ca9708b702c8.Date
+
+relationship aaa41f04-70c7-4649-b98a-c3c59012f39b
+	fromColumn: Apuração.'Código Indicador'
+	toColumn: Indicador.'Código Indicador'
+
+relationship 937ab0fe-9289-4f0f-a40c-bd4b9ee706bb
+	fromColumn: Indicador.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship 51aae974-2baa-4aa4-b906-9084a84ecc02
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Políticas Públicas'.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
+relationship 091b7637-341e-41ca-952b-174d8f87de06
+	fromColumn: Produto.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship a3e10fb1-81ba-4010-87da-0c250d1752b0
+	isActive: false
+	fromColumn: Indicador.'Código Programa'
+	toColumn: Programa.'Código Programa'
+
+relationship 5eac39b7-a219-4ec5-9b63-79c5198f221b
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Produto Beneficiários'.'Código Produto'
+	toColumn: Produto.'Código Produto'
+
