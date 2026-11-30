@@ -198,10 +198,26 @@ SELECT
   ,fase                     AS [Sigla Fase]
   ,meta_final_ppa           AS [Meta]
   ,'Final do PPA'           AS [Tipo Meta]
-FROM meta_indicador;
+FROM meta_indicador
+UNION -- Hack temporário, apenas para carregar as metas de 2027
+SELECT
+  codigo_indicador           AS [Código Indicador]
+  ,2027                      AS [Ano]
+  ,CASE fase
+   WHEN 'PPA' THEN 1
+   WHEN 'LDO' THEN 2
+   WHEN 'LOA' THEN 3
+   WHEN 'Revisão PPA' THEN 34
+  END AS [Código Fase]
+  ,fase                     AS [Sigla Fase]
+  ,meta_anual_4             AS [Meta]
+  ,'Anual'           AS [Tipo Meta]
+FROM meta_indicador
+WHERE ano = 2026;
 GO;
 
 -- Não há a fase RLOP (adicionar posteriormente à DB_PAD_PP)
+-- Não há informações na DB_PAD_PP das metas estabelecidas para os anos seguintes, adicionar quando possível
 
 -- METADATA ********************
 
