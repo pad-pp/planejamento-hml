@@ -3,7 +3,7 @@
   "version": "4.0",
   "datasetReference": {
     "byPath": {
-      "path": "../Painel Cidadão.SemanticModel"
+      "path": "../../pad-pp/modelo_semantico_pad_pp.SemanticModel"
     }
   }
 }

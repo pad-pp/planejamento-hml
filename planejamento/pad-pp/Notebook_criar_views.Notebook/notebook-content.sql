@@ -66,12 +66,16 @@ SELECT
   END AS [Abrangência Espacial]
   ,p.tipo as [Tipo]
   ,p.diagnostico as [Diagnóstico Programa]
-  ,p.classificacao AS [Classificação]
+  ,CASE p.classificacao
+    WHEN 'Melhoria de Gestão de Políticas Públicas' THEN 'Melhoria de Gestão' 
+    ELSE p.classificacao
+  END AS [Classificação]
   ,p.codigo_orgao_responsavel as [Código Órgão Responsável Programa]
   ,o.nome AS [Órgão Responsável]
   ,o.poder AS [Poder Órgão Responsável]
 FROM programa p
-JOIN orgao o ON p.codigo_orgao_responsavel = o.codigo_orgao;
+JOIN orgao o ON p.codigo_orgao_responsavel = o.codigo_orgao
+WHERE p.tipo != 'Padrão';
 GO;
 
 -- METADATA ********************
@@ -236,9 +240,13 @@ SELECT
    WHEN pdt.prioritario = 1 THEN 'Sim'
    WHEN pdt.prioritario = 0 THEN 'Não'
   END [Meta Prioritária]
-  ,pdt.classificacao                   AS [Classificação Produto]
+  ,CASE pdt.classificacao
+    WHEN 'Melhoria de Gestão de Políticas Públicas' THEN 'Melhoria de Gestão'
+    ELSE pdt.classificacao
+  END                   AS [Classificação Produto]
 FROM produto pdt
 JOIN programa pgm ON pdt.codigo_programa = pgm.codigo_programa
+WHERE pdt.classificacao != 'Apoio Administrativo'
 );
 GO;
 

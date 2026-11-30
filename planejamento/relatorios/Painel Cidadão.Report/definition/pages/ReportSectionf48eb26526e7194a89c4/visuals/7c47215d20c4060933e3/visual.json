@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7c47215d20c4060933e3",
   "position": {
     "x": 61.127029608404968,
@@ -12,5 +12,6 @@
   "visualGroup": {
     "displayName": "Ficha Execução",
     "groupMode": "ScaleMode"
-  }
+  },
+  "isHidden": true
 }
