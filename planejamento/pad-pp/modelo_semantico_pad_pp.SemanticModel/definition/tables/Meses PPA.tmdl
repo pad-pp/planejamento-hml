@@ -35,7 +35,7 @@ table 'Meses PPA'
 
 	partition 'Meses PPA' = calculated
 		mode: import
-		source = CALENDAR(FIRSTDATE('Indicador Apuração'[Mês Apuração]), LASTDATE('Indicador Apuração'[Mês Apuração]))
+		source = CALENDAR(FIRSTDATE('Ação Apuração Detalhada'[Mês Apuração]), LASTDATE('Ação Apuração Detalhada'[Mês Apuração]))
 
 	annotation PBI_Id = 457f3c9541824c1eb28e420d3c67899c
 

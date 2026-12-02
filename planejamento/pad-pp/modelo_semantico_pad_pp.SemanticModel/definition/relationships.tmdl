@@ -57,14 +57,6 @@ relationship 6bdd7f80-685e-47fd-9025-b7ab901a6afa
 	fromColumn: 'Objetivos Estratégicos'.Código
 	toColumn: 'Paineis Indicadores de Impacto'.'Código OE'
 
-relationship a3ef052c-cb5c-45d4-b608-8c8c0adba649
-	fromColumn: 'Indicador Apuração'.'Mês Apuração'
-	toColumn: 'Meses PPA'.Mês
-
-relationship 482f5ab1-d5da-44df-8d11-40df70c844b6
-	fromColumn: 'Ação Apuração'.'Mês Apuração'
-	toColumn: 'Meses PPA'.Mês
-
 relationship 56dd00bd-bcff-41b4-84f1-29b5cb2efc73
 	crossFilteringBehavior: bothDirections
 	fromColumn: Ação.'Código Produto'
@@ -113,6 +105,18 @@ relationship AutoDetected_e8bbee39-591c-44b6-a895-dee1b71b21e0
 relationship AutoDetected_9d4b5906-438d-4825-bdb6-da5d9bbe64c0
 	fromColumn: 'Produto ODS'.'Código ODS'
 	toColumn: ODS.'Código ODS'
+
+relationship AutoDetected_dd549f27-ee09-498d-8a24-249d8ec0dc20
+	fromColumn: 'Ação Apuração Detalhada'.'Código Categoria'
+	toColumn: 'Despesa Categoria'.'Código Categoria'
+
+relationship a3ef052c-cb5c-45d4-b608-8c8c0adba649
+	fromColumn: 'Indicador Apuração'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
+
+relationship 482f5ab1-d5da-44df-8d11-40df70c844b6
+	fromColumn: 'Ação Apuração'.'Mês Apuração'
+	toColumn: 'Meses PPA'.Mês
 
 relationship b0cc4f2c-b67b-0b97-7af6-57326a47ad4a
 	fromColumn: 'Ação Apuração Detalhada'.'Mês Apuração'

@@ -344,9 +344,9 @@ GO;
 
 CREATE OR ALTER VIEW dbo.v_categoria_economica AS
 SELECT
-  codigo_categoria_economica                   AS [Código Grupo]
-  ,nome                                        AS [Descrição Grupo]
-  ,codigo_categoria_economica || ' - ' || nome AS [Grupo Descritivo]
+  codigo_categoria_economica                   AS [Código Categoria]
+  ,nome                                        AS [Descrição Categoria]
+  ,codigo_categoria_economica || ' - ' || nome AS [Categoria Descritivo]
 FROM categoria_economica;
 GO;
 
@@ -747,7 +747,7 @@ SELECT
   ,s.codigo_categoria_economica 	    AS [Código Categoria]
   ,s.codigo_natureza_de_despesa 	    AS [Código Grupo]
   ,s.codigo_elemento_de_despesa   	    AS [Código Elemento]
-  ,s.dotacao_inicial 			 	    AS [Dotação Inicial do Ano]
+  ,COALESCE(s.dotacao_inicial, 0) 			 	    AS [Dotação Inicial do Ano]
   ,s.dotacao_atual					    AS [Dotação no Mês]
   ,s.liquidado                    	    AS [Liquidação no Mês]
   ,s.liquidado_acumulado			    AS [Liquidação Acumulada no Ano]

@@ -6003,54 +6003,6 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "despesa_categoria.código_grupo": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Despesa Categoria",
-			          "ConceptualProperty": "Código Grupo"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "código grupo": {
-			            "State": "Generated"
-			          }
-			        }
-			      ]
-			    },
-			    "despesa_categoria.descrição_grupo": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Despesa Categoria",
-			          "ConceptualProperty": "Descrição Grupo"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "descrição grupo": {
-			            "State": "Generated"
-			          }
-			        }
-			      ]
-			    },
-			    "despesa_categoria.grupo_descritivo": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Despesa Categoria",
-			          "ConceptualProperty": "Grupo Descritivo"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "grupo descritivo": {
-			            "State": "Generated"
-			          }
-			        }
-			      ]
-			    },
 			    "despesa_elemento": {
 			      "Definition": {
 			        "Binding": {

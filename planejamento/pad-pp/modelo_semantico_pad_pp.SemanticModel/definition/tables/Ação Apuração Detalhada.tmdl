@@ -37,7 +37,7 @@ table 'Ação Apuração Detalhada'
 		dataType: int64
 		formatString: 0
 		lineageTag: 4c39c9dc-3553-4864-b126-56a994305e29
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Código Categoria
 
 		changedProperty = IsHidden

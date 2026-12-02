@@ -2,28 +2,28 @@ table 'Despesa Categoria'
 	excludeFromModelRefresh
 	lineageTag: 9b0d5ae3-dfcb-457d-ab30-69774e710f64
 
-	column 'Código Grupo'
+	column 'Código Categoria'
 		dataType: int64
 		formatString: 0
-		lineageTag: 854556c3-c6c7-45e5-9e3e-0eff7b75eb84
-		summarizeBy: sum
-		sourceColumn: Código Grupo
+		lineageTag: 3bf3c0db-85aa-4cb3-a02f-abd1ef4237a8
+		summarizeBy: none
+		sourceColumn: Código Categoria
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Descrição Grupo'
+	column 'Descrição Categoria'
 		dataType: string
-		lineageTag: 016a9c77-a5c9-49b7-92fd-4feb71f47428
+		lineageTag: 17d1e4eb-80b5-445e-b0ca-c18e6fc27f1e
 		summarizeBy: none
-		sourceColumn: Descrição Grupo
+		sourceColumn: Descrição Categoria
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Grupo Descritivo'
+	column 'Categoria Descritivo'
 		dataType: string
-		lineageTag: d578d821-9cbf-4d65-9b45-c117be84dedd
+		lineageTag: 9a3ea56d-acd1-4a5d-9872-87bbf128d3b5
 		summarizeBy: none
-		sourceColumn: Grupo Descritivo
+		sourceColumn: Categoria Descritivo
 
 		annotation SummarizationSetBy = Automatic
 
