@@ -208,6 +208,7 @@ def etl_apuracao_mensal_acao(df):
     cols_part = ['codigo_acao', 'codigo_orgao', 'codigo_programa', 'codigo_indicador']
 
     df_dados_adicionais = spark.read.table(f'{default_input_lakehouse}.epa_por_ppa.apuracao_anual_acao')
+    df_dados_adicionais = filtro_padrao(df_dados_adicionais, f'{ano_inicial}-{ano_final}', ativo=False)
     df_dados_adicionais = df_dados_adicionais.select(
         *[F.col(c) for c in cols_part], F.col('forma_de_totalizacao_anual'), F.col('meta'), F.col('ano')
     )
