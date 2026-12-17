@@ -152,6 +152,21 @@
         "name": "Atualizar modelo semantico",
         "dependsOn": [
           {
+            "activity": "Wait1",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wait",
+        "typeProperties": {
+          "waitTimeInSeconds": 3600
+        },
+        "name": "Wait1",
+        "dependsOn": [
+          {
             "activity": "Notebook Criar Views",
             "dependencyConditions": [
               "Succeeded"
